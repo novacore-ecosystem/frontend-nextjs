@@ -238,12 +238,9 @@ export function createHandler(
             if (value) responseHeaders.set(name, value);
         }
         const isEmpty = [204, 304].includes(upstream.status);
-        return new Response(
-isEmpty ? null : upstream.body,
-{
-    status: upstream.status,
-    headers: responseHeaders,
-});
+        const content = isEmpty ? null : upstream.body;
+        const init = { status: upstream.status, headers: responseHeaders };
+        return new Response(content, init);
     };
 
     const proxy = async (request: Request, target: Target) => {
