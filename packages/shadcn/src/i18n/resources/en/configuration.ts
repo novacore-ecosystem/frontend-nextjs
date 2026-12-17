@@ -1,7 +1,7 @@
 export const configuration = {
     search: "Search settings",
     navigation: "Configuration sections",
-    revision: "Revision {revision}",
+    revision: "Revision {{revision}}",
     notSet: "Not set",
     on: "On",
     off: "Off",
@@ -62,7 +62,7 @@ export const configuration = {
         newKey: "New key, e.g. auth.login.title",
         add: "Add",
         remove: "Remove",
-        more: "Show more ({count} left)",
+        more: "Show more ({{count}} left)",
     },
     removeLanguage: {
         action: "Delete this language",

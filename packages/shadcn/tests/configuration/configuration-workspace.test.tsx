@@ -142,6 +142,7 @@ describe("ConfigurationWorkspace", () => {
         expect(screen.getByText("General")).toBeInTheDocument();
         expect(screen.getByText("Advanced")).toBeInTheDocument();
         expect(screen.getByDisplayValue("Acme")).toBeInTheDocument();
+        expect(screen.getByText("Revision 3")).toBeInTheDocument();
     });
 
     it("filters the navigation by field name", async () => {
@@ -190,6 +191,7 @@ describe("ConfigurationWorkspace", () => {
         fireEvent.click(screen.getByRole("button", { name: "Discard" }));
 
         expect(screen.getByDisplayValue("Acme")).toBeInTheDocument();
+        expect(screen.getByText("Revision 3")).toBeInTheDocument();
         expect(
             screen.queryByRole("button", { name: "Save changes" }),
         ).not.toBeInTheDocument();

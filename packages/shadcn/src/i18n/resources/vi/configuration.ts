@@ -1,7 +1,7 @@
 export const configuration = {
     search: "Tìm cấu hình",
     navigation: "Các mục cấu hình",
-    revision: "Phiên bản {revision}",
+    revision: "Phiên bản {{revision}}",
     notSet: "Chưa đặt",
     on: "Bật",
     off: "Tắt",
@@ -62,7 +62,7 @@ export const configuration = {
         newKey: "Key mới, ví dụ auth.login.title",
         add: "Thêm",
         remove: "Xoá",
-        more: "Xem thêm (còn {count})",
+        more: "Xem thêm (còn {{count}})",
     },
     removeLanguage: {
         action: "Xoá ngôn ngữ này",

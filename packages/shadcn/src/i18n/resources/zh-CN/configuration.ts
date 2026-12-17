@@ -1,7 +1,7 @@
 export const configuration = {
     search: "搜索设置",
     navigation: "配置分区",
-    revision: "版本 {revision}",
+    revision: "版本 {{revision}}",
     notSet: "未设置",
     on: "开",
     off: "关",
@@ -59,7 +59,7 @@ export const configuration = {
         newKey: "新键，例如 auth.login.title",
         add: "添加",
         remove: "删除",
-        more: "显示更多（还有 {count} 条）",
+        more: "显示更多（还有 {{count}} 条）",
     },
     removeLanguage: {
         action: "删除此语言",
