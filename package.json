@@ -7,7 +7,7 @@
     "build": "pnpm --filter=./packages/* build",
     "dev:playground": "pnpm --filter @novacore/playground dev",
     "typecheck": "pnpm -r typecheck",
-    "format": "prettier --write \"packages/*/src/**/*.{ts,tsx}\" \"packages/*/tests/**/*.{ts,tsx}\" \"apps/*/src/**/*.{ts,tsx}\" && eslint -c eslint.format.config.mjs --fix \"packages/*/src\" \"apps/*/src\""
+    "format": "prettier --write \"packages/*/src/**/*.{ts,tsx}\" \"packages/*/tests/**/*.{ts,tsx}\" \"apps/*/src/**/*.{ts,tsx}\" && eslint -c eslint.format.config.mjs --fix \"packages/*/src/**/*.{ts,tsx}\" \"apps/*/src/**/*.{ts,tsx}\""
   },
   "keywords": [],
   "author": "",
