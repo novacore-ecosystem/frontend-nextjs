@@ -7,19 +7,28 @@ This project uses OpenWolf for context management. Read and follow .wolf/OPENWOL
 
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+pnpm workspace with the Next.js packages of NovaCore. Usage is in `README.md`.
 
-## Status
+## Layout
 
-This repository (`frontend-admin-nextjs`) is currently an empty scaffold. It has:
-- A pnpm monorepo root (`package.json`, `packageManager: pnpm@10.15.0`) with no real scripts defined yet.
-- `apps/playground/` — empty, presumably intended for a Next.js app.
-- `packages/shadcn/` — empty, presumably intended for a shared shadcn/ui component package.
-- No lockfile, no framework config, no source files, and no tests yet.
+- `packages/next`: sessions, API proxy, middleware, provider, hooks; no UI
+- `packages/shadcn`: components and theme; runtime wiring only in `src/nova`
+- `packages/mui`: components on MUI, not connected to the runtime
+- `apps/playground`: demo of the UI packages
 
-## Working here
+## Rules
 
-Since there is no established structure, don't assume Next.js/shadcn conventions until they're actually scaffolded in this repo. When code is added:
-- Update this file with real build/lint/test commands (check root and per-package `package.json` scripts).
-- Document the monorepo workspace layout (likely pnpm workspaces linking `apps/*` and `packages/*`) once `pnpm-workspace.yaml` exists.
-- Re-run `/init` or update this section once `apps/playground` and `packages/shadcn` have actual content.
+- Logic an app needs regardless of its UI library goes in `packages/next`
+- Tokens never reach the browser, except through the realtime token route
+- New texts are added in `en`, `vi` and `zh-CN` together; placeholders are `{{name}}`
+- `@novacore/frontend-foundation` is a peer dependency, linked from the sibling folder in development: build it before typechecking here
+
+## Commands
+
+```bash
+pnpm install
+pnpm -r typecheck
+pnpm -r test
+pnpm -r build
+pnpm format
+```
