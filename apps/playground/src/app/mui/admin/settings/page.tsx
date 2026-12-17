@@ -1,4 +1,4 @@
-import { Permissions } from "@novacore/frontend-foundation";
+import { Permissions } from "../../../permissions";
 import {
     AdminPage,
     Breadcrumb,

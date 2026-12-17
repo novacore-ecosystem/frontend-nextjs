@@ -1,7 +1,7 @@
 "use client";
+import { Permissions } from "../../permissions";
 
 import {
-    Permissions,
     type CriteriaFilter,
     type CriteriaSort,
 } from "@novacore/frontend-foundation";

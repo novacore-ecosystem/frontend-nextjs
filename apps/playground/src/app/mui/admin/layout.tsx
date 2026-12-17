@@ -1,6 +1,6 @@
 "use client";
 
-import { Permissions } from "@novacore/frontend-foundation";
+import { Permissions } from "../../permissions";
 import {
     AdminHeader,
     AdminLayout,
