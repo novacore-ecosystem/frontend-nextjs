@@ -3,7 +3,7 @@
 import { Permissions } from "../../permissions";
 import * as React from "react";
 
-/** Demo-only personas exercising the permission system — a real app wires `permissions` from its auth session instead. Not a route file, so (unlike layout.tsx/page.tsx) it can export freely. */
+/** Demo-only personas exercising the permission system */
 export const PERSONAS = {
     admin: {
         label: "Admin",
