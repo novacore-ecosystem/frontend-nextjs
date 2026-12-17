@@ -12,11 +12,7 @@ const DEFAULT_CONFIG: Required<
 };
 
 /**
- * Config -> Resolved Theme -> Semantic Tokens.
- * Resolution order: NovaCore defaults, then the selected preset, then the
- * `overrides` layer, which always wins. MUI's own theme is derived from
- * this in create-mui-theme.ts — components never resolve raw MUI palette
- * values themselves.
+ * Config -> Resolved Theme -> Semantic Tokens
  */
 export function resolveTheme(config: ThemeConfig = {}): ResolvedTheme {
     const preset = config.preset ?? DEFAULT_CONFIG.preset;

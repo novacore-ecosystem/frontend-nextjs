@@ -1,11 +1,7 @@
 import type * as React from "react";
 
 /**
- * Structural escape hatch for advanced style overrides (mirrors MUI's `sx`
- * shape without importing/re-exporting MUI's `SxProps<Theme>` type by
- * name — see mission rule "never leak MUI types"). Most components don't
- * need it; it exists for the rare advanced case per the explicit escape
- * hatch requirement.
+ * Structural escape hatch for advanced style overrides (mirrors MUI's `sx` shape without importing/re-exporting MUI's `SxProps<Theme>` type by name
  */
 export type NovaSx =
     | Record<string, unknown>

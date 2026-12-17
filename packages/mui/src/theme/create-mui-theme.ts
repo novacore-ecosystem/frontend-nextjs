@@ -2,10 +2,7 @@ import { createTheme, type Theme } from "@mui/material/styles";
 import type { ResolvedTheme, ThemeDensity, ThemeTokens } from "./types";
 
 /**
- * Semantic Tokens -> MUI Theme. The only file in the package allowed to
- * import `createTheme`/`Theme` from MUI directly — every component
- * downstream consumes the resulting theme through MUI's `useTheme()` /
- * `sx` internally, never through a type this package re-exports.
+ * Semantic Tokens -> MUI Theme
  */
 export function createMuiTheme(
     tokens: ThemeTokens,

@@ -19,9 +19,7 @@ export interface DateFieldProps {
 }
 
 /**
- * Wraps the native `<input type="date">` (via MUI TextField) rather than
- * pulling in `@mui/x-date-pickers` + a date-adapter dependency — keeps the
- * package lightweight for phase 1. Values are ISO date strings ("YYYY-MM-DD").
+ * Wraps the native `<input type="date">` (via MUI TextField) rather than pulling in `@mui/x-date-pickers` + a date-adapter dependency
  */
 export function DateField({
     value,

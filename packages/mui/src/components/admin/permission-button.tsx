@@ -6,11 +6,13 @@ import { usePermission } from "./use-permission";
 
 export interface PermissionButtonProps extends ButtonProps {
     permission: string | string[];
-    /** `"any"` (default) requires one of `permission`; `"all"` requires every one. Ignored for a single string. */
+    /** `"any"` (default) requires one of `permission` */
     mode?: "any" | "all";
 }
 
-/** `Button` that renders nothing when the current actor lacks `permission` — sugar over `<PermissionGate><Button/></PermissionGate>` for the common action-button case. */
+/**
+ * `Button` that renders nothing when the current actor lacks `permission`
+ */
 export function PermissionButton({
     permission,
     mode = "any",

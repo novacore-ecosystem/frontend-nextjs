@@ -23,7 +23,9 @@ const SIZE_TO_TEXT: Record<
     lg: "bodyLarge",
 };
 
-/** Formats amounts via `@novacore/frontend-foundation`'s `formatCurrency` (Intl-backed, locale/CLDR-correct). */
+/**
+ * Formats amounts via `@novacore/frontend-foundation`'s `formatCurrency` (Intl-backed, locale/CLDR-correct)
+ */
 export function Price({
     amount,
     currency,

@@ -33,7 +33,9 @@ function chipButtonStyle(active: boolean) {
     };
 }
 
-/** Dev/demo control panel for previewing mode, preset, radius, and density live. */
+/**
+ * Dev/demo control panel for previewing mode, preset, radius, and density live
+ */
 export function ThemeCustomizer() {
     const { config, resolved, setThemeConfig } = useClientTheme();
 

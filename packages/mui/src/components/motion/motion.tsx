@@ -10,7 +10,9 @@ export interface MotionProps {
     className?: string;
 }
 
-/** Optional, tasteful entrance animations. Respects `prefers-reduced-motion`. Only loaded by files that import it. */
+/**
+ * Optional, tasteful entrance animations
+ */
 export function FadeIn({
     children,
     delay = 0,

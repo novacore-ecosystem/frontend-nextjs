@@ -14,7 +14,7 @@ export interface HeaderProps {
     logo?: React.ReactNode;
     navigation?: React.ReactNode;
     actions?: React.ReactNode;
-    /** Rendered inside the mobile drawer when the menu button is tapped. */
+    /** Rendered inside the mobile drawer when the menu button is tapped */
     mobileNavigation?: React.ReactNode;
     sticky?: boolean;
     className?: string;

@@ -18,9 +18,7 @@ export interface ResponsiveImageProps {
 }
 
 /**
- * Thin wrapper over `next/image` — keeps Next's image optimization/loading
- * behavior intact (does not reimplement it) while adding aspect-ratio
- * framing, object-fit, and an error fallback as NovaCore-owned concerns.
+ * Thin wrapper over `next/image`
  */
 export function ResponsiveImage({
     src,

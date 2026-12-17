@@ -4,20 +4,16 @@ import * as React from "react";
 import { usePermission } from "./use-permission";
 
 export interface PermissionGateProps {
-    /** No permission set — always renders `children`. Lets call sites conditionally gate without a branch. */
+    /** No permission set */
     permission?: string | string[];
-    /** `"any"` (default) requires one of `permission`; `"all"` requires every one. Ignored for a single string. */
+    /** `"any"` (default) requires one of `permission` */
     mode?: "any" | "all";
     fallback?: React.ReactNode;
     children: React.ReactNode;
 }
 
 /**
- * Conditionally renders `children` based on the current actor's permissions, read from the
- * nearest `<PermissionProvider>`. Renders `fallback` (default `null`) when denied.
- *
- * With no `<PermissionProvider>` mounted, `usePermission()` is permissive — see its doc
- * comment. This component is a UX layer only, not an authorization boundary.
+ * Conditionally renders `children` based on the current actor's permissions
  */
 export function PermissionGate({
     permission,

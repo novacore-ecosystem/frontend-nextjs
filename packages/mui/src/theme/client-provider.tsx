@@ -32,18 +32,12 @@ export interface ClientProviderProps {
 }
 
 /**
- * Single high-level provider: MUI's Emotion cache (App Router SSR-safe via
- * `AppRouterCacheProvider`), `ThemeProvider`, `CssBaseline`, and NovaCore's
- * own theme resolution/state. Consumers never touch `createTheme`, Emotion,
- * or `ThemeProvider` directly.
+ * Single high-level provider
  */
 export function ClientProvider({ children, theme }: ClientProviderProps) {
     const [config, setThemeConfig] = React.useState<ThemeConfig>(theme ?? {});
     const resolved = React.useMemo(() => resolveTheme(config), [config]);
 
-    // Server and first client render always agree on "light" so there is no
-    // hydration mismatch; system preference is applied after mount, which
-    // trades a brief flash for correctness (documented limitation).
     const [systemMode, setSystemMode] = React.useState<"light" | "dark">(
         "light",
     );

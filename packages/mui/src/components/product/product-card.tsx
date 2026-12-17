@@ -30,7 +30,9 @@ export interface ProductCardProps {
     sx?: NovaSx;
 }
 
-/** Renders a `ProductCardViewModel` — map your ProductService DTO into this shape at the call site. */
+/**
+ * Renders a `ProductCardViewModel`
+ */
 export function ProductCard({
     product,
     onClick,

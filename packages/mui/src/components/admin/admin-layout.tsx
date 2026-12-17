@@ -13,7 +13,7 @@ import { useClientTheme } from "../../theme/client-provider";
 interface AdminLayoutContextValue {
     sidebarOpen: boolean;
     setSidebarOpen: (open: boolean) => void;
-    /** Desktop icon-only rail mode. The `sidebar` slot must read this itself (e.g. pass it to `<AdminSidebar collapsed>`) — the layout only owns the state and the rail width. */
+    /** Desktop icon-only rail mode */
     sidebarCollapsed: boolean;
     setSidebarCollapsed: (
         collapsed: boolean | ((prev: boolean) => boolean),
@@ -32,9 +32,9 @@ export function useAdminLayout(): AdminLayoutContextValue {
 }
 
 export interface AdminLayoutProps {
-    /** Rendered inside the desktop rail and the mobile drawer. Typically `<AdminSidebar>` — read `sidebarCollapsed` via `useAdminLayout()` to switch it to icon-only mode. */
+    /** Rendered inside the desktop rail and the mobile drawer */
     sidebar: React.ReactNode;
-    /** Rendered as the sticky topbar. Typically `<AdminHeader>`. */
+    /** Rendered as the sticky topbar */
     topbar?: React.ReactNode;
     children: React.ReactNode;
     className?: string;
@@ -44,7 +44,9 @@ export interface AdminLayoutProps {
     collapsedWidth?: number;
 }
 
-/** Generic admin shell: responsive sidebar rail/drawer + topbar + content. No domain assumptions. */
+/**
+ * Generic admin shell
+ */
 export function AdminLayout({
     sidebar,
     topbar,
@@ -70,9 +72,6 @@ export function AdminLayout({
             setSidebarCollapsed,
         }),
         [sidebarOpen, sidebarCollapsed]);
-    // The `sidebar` node is mounted twice (desktop rail + mobile drawer). Forcing
-    // `sidebarCollapsed: false` for the mobile copy keeps icon-only rail mode a
-    // desktop-only concept — a full-width mobile drawer has no reason to collapse.
     const mobileContextValue = React.useMemo<AdminLayoutContextValue>(
         () => ({ ...contextValue, sidebarCollapsed: false }),
         [contextValue]);

@@ -12,15 +12,12 @@ const PermissionContext = React.createContext<PermissionContextValue | null>(
 
 export interface PermissionProviderProps {
     children: React.ReactNode;
-    /** The current actor's owned permission keys — e.g. `CurrentUserAuthorization.permissions` from `@novacore/frontend-foundation`. */
+    /** The current actor's owned permission keys */
     permissions: readonly string[];
 }
 
 /**
- * Supplies owned permissions to `usePermission()`/`PermissionGate`/`PermissionBoundary`/`AdminSidebar`
- * for this subtree. Optional — components that consume permissions fall back to a permissive
- * "show everything" default when no provider is mounted, so apps that don't use the permission
- * system are unaffected.
+ * Supplies owned permissions to `usePermission()`/`PermissionGate`/`PermissionBoundary`/`AdminSidebar` for this subtree
  */
 export function PermissionProvider({
     children,
@@ -36,7 +33,9 @@ export function PermissionProvider({
     );
 }
 
-/** Raw context accessor — `null` when no `<PermissionProvider>` is mounted. Prefer `usePermission()` for gating logic. */
+/**
+ * Raw context accessor
+ */
 export function usePermissionContext(): PermissionContextValue | null {
     return React.useContext(PermissionContext);
 }

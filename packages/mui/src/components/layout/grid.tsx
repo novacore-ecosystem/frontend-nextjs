@@ -29,7 +29,9 @@ function toTemplateColumns(columns: ResponsiveValue<number> | undefined) {
     return out;
 }
 
-/** CSS-grid based layout — own responsive contract, not MUI's Grid item/xs/sm/md API. */
+/**
+ * CSS-grid based layout
+ */
 export function Grid({ columns, gap = 3, className, sx, children }: GridProps) {
     return (
         <MuiBox

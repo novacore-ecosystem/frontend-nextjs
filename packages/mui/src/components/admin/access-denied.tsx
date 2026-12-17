@@ -10,20 +10,22 @@ export interface AccessDeniedProps {
     title?: string;
     description?: string;
     icon?: React.ReactNode;
-    /** Strings are not localized here — pass translated copy from your own i18n setup via these props. */
+    /** Strings are not localized here */
     backLabel?: string;
     homeLabel?: string;
     backHref?: string;
     homeHref?: string;
     onBack?: () => void;
     onHome?: () => void;
-    /** Extra content rendered between the description and the actions, e.g. a support-contact link. */
+    /** Extra content rendered between the description and the actions, e.g. a support-contact link */
     children?: React.ReactNode;
     className?: string;
     sx?: NovaSx;
 }
 
-/** Reusable full-region access-denied state for `PermissionBoundary`'s default fallback or standalone route guards. UX only — the backend must still reject the underlying request. */
+/**
+ * Reusable full-region access-denied state for `PermissionBoundary`'s default fallback or standalone route guards
+ */
 export function AccessDenied({
     title = "Access denied",
     description = "You do not have permission to access this page.",

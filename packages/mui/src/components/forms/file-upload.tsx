@@ -17,7 +17,9 @@ export interface FileUploadProps {
     sx?: NovaSx;
 }
 
-/** Presentational drag/drop + click-to-browse area. Upload transport (to S3, an API, ...) is the application's responsibility. */
+/**
+ * Presentational drag/drop + click-to-browse area
+ */
 export function FileUpload({
     onFilesSelected,
     accept,

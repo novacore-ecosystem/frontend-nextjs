@@ -129,7 +129,7 @@ export function PageSection({
 export interface PageHeaderProps {
     title: string;
     description?: string;
-    /** Rendered inline next to the title, e.g. a `StatusBadge`/`Chip`. */
+    /** Rendered inline next to the title, e.g. a `StatusBadge`/`Chip` */
     status?: React.ReactNode;
     actions?: React.ReactNode;
     breadcrumb?: React.ReactNode;

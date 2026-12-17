@@ -47,21 +47,23 @@ function isHrefActive(
 
 export interface AdminSidebarProps {
     groups: AdminNavigationGroup[];
-    /** Owned permissions used to filter `permission`-tagged items. Falls back to the nearest `<PermissionProvider>` when omitted; if neither is present, every item renders ungated. */
+    /** Owned permissions used to filter `permission`-tagged items */
     permissions?: readonly string[];
-    /** Current location, e.g. from `usePathname()` — used to compute each item's `active` state. The sidebar has no router awareness of its own. */
+    /** Current location, e.g. from `usePathname()` */
     activeHref?: string;
-    /** Full custom renderer, given `{ item, active, collapsed, depth }`. Overrides the built-in icon+label+badge+chevron rendering entirely. */
+    /** Full custom renderer, given `{ item, active, collapsed, depth }` */
     renderItem?: AdminNavigationItemRenderer;
     header?: React.ReactNode;
     footer?: React.ReactNode;
-    /** Icon-only rail mode. */
+    /** Icon-only rail mode */
     collapsed?: boolean;
     className?: string;
     sx?: NovaSx;
 }
 
-/** Grouped, permission-aware admin navigation. Renders inside `<AdminLayout sidebar={...}>`. */
+/**
+ * Grouped, permission-aware admin navigation
+ */
 export function AdminSidebar({
     groups,
     permissions: permissionsProp,

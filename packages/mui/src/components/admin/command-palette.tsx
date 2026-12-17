@@ -45,9 +45,9 @@ export interface CommandPaletteAction {
 export interface CommandPaletteProps {
     open: boolean;
     onOpenChange: (open: boolean) => void;
-    /** Same groups passed to `<AdminSidebar>` — flattened, permission-filtered the same way, and searched by label. */
+    /** Same groups passed to `<AdminSidebar>` */
     navigationGroups?: AdminNavigationGroup[];
-    /** Owned permissions used to filter `permission`-tagged items. Falls back to the nearest `<PermissionProvider>` when omitted; if neither is present, every item is searchable. */
+    /** Owned permissions used to filter `permission`-tagged items */
     permissions?: readonly string[];
     onNavigate?: (item: AdminNavigationItem) => void;
     applications?: ApplicationDefinition[];
@@ -79,7 +79,9 @@ const SUBHEADER_SX = {
     lineHeight: "28px",
 };
 
-/** Cmd/Ctrl+K global search over navigation, quick actions, and application switching. Pair with `useCommandPalette()` for the keyboard shortcut. */
+/**
+ * Cmd/Ctrl+K global search over navigation, quick actions, and application switching
+ */
 export function CommandPalette({
     open,
     onOpenChange,
@@ -268,7 +270,9 @@ export function CommandPalette({
     );
 }
 
-/** Owns open/close state and the global Cmd/Ctrl+K shortcut for `<CommandPalette>`. */
+/**
+ * Owns open/close state and the global Cmd/Ctrl+K shortcut for `<CommandPalette>`
+ */
 export function useCommandPalette() {
     const [open, setOpen] = React.useState(false);
 

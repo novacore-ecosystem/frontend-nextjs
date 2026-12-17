@@ -18,7 +18,9 @@ export interface ProductVariantSelectorProps {
     sx?: NovaSx;
 }
 
-/** Fully controlled — no internal state, so it stays composable inside either server- or client-rendered trees. */
+/**
+ * Fully controlled
+ */
 export function ProductVariantSelector({
     label,
     options,
