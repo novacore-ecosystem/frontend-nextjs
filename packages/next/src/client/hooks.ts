@@ -172,8 +172,7 @@ export function usePermission() {
  * Theme mode of the visitor and a setter that remembers it
  */
 export function useThemeMode() {
-    const { config, state } = useNova();
-    const [mode, setModeState] = React.useState<ThemeMode>(state.themeMode);
+    const { config, themeMode: mode, setThemeMode } = useNova();
     const [prefersDark, setPrefersDark] = React.useState(false);
 
     React.useEffect(
@@ -193,11 +192,11 @@ export function useThemeMode() {
     const setMode = React.useCallback(
         (next: ThemeMode) => {
             savePreference(`${config.app.id}.theme`, next);
-            setModeState(next);
+            setThemeMode(next);
             const isDark = next === "system" ? prefersDark : next === "dark";
             document.documentElement.classList.toggle("dark", isDark);
         },
-        [config.app.id, prefersDark]);
+        [config.app.id, prefersDark, setThemeMode]);
 
     return { mode, resolvedMode, setMode };
 }

@@ -1,6 +1,7 @@
 import {
     createTranslator,
     type AppConfig,
+    type ThemeMode,
     type TranslationBundle,
     type TranslationDictionary,
     type Translator,
@@ -15,6 +16,10 @@ export interface NovaContextValue {
     state: NovaState;
     /** Translator of the active locale */
     t: Translator;
+    /** Theme mode of the visitor */
+    themeMode: ThemeMode;
+    /** Changes the theme mode for the current page */
+    setThemeMode: (mode: ThemeMode) => void;
 }
 
 const NovaContext = React.createContext<NovaContextValue | null>(null);
@@ -51,9 +56,10 @@ export function NovaProvider({
         },
         [config, messages, state.bootstrap, state.locale]);
 
+    const [themeMode, setThemeMode] = React.useState(state.themeMode);
     const value = React.useMemo(
-        () => ({ config, state, t }),
-        [config, state, t]);
+        () => ({ config, state, t, themeMode, setThemeMode }),
+        [config, state, t, themeMode]);
     return (
         <NovaContext.Provider value={value}>{children}</NovaContext.Provider>
     );
