@@ -2,7 +2,6 @@
 
 import { Check, Languages } from "lucide-react";
 import * as React from "react";
-import { isSupportedLocale } from "@novacore/frontend-foundation";
 import { useTranslation } from "../../i18n";
 import { cn } from "../../lib/cn";
 import {
@@ -43,11 +42,7 @@ export function LocaleSwitcher({
     const resolvedOptions =
         availableLocales ??
         i18n.locales.map(meta => ({ code: meta.code, label: meta.nativeName }));
-    const resolvedOnChange =
-        onLocaleChange ??
-        ((code: string) => {
-            if (isSupportedLocale(code)) i18n.setLocale(code);
-        });
+    const resolvedOnChange = onLocaleChange ?? i18n.setLocale;
     const current = resolvedOptions.find(
         option => option.code === resolvedLocale,
     );

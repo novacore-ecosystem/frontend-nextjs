@@ -22,10 +22,6 @@ export type {
     PermissionGroup,
     PermissionRecord,
     PermissionUiStatus,
-    PositionInput,
-    PositionRecord,
-    PositionService,
-    PositionTreeNode,
     RoleAssignableSubjectType,
     RoleAssignmentService,
     RoleInput,
@@ -59,17 +55,9 @@ export {
     type RolePermissionAssignmentProps,
 } from "../components/access-control/role-permission-assignment";
 export {
-    PositionPermissionAssignment,
-    type PositionPermissionAssignmentProps,
-} from "../components/access-control/position-permission-assignment";
-export {
     RoleAssignment,
     type RoleAssignmentProps,
 } from "../components/access-control/role-assignment";
-export {
-    PositionRoleAssignment,
-    type PositionRoleAssignmentProps,
-} from "../components/access-control/position-role-assignment";
 export {
     UserRoleAssignment,
     type UserRoleAssignmentProps,
@@ -91,18 +79,6 @@ export {
     type UserAuthorizationDetailProps,
 } from "../components/access-control/user-authorization-detail";
 export {
-    PositionHierarchy,
-    flattenPositionTree,
-    collectDescendantIds,
-    findPositionNode,
-    buildPositionTree,
-    type PositionHierarchyProps,
-} from "../components/access-control/position-hierarchy";
-export {
-    PositionSelector,
-    type PositionSelectorProps,
-} from "../components/access-control/position-selector";
-export {
     PermissionManagement,
     type PermissionManagementProps,
 } from "../components/access-control/permission-management";
@@ -114,10 +90,6 @@ export {
     RoleEditorPage,
     type RoleEditorPageProps,
 } from "../components/access-control/role-editor-page";
-export {
-    PositionManagement,
-    type PositionManagementProps,
-} from "../components/access-control/position-management";
 export {
     UserPermissionAssignment,
     type UserPermissionAssignmentProps,

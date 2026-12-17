@@ -10,14 +10,12 @@ export interface AccessControlNavigationOptions {
     labels?: {
         permissions?: string;
         roles?: string;
-        positions?: string;
         userPermissions?: string;
     };
     /** Hide specific entries, e.g. `{ userPermissions: true }` for an app that doesn't mount `UserPermissionAssignment`. */
     hidden?: {
         permissions?: boolean;
         roles?: boolean;
-        positions?: boolean;
         userPermissions?: boolean;
     };
 }
@@ -37,7 +35,6 @@ export function createAccessControlNavigation(
     const labels = {
         permissions: "Permissions",
         roles: "Roles",
-        positions: "Positions",
         userPermissions: "User Permissions",
         ...options.labels,
     };
@@ -65,16 +62,6 @@ export function createAccessControlNavigation(
                           label: labels.roles,
                           href: `${prefix}/roles`,
                           permission: AccessControlPermissions.role.view,
-                      },
-                  ]),
-            ...(hidden.positions
-                ? []
-                : [
-                      {
-                          id: "access-control-positions",
-                          label: labels.positions,
-                          href: `${prefix}/positions`,
-                          permission: AccessControlPermissions.position.view,
                       },
                   ]),
             ...(hidden.userPermissions
@@ -105,7 +92,6 @@ export function useAccessControlNavigation(
             labels: {
                 permissions: t("permissions.title"),
                 roles: t("roles.title"),
-                positions: t("positions.title"),
                 userPermissions: t("userPermissions.title"),
                 ...options.labels,
             },

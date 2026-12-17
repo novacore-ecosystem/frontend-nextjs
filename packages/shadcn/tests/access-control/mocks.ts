@@ -2,12 +2,10 @@ import type {
     AccessControlServices,
     PermissionDefinition,
     PermissionGroup,
-    PositionRecord,
     RoleRecord,
     SubjectDetail,
     SubjectSearchProvider,
 } from "../../src/components/access-control/types";
-import { buildPositionTree } from "../../src/components/access-control/position-hierarchy";
 
 export const MOCK_PERMISSION_GROUPS: PermissionGroup[] = [
     {
@@ -113,15 +111,11 @@ export function createMockSubjectProvider(
  */
 export function createMockServices(seed?: {
     roles?: RoleRecord[];
-    positions?: PositionRecord[];
     assignments?: Record<string, string[]>;
     roleAssignments?: Record<string, string[]>;
 }): AccessControlServices {
     const roles = new Map<string, RoleRecord>(
         (seed?.roles ?? []).map(role => [role.id, role]),
-    );
-    const positions = new Map<string, PositionRecord>(
-        (seed?.positions ?? []).map(position => [position.id, position]),
     );
     const assignments = new Map<string, string[]>(
         Object.entries(seed?.assignments ?? {}),
@@ -130,7 +124,6 @@ export function createMockServices(seed?: {
         Object.entries(seed?.roleAssignments ?? {}),
     );
     let roleSeq = 0;
-    let positionSeq = 0;
 
     return {
         roles: {
@@ -172,52 +165,6 @@ export function createMockServices(seed?: {
             async delete(id) {
                 roles.delete(id);
                 assignments.delete(`role:${id}`);
-            },
-        },
-        positions: {
-            async getList({ keyword, page = 1, pageSize = 20 }) {
-                const all = [...positions.values()].filter(
-                    position =>
-                        !keyword ||
-                        position.name
-                            .toLowerCase()
-                            .includes(keyword.toLowerCase()),
-                );
-                const start = (page - 1) * pageSize;
-                const items = all.slice(start, start + pageSize);
-                return {
-                    items,
-                    pageNumber: page,
-                    pageSize,
-                    totalCount: all.length,
-                    hasNextPage: start + pageSize < all.length,
-                    hasPreviousPage: page > 1,
-                    totalPages: Math.max(1, Math.ceil(all.length / pageSize)),
-                };
-            },
-            async getTree() {
-                return buildPositionTree([...positions.values()]);
-            },
-            async getById(id) {
-                return positions.get(id) ?? null;
-            },
-            async create(input) {
-                const id = `position-${++positionSeq}`;
-                const record: PositionRecord = { id, ...input };
-                positions.set(id, record);
-                assignments.set(`position:${id}`, []);
-                return record;
-            },
-            async update(id, input) {
-                const existing = positions.get(id);
-                if (!existing) throw new Error(`Unknown position: ${id}`);
-                const updated = { ...existing, ...input };
-                positions.set(id, updated);
-                return updated;
-            },
-            async delete(id) {
-                positions.delete(id);
-                assignments.delete(`position:${id}`);
             },
         },
         assignments: {

@@ -59,6 +59,11 @@ export interface ThemeConfig {
     radius?: ThemeRadius;
     /** Final override layer — wins over everything else. Partial token values. */
     overrides?: Partial<ThemeTokens>;
+    /** Token overrides of one mode, applied after `overrides` */
+    tokens?: {
+        light?: Partial<ThemeTokens>;
+        dark?: Partial<ThemeTokens>;
+    };
 }
 
 export interface ResolvedTheme {

@@ -1,3 +1,4 @@
+import { theme } from "./theme";
 import { zhCN as foundationZhCN } from "@novacore/frontend-foundation";
 import type { en } from "../en";
 import {
@@ -5,7 +6,6 @@ import {
     assignment,
     auditLog,
     permissions,
-    positions,
     quickReview,
     roleAssignment,
     roleEditor,
@@ -42,7 +42,7 @@ export const zhCN = {
     permissions,
     roles,
     roleEditor,
-    positions,
+    theme,
     assignment,
     roleAssignment,
     userPermissions,

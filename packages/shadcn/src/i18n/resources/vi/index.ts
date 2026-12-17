@@ -1,3 +1,4 @@
+import { theme } from "./theme";
 import { vi as foundationVi } from "@novacore/frontend-foundation";
 import type { en } from "../en";
 import {
@@ -5,7 +6,6 @@ import {
     assignment,
     auditLog,
     permissions,
-    positions,
     quickReview,
     roleAssignment,
     roleEditor,
@@ -42,7 +42,7 @@ export const vi = {
     permissions,
     roles,
     roleEditor,
-    positions,
+    theme,
     assignment,
     roleAssignment,
     userPermissions,

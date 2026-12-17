@@ -84,7 +84,7 @@ export function EffectivePermissions({
                     map.set(id, { id, sources: [{ type: "direct" }] });
                 }
 
-                if (subjectType === "position" || subjectType === "user") {
+                if (subjectType === "user") {
                     const roleAssignments = requireAccessControlService(
                         services,
                         "roleAssignments");

@@ -323,10 +323,6 @@ export type {
     PermissionGroup,
     PermissionRecord,
     PermissionUiStatus,
-    PositionInput,
-    PositionRecord,
-    PositionService,
-    PositionTreeNode,
     RoleAssignableSubjectType,
     RoleAssignmentService,
     RoleInput,
@@ -369,17 +365,9 @@ export {
     type RolePermissionAssignmentProps,
 } from "./components/access-control/role-permission-assignment";
 export {
-    PositionPermissionAssignment,
-    type PositionPermissionAssignmentProps,
-} from "./components/access-control/position-permission-assignment";
-export {
     RoleAssignment,
     type RoleAssignmentProps,
 } from "./components/access-control/role-assignment";
-export {
-    PositionRoleAssignment,
-    type PositionRoleAssignmentProps,
-} from "./components/access-control/position-role-assignment";
 export {
     UserRoleAssignment,
     type UserRoleAssignmentProps,
@@ -401,18 +389,6 @@ export {
     type UserAuthorizationDetailProps,
 } from "./components/access-control/user-authorization-detail";
 export {
-    PositionHierarchy,
-    flattenPositionTree,
-    collectDescendantIds,
-    findPositionNode,
-    buildPositionTree,
-    type PositionHierarchyProps,
-} from "./components/access-control/position-hierarchy";
-export {
-    PositionSelector,
-    type PositionSelectorProps,
-} from "./components/access-control/position-selector";
-export {
     PermissionManagement,
     type PermissionManagementProps,
 } from "./components/access-control/permission-management";
@@ -424,10 +400,6 @@ export {
     RoleEditorPage,
     type RoleEditorPageProps,
 } from "./components/access-control/role-editor-page";
-export {
-    PositionManagement,
-    type PositionManagementProps,
-} from "./components/access-control/position-management";
 export {
     UserPermissionAssignment,
     type UserPermissionAssignmentProps,
@@ -459,19 +431,8 @@ export type {
     NotificationStatus,
     NotificationTypeRenderConfig,
 } from "./components/notifications/types";
-export {
-    useNotifications,
-    type NotificationRealtimeHub,
-    type UseNotificationsOptions,
-    type UseNotificationsResult,
-} from "./components/notifications/use-notifications";
 
 // Auth
-export {
-    useAuth,
-    type UseAuthOptions,
-    type UseAuthResult,
-} from "./components/auth/use-auth";
 
 // User Profile
 export {
@@ -486,11 +447,6 @@ export type {
     UserProfileUpdateInput,
     UserProfileService,
 } from "./components/user-profile/types";
-export {
-    useUserProfile,
-    type UseUserProfileOptions,
-    type UseUserProfileResult,
-} from "./components/user-profile/use-user-profile";
 
 // Tenant
 export { useTenantLoginConfiguration } from "./lib/tenant-login-config";
@@ -504,28 +460,6 @@ export type {
 } from "./components/tenant/types";
 
 // Bootstrap
-export {
-    buildInitialAuthState,
-    AUTH_COOKIE_NAMES,
-    type InitialAuthState,
-    type InitialAuthStateCookies,
-} from "./lib/initial-auth-state";
-export {
-    BOOTSTRAP_VERSION_COOKIE_NAME,
-    parseBootstrapVersionCookie,
-    writeBootstrapVersionCookie,
-    clearBootstrapVersionCookie,
-} from "./lib/bootstrap-marker-cookie";
-export {
-    shouldFetchBootstrapOnServer,
-    type BootstrapSsrDecisionInput,
-} from "./lib/bootstrap-ssr";
-export {
-    useBootstrapRealtime,
-    type BootstrapRealtimeHub,
-    type UseBootstrapRealtimeOptions,
-} from "./components/bootstrap/use-bootstrap-realtime";
-export { createLocalStorageBootstrapStorage } from "./lib/bootstrap-local-storage";
 
 // Utility
 export { cn } from "./lib/cn";

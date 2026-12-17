@@ -37,17 +37,19 @@ export interface I18nProviderProps {
 }
 
 export interface I18nContextValue {
-    locale: Locale;
-    setLocale: (locale: Locale) => void;
+    locale: string;
+    setLocale: (locale: string) => void;
     t: Translator;
     /** Every supported locale's metadata, in canonical order — ready for a locale selector. */
-    locales: readonly LocaleMetadata[];
+    locales:
+        | readonly Pick<LocaleMetadata, "code" | "nativeName">[]
+        | readonly { code: string; nativeName: string }[];
 }
 
 const I18nContext = React.createContext<I18nContextValue | null>(null);
 
 const DEFAULT_TRANSLATOR = createTranslator(
-    { fallback: BUILTIN_TRANSLATIONS },
+    { layers: [BUILTIN_TRANSLATIONS] },
     { locale: DEFAULT_LOCALE, fallbackLocale: DEFAULT_LOCALE });
 
 function warnNoProvider() {
@@ -95,7 +97,8 @@ export function I18nProvider({
     const locale = controlledLocale ?? internalLocale;
 
     const setLocale = React.useCallback(
-        (next: Locale) => {
+        (value: string) => {
+            const next = value as Locale;
             if (controlledLocale === undefined) setInternalLocale(next);
             onLocaleChange?.(next);
         },
@@ -105,9 +108,8 @@ export function I18nProvider({
         () =>
             createTranslator(
                 {
-                    tenant: tenantTranslations,
-                    application: translations,
-                    fallback: BUILTIN_TRANSLATIONS,
+                    overrides: tenantTranslations?.[locale],
+                    layers: [translations ?? {}, BUILTIN_TRANSLATIONS],
                 },
                 { locale, fallbackLocale, onMissingKey }),
         [
@@ -136,4 +138,19 @@ export function useI18nContext(): I18nContextValue {
 /** Primary hook for components: `const { t, locale, setLocale } = useTranslation();`. Works with zero setup — falls back to this package's built-in English dictionary when no `<I18nProvider>` is mounted. */
 export function useTranslation(): I18nContextValue {
     return useI18nContext();
+}
+
+/**
+ * Supplies the translation context from a locale mechanism owned by someone else
+ */
+export function I18nBridge({
+    value,
+    children,
+}: {
+    value: I18nContextValue;
+    children: React.ReactNode;
+}) {
+    return (
+        <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
+    );
 }

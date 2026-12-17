@@ -157,26 +157,6 @@ export interface RoleInput {
     description?: string;
 }
 
-export interface PositionRecord {
-    id: string;
-    name: string;
-    code?: string;
-    description?: string;
-    /** `null` for a root (no superior) position. */
-    parentId: string | null;
-}
-
-export interface PositionInput {
-    name: string;
-    code?: string;
-    description?: string;
-    parentId: string | null;
-}
-
-export interface PositionTreeNode extends PositionRecord {
-    children: PositionTreeNode[];
-}
-
 /**
  * The set of permissions assigned to a subject (role/position/user), plus two optional
  * read-only overlays the tree renders as locked-and-checked: `inheritedPermissionIds`
@@ -211,10 +191,10 @@ export interface EffectivePermission {
  * `PermissionAssignment` itself rather than a second, app-local reimplementation of the same tree/
  * dirty-state/save flow.
  */
-export type AccessControlSubjectType = "role" | "position" | "user" | "tenant";
+export type AccessControlSubjectType = "role" | "user" | "tenant";
 
-/** Positions and Users can hold Roles; Roles cannot (no "Role Group" concept — see `docs/access-control.md`). */
-export type RoleAssignableSubjectType = "position" | "user";
+/** Subjects that can hold roles. */
+export type RoleAssignableSubjectType = "user";
 
 /**
  * An explicit mutation to apply to a subject's assignment set — never a full replacement list.
@@ -236,15 +216,6 @@ export interface RoleService {
     getById(id: string): Promise<RoleRecord | null>;
     create(input: RoleInput): Promise<RoleRecord>;
     update(id: string, input: RoleInput): Promise<RoleRecord>;
-    delete(id: string): Promise<void>;
-}
-
-export interface PositionService {
-    getList(request: CriteriaRequest): Promise<PaginatedResult<PositionRecord>>;
-    getTree(): Promise<PositionTreeNode[]>;
-    getById(id: string): Promise<PositionRecord | null>;
-    create(input: PositionInput): Promise<PositionRecord>;
-    update(id: string, input: PositionInput): Promise<PositionRecord>;
     delete(id: string): Promise<void>;
 }
 
@@ -347,7 +318,6 @@ export interface AuditLogService {
  */
 export interface AccessControlServices {
     roles: RoleService;
-    positions: PositionService;
     assignments: PermissionAssignmentService;
     roleAssignments: RoleAssignmentService;
     auditLogs?: AuditLogService;

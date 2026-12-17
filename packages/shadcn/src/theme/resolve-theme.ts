@@ -45,6 +45,9 @@ export function resolveTheme(config: ThemeConfig = {}): ResolvedTheme {
         Object.assign(dark, config.overrides);
     }
 
+    Object.assign(light, config.tokens?.light);
+    Object.assign(dark, config.tokens?.dark);
+
     return { mode, base, color, style, radius, light, dark };
 }
 
@@ -59,6 +62,25 @@ export function tokensToCssVars(tokens: ThemeTokens): Record<string, string> {
         }
     }
     return vars;
+}
+
+const UNSAFE_CSS = /[;{}<>]/;
+
+function toDeclarations(tokens: ThemeTokens): string {
+    return Object.entries(tokensToCssVars(tokens))
+        .filter(([key, value]) => !UNSAFE_CSS.test(key + value))
+        .map(([key, value]) => `${key}:${value}`)
+        .join(";");
+}
+
+/**
+ * Renders both modes of a theme as a stylesheet
+ *
+ * @remarks
+ * Token values can come from remote settings, so any value able to close the declaration or the style tag is dropped.
+ */
+export function themeToCss(theme: ResolvedTheme): string {
+    return `:root{${toDeclarations(theme.light)}}.dark{${toDeclarations(theme.dark)}}`;
 }
 
 export { ACCENT_COLORS };

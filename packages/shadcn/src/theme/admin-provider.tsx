@@ -1,13 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { resolveTheme, tokensToCssVars } from "./resolve-theme";
-import type {
-    ResolvedTheme,
-    ThemeConfig,
-    ThemeMode,
-    ThemeTokens,
-} from "./types";
+import { resolveTheme, themeToCss } from "./resolve-theme";
+import type { ResolvedTheme, ThemeConfig, ThemeMode } from "./types";
 
 interface ThemeContextValue {
     config: ThemeConfig;
@@ -27,21 +22,19 @@ function getSystemMode(): "light" | "dark" {
         : "light";
 }
 
-function applyTokens(root: HTMLElement, tokens: ThemeTokens) {
-    const vars = tokensToCssVars(tokens);
-    for (const [key, value] of Object.entries(vars)) {
-        root.style.setProperty(key, value);
-    }
-}
-
 export interface AdminProviderProps {
     children: React.ReactNode;
     theme?: ThemeConfig;
+    /** Mode owned by the caller, overrides the mode of `theme` */
+    mode?: ThemeMode;
 }
 
-export function AdminProvider({ children, theme }: AdminProviderProps) {
+export function AdminProvider({ children, theme, mode }: AdminProviderProps) {
     const [config, setThemeConfig] = React.useState<ThemeConfig>(theme ?? {});
-    const resolved = React.useMemo(() => resolveTheme(config), [config]);
+    const resolved = React.useMemo(
+        () => resolveTheme(mode ? { ...config, mode } : config),
+        [config, mode]);
+    const css = React.useMemo(() => themeToCss(resolved), [resolved]);
 
     const [systemMode, setSystemMode] = React.useState<"light" | "dark">(
         "light",
@@ -65,9 +58,6 @@ export function AdminProvider({ children, theme }: AdminProviderProps) {
         () => {
             const root = document.documentElement;
             root.classList.toggle("dark", effectiveMode === "dark");
-            applyTokens(
-                root,
-            effectiveMode === "dark" ? resolved.dark : resolved.light);
             root.setAttribute("data-nc-base", resolved.base);
             root.setAttribute("data-nc-color", resolved.color);
             root.setAttribute("data-nc-style", resolved.style);
@@ -79,7 +69,10 @@ export function AdminProvider({ children, theme }: AdminProviderProps) {
         [config, resolved, effectiveMode]);
 
     return (
-        <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
+        <ThemeContext.Provider value={value}>
+            <style data-nc-theme>{css}</style>
+            {children}
+        </ThemeContext.Provider>
     );
 }
 

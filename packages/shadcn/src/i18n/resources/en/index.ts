@@ -1,10 +1,10 @@
+import { theme } from "./theme";
 import { en as foundationEn } from "@novacore/frontend-foundation";
 import {
     accessControlNavigation,
     assignment,
     auditLog,
     permissions,
-    positions,
     quickReview,
     roleAssignment,
     roleEditor,
@@ -51,7 +51,7 @@ export const en = {
     permissions,
     roles,
     roleEditor,
-    positions,
+    theme,
     assignment,
     roleAssignment,
     userPermissions,

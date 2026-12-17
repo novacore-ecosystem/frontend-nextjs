@@ -1,0 +1,1 @@
+export const theme = { light: "浅色", dark: "深色", system: "跟随系统" };

@@ -33,7 +33,7 @@ function renderRoleAssignment(roleAssignments: Record<string, string[]> = {}) {
         services,
         ...render(
             <AccessControlProvider services={services}>
-                <RoleAssignment subjectType="position" subjectId="pos-1" />
+                <RoleAssignment subjectType="user" subjectId="user-1" />
             </AccessControlProvider>,
         ),
     };
@@ -41,7 +41,7 @@ function renderRoleAssignment(roleAssignments: Record<string, string[]> = {}) {
 
 describe("RoleAssignment", () => {
     it("lists roles and pre-checks the subject's currently assigned ones", async () => {
-        renderRoleAssignment({ "position:pos-1": ["role-1"] });
+        renderRoleAssignment({ "user:user-1": ["role-1"] });
         const row1 = (await screen.findByText("Order Manager")).closest("tr")!;
         const row2 = (await screen.findByText("Shipping Manager")).closest(
             "tr",
@@ -76,8 +76,8 @@ describe("RoleAssignment", () => {
 
         await waitFor(async () => {
             const assigned = await services.roleAssignments.getAssignedRoleIds(
-                "position",
-                "pos-1",
+                "user",
+                "user-1",
             );
             expect(assigned).toEqual(["role-2"]);
         });
@@ -88,8 +88,8 @@ describe("RoleAssignment", () => {
         render(
             <AccessControlProvider services={services}>
                 <RoleAssignment
-                    subjectType="position"
-                    subjectId="pos-1"
+                    subjectType="user"
+                    subjectId="user-1"
                     readOnly
                 />
             </AccessControlProvider>,
