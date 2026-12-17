@@ -48,6 +48,10 @@
     "./nova": {
       "types": "./dist/exports/nova.d.ts",
       "import": "./dist/exports/nova.js"
+    },
+    "./configuration": {
+      "types": "./dist/exports/configuration.d.ts",
+      "import": "./dist/exports/configuration.js"
     }
   },
   "files": [

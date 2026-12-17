@@ -1,3 +1,4 @@
+import { configuration } from "./configuration";
 import { theme } from "./theme";
 import { en as foundationEn } from "@novacore/frontend-foundation";
 import {
@@ -42,6 +43,7 @@ export const en = {
     roles,
     roleEditor,
     theme,
+    configuration,
     assignment,
     roleAssignment,
     userPermissions,
