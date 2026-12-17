@@ -1,0 +1,10 @@
+dist
+node_modules
+.next
+.wolf
+.codegraph
+*.md
+*.json
+pnpm-lock.yaml
+*.css
+next-env.d.ts

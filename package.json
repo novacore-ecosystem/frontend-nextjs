@@ -6,13 +6,23 @@
   "scripts": {
     "build": "pnpm --filter=./packages/* build",
     "dev:playground": "pnpm --filter @novacore/playground dev",
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm -r typecheck",
+    "format": "prettier --write \"packages/*/src/**/*.{ts,tsx}\" \"packages/*/tests/**/*.{ts,tsx}\" \"apps/*/src/**/*.{ts,tsx}\" && eslint -c eslint.format.config.mjs --fix \"packages/*/src\" \"apps/*/src\""
   },
   "keywords": [],
   "author": "",
   "license": "UNLICENSED",
   "packageManager": "pnpm@10.15.0",
   "pnpm": {
-    "onlyBuiltDependencies": ["esbuild", "sharp"]
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
+  },
+  "devDependencies": {
+    "@stylistic/eslint-plugin": "^4.4.1",
+    "eslint": "^9.39.5",
+    "prettier": "^3.10.3",
+    "typescript-eslint": "^8.76.0"
   }
 }
