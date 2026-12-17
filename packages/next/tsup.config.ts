@@ -1,0 +1,24 @@
+import { defineConfig } from "tsup";
+
+const shared = {
+    format: ["esm" as const],
+    dts: true,
+    sourcemap: true,
+    target: "es2022",
+    external: ["react", "next", "@novacore/frontend-foundation"],
+};
+
+export default defineConfig([
+    {
+        ...shared,
+        entry: {
+            "server/index": "src/server/index.ts",
+            "middleware/index": "src/middleware/index.ts",
+        },
+    },
+    {
+        ...shared,
+        entry: { "client/index": "src/client/index.ts" },
+        banner: { js: '"use client";' },
+    },
+]);
