@@ -18,23 +18,19 @@ import type {
 } from "./types";
 
 export interface PermissionAssignmentProps {
-    /** The application's permission catalog — the same one passed to `PermissionManagement`/`RoleManagement`/`PositionManagement`. */
+    /** The application's permission catalog */
     permissions: PermissionDefinition[];
     subjectType: AccessControlSubjectType;
     subjectId: string;
-    /** Locks every checkbox and hides Save/Cancel — for a view-only audit surface. */
+    /** Locks every checkbox and hides Save/Cancel */
     readOnly?: boolean;
-    /** Called after a successful save with the newly assigned permission ids. */
+    /** Called after a successful save with the newly assigned permission ids */
     onSaved?: (permissionIds: string[]) => void;
     className?: string;
 }
 
 /**
- * The one reusable permission-assignment surface behind `RolePermissionAssignment`/
- * `PositionPermissionAssignment`/`UserPermissionAssignment`'s single-subject path — owns
- * assignment loading, catalog resolution (via `resolvePermissionCatalog`), selection state,
- * inherited/read-only overlays, dirty-state tracking, and save/cancel. Not coupled to Role
- * specifically: `subjectType`/`subjectId` is the entire per-subject API surface.
+ * The one reusable permission-assignment surface behind `RolePermissionAssignment`/ `PositionPermissionAssignment`/`UserPermissionAssignment`'s single-subject path
  */
 export function PermissionAssignment({
     permissions,
@@ -108,10 +104,6 @@ export function PermissionAssignment({
         setSaving(true);
         setSaveError(null);
         try {
-            // Compute the explicit delta scoped to this host's own `permissions` catalog only — an id
-            // outside `catalogIds` (granted by a different application) is never inspected here, so it
-            // can never end up in `grant`/`revoke` regardless of what `draftIds` happens to contain.
-            // This is the actual safety boundary, not just careful bookkeeping in `draftIds`.
             const beforeInScope = new Set(
                 assigned.permissionIds.filter(id => catalogIds.has(id)),
             );

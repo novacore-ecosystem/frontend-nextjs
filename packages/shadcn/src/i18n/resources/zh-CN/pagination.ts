@@ -1,6 +1,6 @@
 import type { pagination as enPagination } from "../en/pagination";
 
-/** Simplified Chinese translation of `resources/en/pagination.ts`. Kept shape-complete via `satisfies typeof enPagination`. */
+/** Simplified Chinese translation of `resources/en/pagination.ts` */
 export const pagination = {
     showing: "显示第 {{from}}–{{to}} 条，共 {{total}} 条",
     rowsPerPage: "每页行数",

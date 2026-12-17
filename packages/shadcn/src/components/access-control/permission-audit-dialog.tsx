@@ -10,11 +10,13 @@ export interface PermissionAuditDialogProps {
     onOpenChange: (open: boolean) => void;
     subjectType: AccessControlSubjectType;
     subjectId: string;
-    /** Shown in the dialog title, e.g. the role/user's display name — falls back to a generic title when omitted. */
+    /** Shown in the dialog title, e.g. the role/user's display name */
     subjectLabel?: string;
 }
 
-/** `<PermissionAuditHistory>` behind a controlled `Dialog` — the "View change history" action on `RoleEditorPage` and `UserPermissionAssignment`'s per-row action both open this. */
+/**
+ * `<PermissionAuditHistory>` behind a controlled `Dialog`
+ */
 export function PermissionAuditDialog({
     open,
     onOpenChange,

@@ -3,20 +3,22 @@ import { cn } from "../../lib/cn";
 import { Button } from "../ui/button";
 
 export interface FilterToolbarProps {
-    /** Typically a `SearchInput`. */
+    /** Typically a `SearchInput` */
     search?: React.ReactNode;
-    /** Filter controls (e.g. `Select`s) rendered after `search`. */
+    /** Filter controls (e.g. `Select`s) rendered after `search` */
     filters?: React.ReactNode;
-    /** Shown only when `hasActiveFilters` is true. */
+    /** Shown only when `hasActiveFilters` is true */
     onClearFilters?: () => void;
     hasActiveFilters?: boolean;
     clearFiltersLabel?: string;
-    /** Trailing controls, e.g. a primary "Create" button. */
+    /** Trailing controls, e.g. a primary "Create" button */
     actions?: React.ReactNode;
     className?: string;
 }
 
-/** Search + filter controls + clear-all + trailing actions, in one row. Composition only — filter state and options are owned by the caller. */
+/**
+ * Search + filter controls + clear-all + trailing actions, in one row
+ */
 export function FilterToolbar({
     search,
     filters,

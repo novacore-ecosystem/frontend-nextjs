@@ -17,12 +17,14 @@ export interface ApplicationSwitcherProps {
     applications: ApplicationDefinition[];
     currentId: string;
     onSelect?: (application: ApplicationDefinition) => void;
-    /** Heading shown above the list, e.g. "Business Ecosystem". */
+    /** Heading shown above the list, e.g. "Business Ecosystem" */
     label?: string;
     className?: string;
 }
 
-/** Lets the current admin quickly jump between related NovaCore applications (OMS, CMS, ...). Applications are entirely consumer-supplied — nothing here is hard-coded. */
+/**
+ * Lets the current admin quickly jump between related NovaCore applications (OMS, CMS, ...)
+ */
 export function ApplicationSwitcher({
     applications,
     currentId,

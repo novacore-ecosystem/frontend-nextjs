@@ -23,13 +23,7 @@ export interface PermissionAuditHistoryProps {
 }
 
 /**
- * Change history for one subject's roles/direct permissions — a list of changes (count-only,
- * cheap to fetch) that drills into a detail view (fetched lazily, only for the row actually
- * opened) showing exactly what was granted/revoked. Renders nothing (not an error, not an empty
- * state) when the host application hasn't wired up `AccessControlServices.auditLogs` — that
- * service is optional by design (see its own doc comment), and this component is meant to be
- * mounted unconditionally by a caller that doesn't want to duplicate the "do we have this
- * service" check itself.
+ * Change history for one subject's roles/direct permissions
  */
 export function PermissionAuditHistory({
     subjectType,

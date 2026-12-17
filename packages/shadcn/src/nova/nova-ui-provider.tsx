@@ -58,7 +58,7 @@ function UiBridge({ children }: { children: React.ReactNode }) {
 }
 
 /**
- * The single provider of an app: sessions, remote overrides, translations and theme
+ * The single provider of an app
  */
 export function NovaUiProvider({
     messages,

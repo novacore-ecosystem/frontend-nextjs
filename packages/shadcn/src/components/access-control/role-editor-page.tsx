@@ -19,22 +19,18 @@ import { RolePermissionAssignment } from "./role-permission-assignment";
 import type { PermissionDefinition, RoleRecord } from "./types";
 
 export interface RoleEditorPageProps {
-    /** undefined = create mode. */
+    /** undefined = create mode */
     roleId?: string;
     permissions: PermissionDefinition[];
     onBack: () => void;
-    /** Called after a successful create OR update, with the resulting RoleRecord. The app decides what to do next (e.g. navigate to the edit route for a newly-created role so permission editing continues there). */
+    /** Called after a successful create OR update, with the resulting RoleRecord */
     onSaved?: (role: RoleRecord) => void;
     readOnly?: boolean;
     className?: string;
 }
 
 /**
- * A dedicated Role Editor page — replaces the previous Sheet+Tabs edit flow. Handles both create
- * and edit in one component: create mode has no role id yet (`RoleInput` doesn't accept initial
- * permissions), so the permission picker only appears once an id exists — either because we're
- * editing an existing role, or because a create-mode Save just produced one and the app re-rendered
- * this component with `roleId` set (see `onSaved`).
+ * A dedicated Role Editor page
  */
 export function RoleEditorPage({
     roleId,

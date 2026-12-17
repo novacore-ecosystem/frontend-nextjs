@@ -11,7 +11,9 @@ export interface HowToProps {
     className?: string;
 }
 
-/** Subtle, reusable page-level guidance box — icon + title + body + optional link. Content is always caller-supplied; this component has no domain knowledge of its own. */
+/**
+ * Subtle, reusable page-level guidance box
+ */
 export function HowTo({
     icon,
     title,

@@ -1,4 +1,4 @@
-/** `UserProfilePage`'s own UI text. English baseline — `vi`/`zh-CN` are shape-checked against this file. */
+/** `UserProfilePage`'s own UI text */
 export const profile = {
     title: "Profile",
     description: "Manage your personal information and account details.",

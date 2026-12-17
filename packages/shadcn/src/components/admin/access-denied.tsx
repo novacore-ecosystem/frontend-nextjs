@@ -8,7 +8,7 @@ import { cn } from "../../lib/cn";
 import { Button } from "../ui/button";
 
 export interface AccessDeniedProps {
-    /** Defaults resolve via the shared translation system (`accessDenied.*`) — pass these only for an intentional override. */
+    /** Defaults resolve via the shared translation system (`accessDenied.*`) */
     title?: string;
     description?: string;
     icon?: React.ReactNode;
@@ -18,12 +18,14 @@ export interface AccessDeniedProps {
     homeHref?: string;
     onBack?: () => void;
     onHome?: () => void;
-    /** Extra content rendered between the description and the actions, e.g. a support-contact link. */
+    /** Extra content rendered between the description and the actions, e.g. a support-contact link */
     children?: React.ReactNode;
     className?: string;
 }
 
-/** Reusable full-region access-denied state for `PermissionBoundary`'s default fallback or standalone route guards. UX only — the backend must still reject the underlying request. */
+/**
+ * Reusable full-region access-denied state for `PermissionBoundary`'s default fallback or standalone route guards
+ */
 export function AccessDenied({
     title,
     description,

@@ -17,7 +17,7 @@ export interface LocaleOption {
 }
 
 export interface LocaleSwitcherProps {
-    /** Omit to auto-source from the nearest `<I18nProvider>` — pass explicitly only to override its list/selection/handler. */
+    /** Omit to auto-source from the nearest `<I18nProvider>` */
     locale?: string;
     availableLocales?: LocaleOption[];
     onLocaleChange?: (code: string) => void;
@@ -25,11 +25,7 @@ export interface LocaleSwitcherProps {
 }
 
 /**
- * Auto-sources `locale`/`availableLocales`/`onLocaleChange` from the nearest `<I18nProvider>`
- * when they're omitted (same "controlled-with-context-fallback" pattern as `AdminSidebar`'s
- * `permissions` prop) — usable as `<LocaleSwitcher />` with zero wiring. Still fully
- * presentational underneath: pass any of the three props explicitly to override the context
- * default, e.g. for a consumer with its own locale mechanism.
+ * Auto-sources `locale`/`availableLocales`/`onLocaleChange` from the nearest `<I18nProvider>` when they're omitted (same "controlled-with-context-fallback" pattern as `AdminSidebar`'s `permissions` prop)
  */
 export function LocaleSwitcher({
     locale,

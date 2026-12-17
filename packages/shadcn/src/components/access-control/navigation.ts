@@ -5,14 +5,14 @@ import type { NavigationGroup } from "../admin/nav-types";
 import { AccessControlPermissions } from "./access-control-permissions";
 
 export interface AccessControlNavigationOptions {
-    /** Overrides the group's own title. Defaults to a plain "Access Control" label — pass a translated string, or use `useAccessControlNavigation` for an auto-translated default. */
+    /** Overrides the group's own title */
     title?: string;
     labels?: {
         permissions?: string;
         roles?: string;
         userPermissions?: string;
     };
-    /** Hide specific entries, e.g. `{ userPermissions: true }` for an app that doesn't mount `UserPermissionAssignment`. */
+    /** Hide specific entries */
     hidden?: {
         permissions?: boolean;
         roles?: boolean;
@@ -21,12 +21,7 @@ export interface AccessControlNavigationOptions {
 }
 
 /**
- * Builds a ready-to-render `NavigationGroup` for `AdminSidebar`/`CommandPalette` (section 15).
- * `basePath` is the route prefix the consuming application mounts these pages under (e.g.
- * `/admin/access-control`) — this module never assumes a route of its own (section 14). A
- * plain function (not a hook) so it can be called from outside React render, e.g. a static
- * nav config module; labels default to English. Prefer `useAccessControlNavigation` inside a
- * component for labels that follow the active `I18nProvider` locale automatically.
+ * Builds a ready-to-render `NavigationGroup` for `AdminSidebar`/`CommandPalette` (section 15)
  */
 export function createAccessControlNavigation(
     basePath: string,
@@ -79,7 +74,9 @@ export function createAccessControlNavigation(
     };
 }
 
-/** Reactive variant of `createAccessControlNavigation` — labels/title follow the active `I18nProvider` locale unless explicitly overridden via `options`. */
+/**
+ * Reactive variant of `createAccessControlNavigation`
+ */
 export function useAccessControlNavigation(
     basePath: string,
     options: AccessControlNavigationOptions = {}): NavigationGroup {

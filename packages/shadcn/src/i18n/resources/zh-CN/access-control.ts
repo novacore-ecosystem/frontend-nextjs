@@ -12,8 +12,6 @@ import type {
     userPermissions as enUserPermissions,
 } from "../en/access-control";
 
-/** Simplified Chinese translation of `resources/en/access-control.ts`. Kept shape-complete via `satisfies typeof en*`. */
-
 export const accessControlNavigation = {
     title: "访问控制",
 } as const satisfies typeof enAccessControlNavigation;

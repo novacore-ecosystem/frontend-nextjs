@@ -12,7 +12,9 @@ export interface RolePermissionAssignmentProps extends Omit<
     roleId: string;
 }
 
-/** `<PermissionAssignment subjectType="role" />` sugar — see section 6/7. */
+/**
+ * `<PermissionAssignment subjectType="role" />` sugar
+ */
 export function RolePermissionAssignment({
     roleId,
     ...props

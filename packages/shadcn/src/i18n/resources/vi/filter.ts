@@ -1,6 +1,6 @@
 import type { filter as enFilter } from "../en/filter";
 
-/** Vietnamese translation of `resources/en/filter.ts`. Kept shape-complete via `satisfies typeof enFilter`. */
+/** Vietnamese translation of `resources/en/filter.ts` */
 export const filter = {
     trigger: "Bộ lọc",
     title: "Bộ lọc nâng cao",

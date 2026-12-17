@@ -28,15 +28,15 @@ export interface FilterFieldConfig {
     field: string;
     label: string;
     type: FilterFieldType;
-    /** Restricted to the operators that make sense for this field — the real backend `CriteriaOperator` wire codes, not an invented vocabulary. */
+    /** Restricted to the operators that make sense for this field */
     operators: CriteriaOperator[];
-    /** Required when `type: "enum"`. */
+    /** Required when `type: "enum"` */
     options?: { value: string; label: string }[];
 }
 
 export interface AdvancedFilterProps {
     fields: FilterFieldConfig[];
-    /** Controlled — the currently *applied* filters (drives the trigger's active count). */
+    /** Controlled */
     value: CriteriaFilter[];
     onApply: (filters: CriteriaFilter[]) => void;
     triggerLabel?: string;
@@ -57,10 +57,7 @@ function defaultFilterForField(config: FilterFieldConfig): CriteriaFilter {
 }
 
 /**
- * Config-driven filter builder — produces real `CriteriaFilter[]` from
- * `@novacore/frontend-foundation`'s search contract (flat list, no AND/OR grouping: the
- * backend contract doesn't support it, so this doesn't invent one). Trigger shows the
- * active condition count; the dialog is a local draft that only commits on Apply.
+ * Config-driven filter builder
  */
 export function AdvancedFilter({
     fields,

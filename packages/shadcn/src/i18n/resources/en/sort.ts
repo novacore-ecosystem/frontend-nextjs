@@ -1,4 +1,4 @@
-/** `AdvancedSort`'s own UI text. English baseline — `vi`/`zh-CN` are shape-checked against this file. */
+/** `AdvancedSort`'s own UI text */
 export const sort = {
     trigger: "Sort",
     title: "Sort by",

@@ -1,4 +1,4 @@
-/** `RegistrationDefaultsPanel`'s own UI text. English baseline — `vi`/`zh-CN` are shape-checked against this file. */
+/** `RegistrationDefaultsPanel`'s own UI text */
 export const registrationDefaults = {
     title: "Registration defaults",
     description:

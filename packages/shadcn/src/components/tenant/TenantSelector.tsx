@@ -25,7 +25,9 @@ export interface TenantSelectorProps {
     className?: string;
 }
 
-/** Search + select for choosing a tenant at login, shown only when the app has no env-configured tenant (see `useTenantLoginConfiguration`). */
+/**
+ * Search + select for choosing a tenant at login, shown only when the app has no env-configured tenant
+ */
 export function TenantSelector({
     service,
     value,

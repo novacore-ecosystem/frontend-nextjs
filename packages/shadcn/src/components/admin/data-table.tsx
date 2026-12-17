@@ -11,7 +11,7 @@ import { EmptyState, ErrorState, SkeletonList } from "./states";
 export interface DataTableColumn<T> {
     id: string;
     header: React.ReactNode;
-    /** Renders a cell for the row. Defaults to reading `row[id]` when omitted. */
+    /** Renders a cell for the row */
     cell?: (row: T) => React.ReactNode;
     sortable?: boolean;
     className?: string;
@@ -24,10 +24,14 @@ export interface DataTableSortState {
     direction: DataTableSortDirection;
 }
 
-/** Same shape as `Pagination`'s `PaginationState` (`../composed/pagination`) — kept as its own exported name since it predates that component. */
+/**
+ * Same shape as `Pagination`'s `PaginationState`
+ */
 export type DataTablePaginationState = PaginationState;
 
-/** Adapts a backend `PaginatedResult<T>` response directly into DataTable props. */
+/**
+ * Adapts a backend `PaginatedResult<T>` response directly into DataTable props
+ */
 export function fromPaginatedResult<T>(result: PaginatedResult<T>): {
     data: T[];
     pagination: DataTablePaginationState;

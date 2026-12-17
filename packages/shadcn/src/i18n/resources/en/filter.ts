@@ -1,4 +1,4 @@
-/** `AdvancedFilter`'s own UI text. English baseline — `vi`/`zh-CN` are shape-checked against this file. */
+/** `AdvancedFilter`'s own UI text */
 export const filter = {
     trigger: "Filter",
     title: "Advanced filters",

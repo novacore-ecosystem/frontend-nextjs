@@ -24,12 +24,7 @@ function writeStorage<T>(key: string, value: T): void {
 }
 
 /**
- * `localStorage`-backed state, namespaced by the caller-supplied `key` (this hook has no
- * opinion on naming scheme — callers own their own namespace, e.g.
- * `novacore.admin.preferences.sidebar`). SSR-safe: the first render (server and client)
- * always uses `defaultValue`, then an effect reads the real persisted value after mount —
- * the same documented flash-of-default tradeoff `AdminProvider`'s theme resolution already
- * accepts, not a new limitation. Returns `[value, setValue, reset]`.
+ * `localStorage`-backed state
  */
 export function usePersistentState<T>(
     key: string,

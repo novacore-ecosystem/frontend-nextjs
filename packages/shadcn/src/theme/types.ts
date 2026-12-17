@@ -10,7 +10,9 @@ export type ThemeStyle =
 
 export type ThemeRadius = "none" | "small" | "medium" | "large";
 
-/** Semantic design tokens every component consumes. Values are HSL triplets ("H S% L%"). */
+/**
+ * Semantic design tokens every component consumes
+ */
 export interface ThemeTokens {
     background: string;
     foreground: string;
@@ -38,26 +40,26 @@ export interface ThemeTokens {
     input: string;
     ring: string;
     radius: string;
-    /** Distinct sidebar surface — deliberately separate from `card`/`background` so navigation reads as a stronger, branded region. */
+    /** Distinct sidebar surface */
     sidebar: string;
     "sidebar-foreground": string;
     "sidebar-border": string;
     "sidebar-accent": string;
     "sidebar-accent-foreground": string;
-    /** Active nav item — tied to the resolved accent color, not the neutral base. */
+    /** Active nav item */
     "sidebar-primary": string;
     "sidebar-primary-foreground": string;
 }
 
 export interface ThemeConfig {
-    /** Named preset, e.g. "zinc-blue". Applied first; explicit fields below override it. */
+    /** Named preset, e.g. "zinc-blue" */
     preset?: string;
     mode?: ThemeMode;
     base?: ThemeBase;
     color?: ThemeColor;
     style?: ThemeStyle;
     radius?: ThemeRadius;
-    /** Final override layer — wins over everything else. Partial token values. */
+    /** Final override layer */
     overrides?: Partial<ThemeTokens>;
     /** Token overrides of one mode, applied after `overrides` */
     tokens?: {

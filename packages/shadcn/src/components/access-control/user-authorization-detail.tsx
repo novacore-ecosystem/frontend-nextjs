@@ -17,20 +17,16 @@ import type {
 
 export interface UserAuthorizationDetailProps {
     subjectId: string;
-    /** The application's permission catalog — same one passed to `PermissionManagement`/`UserPermissionAssignment`. */
+    /** The application's permission catalog */
     permissions: PermissionDefinition[];
-    /** The application's user/member adapter — `getById` backs the header/Overview tab. */
+    /** The application's user/member adapter */
     subjectProvider: SubjectSearchProvider;
     breadcrumb?: React.ReactNode;
     className?: string;
 }
 
 /**
- * A complete authorization workspace for one user: profile Overview, Roles, Direct Permissions,
- * and Effective Permissions (what they hold, and why) — a full page (not a `Sheet`), since this
- * is meant to be the canonical place to answer "what can this person do, and through what."
- * Different from `UserPermissionAssignment`'s bulk page, which operates on many users at once and
- * links here for the full single-user picture.
+ * A complete authorization workspace for one user
  */
 export function UserAuthorizationDetail({
     subjectId,

@@ -1,5 +1,3 @@
-/** `PermissionManagement`/`RoleManagement`/`PositionManagement`/`PermissionAssignment`'s own UI text. English baseline — `vi`/`zh-CN` are shape-checked against this file. */
-
 export const accessControlNavigation = {
     title: "Access Control",
 };

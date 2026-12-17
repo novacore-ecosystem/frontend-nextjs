@@ -9,7 +9,9 @@ export interface UserRoleAssignmentProps extends Omit<
     userId: string;
 }
 
-/** `<RoleAssignment subjectType="user" />` sugar — used by `UserAuthorizationDetail`'s Roles tab and `UserPermissionAssignment`'s single-select path. */
+/**
+ * `<RoleAssignment subjectType="user" />` sugar
+ */
 export function UserRoleAssignment({
     userId,
     ...props

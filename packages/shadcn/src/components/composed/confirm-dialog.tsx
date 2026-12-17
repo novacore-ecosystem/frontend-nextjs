@@ -20,7 +20,7 @@ export interface ConfirmDialogProps {
     cancelLabel?: string;
     confirmVariant?: ButtonVariant;
     loading?: boolean;
-    /** Shown inline (e.g. a failed previous attempt) — the dialog stays open so the user can retry. */
+    /** Shown inline (e.g. a failed previous attempt) */
     error?: string | null;
     onConfirm: () => void | Promise<void>;
 }

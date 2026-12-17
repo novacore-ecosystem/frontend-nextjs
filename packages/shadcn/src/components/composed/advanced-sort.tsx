@@ -19,13 +19,13 @@ import {
 export interface SortFieldConfig {
     field: string;
     label: string;
-    /** Also exposed as a clickable single-field sort on a visible `DataTable` column header — independent of whether it's included here. A field can be `quickSort` only, advanced-only, or both. */
+    /** Also exposed as a clickable single-field sort on a visible `DataTable` column header */
     quickSort?: boolean;
 }
 
 export interface AdvancedSortProps {
     fields: SortFieldConfig[];
-    /** Controlled — the currently *applied* multi-field sort (drives the trigger's active count). */
+    /** Controlled */
     value: CriteriaSort[];
     onApply: (sorts: CriteriaSort[]) => void;
     triggerLabel?: string;
@@ -33,11 +33,7 @@ export interface AdvancedSortProps {
 }
 
 /**
- * Multi-field sort builder — produces real `CriteriaSort[]` from
- * `@novacore/frontend-foundation`'s search contract (already an array on the wire, so this
- * is not inventing a shape). Distinct from `DataTable`'s single-column header sort
- * (`sortable`/`onSortingChange`) — this is the "advanced" mechanism that can include fields
- * with no visible column at all.
+ * Multi-field sort builder
  */
 export function AdvancedSort({
     fields,

@@ -1,4 +1,4 @@
-/** `ColumnVisibility`'s own UI text. English baseline — `vi`/`zh-CN` are shape-checked against this file. */
+/** `ColumnVisibility`'s own UI text */
 export const columns = {
     trigger: "Columns",
     title: "Visible columns",

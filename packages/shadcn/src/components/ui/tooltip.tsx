@@ -13,7 +13,9 @@ export interface TooltipProps {
     delayDuration?: number;
 }
 
-/** Self-contained: wraps its own `Provider` so it works with zero setup. Nesting inside an app-level `<TooltipProvider>` (e.g. to share `delayDuration` across many tooltips) is still supported — Radix allows nested providers. */
+/**
+ * Self-contained
+ */
 export function Tooltip({
     children,
     content,

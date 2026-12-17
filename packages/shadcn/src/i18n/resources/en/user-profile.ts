@@ -1,4 +1,4 @@
-/** `UserProfile`'s own UI text. English baseline — `vi`/`zh-CN` are shape-checked against this file. */
+/** `UserProfile`'s own UI text */
 export const userProfile = {
     logout: "Log out",
 };

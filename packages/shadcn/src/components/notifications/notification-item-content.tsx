@@ -6,22 +6,17 @@ export interface NotificationItemContentProps<
     T extends NotificationItem = NotificationItem,
 > {
     notification: T;
-    /** Keyed by `getRenderKey(notification)` — see that prop's doc comment. */
+    /** Keyed by `getRenderKey(notification)` */
     renderConfig?: NotificationRenderRegistry<T>;
-    /** Resolves which `renderConfig` entry applies to `notification`. Defaults to `notification.category`. */
+    /** Resolves which `renderConfig` entry applies to `notification` */
     getRenderKey?: (notification: T) => string;
-    /** `"row"` (default) clamps the description to 2 lines for a scannable list; `"detail"` shows it in full. Purely presentational — both variants use the same title/description override resolution. */
+    /** `"row"` (default) clamps the description to 2 lines for a scannable list */
     variant?: "row" | "detail";
     className?: string;
 }
 
 /**
- * The one place a notification's title and description are resolved and rendered — used by
- * `NotificationBell`'s list rows, and reusable directly by an application building its own
- * notification surface (a detail page, a toast, ...) that still wants the same per-type
- * `renderConfig` to apply. Title and description are always two separate `div`s (never merged into
- * one text node) specifically so an app's custom `description` component can occupy the full item
- * width/height when `title` is suppressed, without fighting leftover title-div spacing.
+ * The one place a notification's title and description are resolved and rendered
  */
 export function NotificationItemContent<
     T extends NotificationItem = NotificationItem,

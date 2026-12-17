@@ -1,6 +1,8 @@
 import type { ThemeBase, ThemeColor, ThemeRadius, ThemeTokens } from "./types";
 
-/** Neutral scale generator, parameterized by hue/saturation — avoids hand-writing 5 full palettes. */
+/**
+ * Neutral scale generator, parameterized by hue/saturation
+ */
 function buildBaseTokens(
     hue: number,
     sat: number): { light: Partial<ThemeTokens>; dark: Partial<ThemeTokens> } {

@@ -13,9 +13,7 @@ import { useUserProfileService } from "./user-profile-provider";
 import type { UserProfileData } from "./types";
 
 /**
- * Canonical User Profile page: Personal Information, Avatar (only when the app's adapter
- * supports it), and read-only Account Information — backed by the nearest
- * `<UserProfileProvider service={...}>`. Mount as `<UserProfilePage />`; no props required.
+ * Canonical User Profile page
  */
 export function UserProfilePage() {
     const { t } = useTranslation();

@@ -35,25 +35,16 @@ export interface SubjectQuickReviewDialogProps {
     open: boolean;
     onOpenChange: (open: boolean) => void;
     subject: SubjectOption;
-    /** The application's permission catalog — same one passed to `UserPermissionAssignment` — used to resolve permission ids to display names/categories. */
+    /** The application's permission catalog */
     permissions: PermissionDefinition[];
-    /**
-     * Already-fetched role catalog, if the parent has one (e.g. `UserPermissionAssignment`'s own
-     * `roles` state) — reused to resolve assigned role names without a redundant `roles.getList()`
-     * call. When omitted, this dialog fetches its own copy once, on first open.
-     */
+    /** Already-fetched role catalog, if the parent has one (e.g. `UserPermissionAssignment`'s own `roles` state) */
     roles?: RoleRecord[];
-    /** e.g. selects this subject in the parent (for editing) and closes this dialog. */
+    /** e.g. selects this subject in the parent (for editing) and closes this dialog */
     onEditPermissions?: () => void;
 }
 
 /**
- * Read-only quick-review popup for one `SubjectOption`: profile header, stat tiles, then two
- * always visually-separate cards — "permissions from roles" (collapsed by default, each role's
- * specific permission set lazy-loaded only when that row is expanded) and "direct permissions"
- * (never merged with role-derived ones, per the reference design this was adapted from — see
- * `docs/access-control.md`/the task brief for the full rationale). Deliberately a `Dialog`, not a
- * `Popover` — the content (two data fetches, per-role expand/collapse) is too rich for a popover.
+ * Read-only quick-review popup for one `SubjectOption`
  */
 export function SubjectQuickReviewDialog({
     open,
@@ -294,7 +285,9 @@ export function SubjectQuickReviewDialog({
     );
 }
 
-/** One collapsed-by-default role row — expands to lazily fetch and show that specific role's permission set, resolved to display names via the shared catalog. */
+/**
+ * One collapsed-by-default role row
+ */
 function RolePermissionsRow({
     role,
     catalog,

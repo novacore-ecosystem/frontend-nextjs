@@ -27,7 +27,9 @@ export interface AboutDialogProps {
     closeLabel?: string;
 }
 
-/** Generic "About / Help" dialog — every string is caller-supplied, nothing app-specific is hardcoded here. Trigger (e.g. a header `?` button) is owned by the consumer. */
+/**
+ * Generic "About / Help" dialog
+ */
 export function AboutDialog({
     open,
     onOpenChange,

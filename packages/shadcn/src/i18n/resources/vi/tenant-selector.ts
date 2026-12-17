@@ -1,6 +1,6 @@
 import type { tenantSelector as enTenantSelector } from "../en/tenant-selector";
 
-/** Vietnamese translation of `resources/en/tenant-selector.ts`. Kept shape-complete via `satisfies typeof enTenantSelector`. */
+/** Vietnamese translation of `resources/en/tenant-selector.ts` */
 export const tenantSelector = {
     placeholder: "Chọn tổ chức…",
     searchPlaceholder: "Tìm kiếm tổ chức…",

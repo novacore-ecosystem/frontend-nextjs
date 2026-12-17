@@ -1,6 +1,6 @@
 import type { states as enStates } from "../en/states";
 
-/** Simplified Chinese translation of `resources/en/states.ts`. Kept shape-complete via `satisfies typeof enStates`. */
+/** Simplified Chinese translation of `resources/en/states.ts` */
 export const states = {
     emptyTitle: "暂无内容",
     loading: "加载中…",

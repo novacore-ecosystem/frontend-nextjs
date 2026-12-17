@@ -35,41 +35,21 @@ import type { PermissionDefinition, RoleRecord } from "./types";
 const PAGE_SIZE = 10;
 
 export interface RoleManagementProps {
-    /** The application's permission catalog — forwarded to the Permissions tab's `RolePermissionAssignment`. */
+    /** The application's permission catalog */
     permissions: PermissionDefinition[];
-    /** e.g. `<AdminBreadcrumb items={[...]} />` — routing/navigation stays the consuming app's responsibility. */
+    /** e.g. `<AdminBreadcrumb items={[...]} />` */
     breadcrumb?: React.ReactNode;
-    /** Forces view-only: hides Create/Edit/Delete regardless of the current actor's permissions. */
+    /** Forces view-only */
     readOnly?: boolean;
-    /**
-     * When supplied (together with `getEditHref`), switches this page to page-based editing:
-     * the "Create role" action becomes a plain `<a>` to `getCreateHref()` (e.g. a dedicated
-     * `RoleEditorPage` route) instead of opening `RoleCreateSheet`. A plain link, not `next/link` —
-     * this package stays router-agnostic (same convention as `UserPermissionAssignment`'s
-     * `getDetailHref`). Omit both `getCreateHref`/`getEditHref` to keep the original Sheet-based
-     * create/edit flow (`RoleCreateSheet`/`RoleEditSheet`) — fully backward compatible.
-     */
+    /** When supplied (together with `getEditHref`), switches this page to page-based editing */
     getCreateHref?: () => string;
-    /**
-     * When supplied (together with `getCreateHref`), each row's "Edit" action becomes a plain
-     * `<a>` to `getEditHref(roleId)` instead of opening `RoleEditSheet`. See `getCreateHref`'s
-     * doc comment.
-     */
+    /** When supplied (together with `getCreateHref`) */
     getEditHref?: (roleId: string) => string;
     className?: string;
 }
 
 /**
- * The complete Role Management page (section 6): search, create, edit (details + permission
- * assignment), delete.
- *
- * Two mutually-consistent editing modes:
- * - **Sheet-based (default)** — when `getCreateHref`/`getEditHref` are omitted, Create/Edit open
- *   `RoleCreateSheet`/`RoleEditSheet` in place, as before.
- * - **Page-based** — when both `getCreateHref`/`getEditHref` are supplied, Create/Edit become
- *   plain links to the consuming app's own routes (typically rendering `RoleEditorPage`), and
- *   `RoleCreateSheet`/`RoleEditSheet` are never mounted. Use this to route role editing to a
- *   dedicated page instead of a Sheet+Tabs popup.
+ * The complete Role Management page (section 6)
  */
 export function RoleManagement({
     permissions,
@@ -311,7 +291,9 @@ export function RoleManagement({
     );
 }
 
-/** Uses the same `Sheet`/`size="wide"` workspace as `RoleEditSheet` — Create/Edit/Detail share one drawer pattern rather than a small centered popup for what immediately becomes a permission-assignment workspace once the role exists. */
+/**
+ * Uses the same `Sheet`/`size="wide"` workspace as `RoleEditSheet`
+ */
 function RoleCreateSheet({
     open,
     onOpenChange,

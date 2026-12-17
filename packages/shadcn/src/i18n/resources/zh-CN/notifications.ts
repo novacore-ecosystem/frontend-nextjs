@@ -1,6 +1,6 @@
 import type { notifications as enNotifications } from "../en/notifications";
 
-/** Simplified Chinese translation of `resources/en/notifications.ts`. Kept shape-complete via `satisfies typeof enNotifications`. */
+/** Simplified Chinese translation of `resources/en/notifications.ts` */
 export const notifications = {
     title: "通知",
     triggerLabel: "通知",

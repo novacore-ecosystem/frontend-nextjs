@@ -15,19 +15,17 @@ export interface ColumnVisibilityColumn {
 
 export interface ColumnVisibilityProps {
     columns: ColumnVisibilityColumn[];
-    /** Controlled — ids currently hidden. */
+    /** Controlled */
     hidden: string[];
     onHiddenChange: (hidden: string[]) => void;
-    /** Resets to the default (nothing hidden). */
+    /** Resets to the default (nothing hidden) */
     onClear: () => void;
     triggerLabel?: string;
     className?: string;
 }
 
 /**
- * Per-table column show/hide popover. Purely controlled/presentational — persistence is
- * layered on by the consumer (e.g. via `usePersistentState`), not baked in here, so this
- * stays reusable for a consumer that doesn't want persistence at all.
+ * Per-table column show/hide popover
  */
 export function ColumnVisibility({
     columns,

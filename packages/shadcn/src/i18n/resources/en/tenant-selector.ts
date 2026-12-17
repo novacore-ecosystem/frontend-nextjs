@@ -1,4 +1,4 @@
-/** `TenantSelector`'s own UI text. English baseline — `vi`/`zh-CN` are shape-checked against this file. */
+/** `TenantSelector`'s own UI text */
 export const tenantSelector = {
     placeholder: "Select a tenant…",
     searchPlaceholder: "Search tenants…",

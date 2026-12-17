@@ -25,7 +25,7 @@ import { states } from "./states";
 import { tenantSelector } from "./tenant-selector";
 import { userProfile } from "./user-profile";
 
-/** The Simplified Chinese translation resource. Shape-checked against `typeof en` — see `../en/index.ts`. */
+/** The Simplified Chinese translation resource */
 export const zhCN = {
     common: foundationZhCN.common,
     filter,

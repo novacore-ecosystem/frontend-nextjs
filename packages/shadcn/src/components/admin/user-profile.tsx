@@ -31,13 +31,13 @@ export interface UserProfileMenuItem {
 
 export interface UserProfileProps {
     user: UserProfileUser;
-    /** Extra items rendered above the separator + logout action — Profile, Account Settings, Preferences, Theme, Language, etc. */
+    /** Extra items rendered above the separator + logout action */
     items?: UserProfileMenuItem[];
     onLogout?: () => void;
     logoutLabel?: string;
-    /** Disables the trigger and the logout item — e.g. while a logout request is in flight. */
+    /** Disables the trigger and the logout item */
     loading?: boolean;
-    /** `full` = avatar + name + role + chevron, styled for the dark sidebar footer. `compact` = avatar only, styled for a light header. */
+    /** `full` = avatar + name + role + chevron, styled for the dark sidebar footer */
     variant?: "full" | "compact";
     align?: "start" | "center" | "end";
     className?: string;
@@ -51,9 +51,7 @@ function initials(name: string): string {
 }
 
 /**
- * Avatar + identity + dropdown (profile/preferences/logout) — reusable across any NovaCore
- * admin product. Two placements: the sidebar footer (`variant="full"`) and the header
- * (`variant="compact"`) can both use this component instead of a one-off per app.
+ * Avatar + identity + dropdown (profile/preferences/logout)
  */
 export function UserProfile({
     user,

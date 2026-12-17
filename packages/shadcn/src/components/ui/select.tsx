@@ -20,7 +20,7 @@ export interface SelectProps {
     disabled?: boolean;
     className?: string;
     name?: string;
-    /** Forwarded to the trigger button — pairs with `FormField`'s `htmlFor` for a properly associated label. */
+    /** Forwarded to the trigger button */
     id?: string;
 }
 

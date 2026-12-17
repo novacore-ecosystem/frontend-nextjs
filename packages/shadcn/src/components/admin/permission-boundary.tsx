@@ -6,18 +6,16 @@ import { usePermission } from "./use-permission";
 
 export interface PermissionBoundaryProps {
     permission: string | string[];
-    /** `"any"` (default) requires one of `permission`; `"all"` requires every one. Ignored for a single string. */
+    /** `"any"` (default) requires one of `permission` */
     mode?: "any" | "all";
-    /** Rendered when denied. Defaults to `<AccessDenied>`; pass `accessDeniedProps` to customize the default instead of replacing it entirely. */
+    /** Rendered when denied */
     fallback?: React.ReactNode;
     accessDeniedProps?: AccessDeniedProps;
     children: React.ReactNode;
 }
 
 /**
- * Page/route-level permission guard — express "this page requires permission X" without
- * every application inventing its own `ProtectedPage`/`RequirePermission`. Renders
- * `children` when allowed, otherwise `fallback` (or `<AccessDenied>` by default).
+ * Page/route-level permission guard
  */
 export function PermissionBoundary({
     permission,

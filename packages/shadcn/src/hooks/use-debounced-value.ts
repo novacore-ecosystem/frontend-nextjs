@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-/** Debounces a value — re-renders with the latest `value` only after `delayMs` of no change. */
+/**
+ * Debounces a value
+ */
 export function useDebouncedValue<T>(value: T, delayMs = 300): T {
     const [debounced, setDebounced] = useState(value);
 

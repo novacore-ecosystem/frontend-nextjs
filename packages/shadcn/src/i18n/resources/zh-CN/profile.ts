@@ -1,6 +1,6 @@
 import type { profile as enProfile } from "../en/profile";
 
-/** Simplified Chinese translation of `resources/en/profile.ts`. Kept shape-complete via `satisfies typeof enProfile`. */
+/** Simplified Chinese translation of `resources/en/profile.ts` */
 export const profile = {
     title: "个人资料",
     description: "管理您的个人信息和账户详情。",

@@ -20,7 +20,7 @@ import type {
 } from "./types";
 
 export interface EffectivePermissionsProps {
-    /** The application's permission catalog — same one passed to `PermissionManagement`/etc. */
+    /** The application's permission catalog */
     permissions: PermissionDefinition[];
     subjectType: AccessControlSubjectType;
     subjectId: string;
@@ -28,17 +28,7 @@ export interface EffectivePermissionsProps {
 }
 
 /**
- * Every permission a subject currently holds — direct grants plus everything inherited through
- * its assigned Roles — each tagged with the source(s) it comes from, so an administrator never
- * has to guess why a permission is present.
- *
- * Composed client-side from existing services: `assignments.getAssignedPermissions` (direct) +
- * `roleAssignments.getAssignedRoleIds` + one `assignments.getAssignedPermissions("role", ...)`
- * per assigned role (parallelized). This is **not a substitute for a real backend endpoint** —
- * it's an N+1 read (one round trip per role the subject holds) that's fine for a mocked/small-role
- * -count backend but should ideally be replaced by a single computed endpoint (e.g.
- * `GET /users/{id}/effective-permissions`) once a real backend exists, per
- * `docs/access-control.md`'s "Effective Permissions" section.
+ * Every permission a subject currently holds
  */
 export function EffectivePermissions({
     permissions,
@@ -47,9 +37,6 @@ export function EffectivePermissions({
     className,
 }: EffectivePermissionsProps) {
     const { t } = useTranslation();
-    // `roleAssignments`/`roles` are only actually needed for subjectType "position"/"user" (see
-    // `load()` below) — looked up on demand via `requireAccessControlService` rather than
-    // unconditionally, so a "role"/"tenant" consumer isn't forced to configure services it never uses.
     const services = useAccessControlServices();
     const assignments = requireAccessControlService(services, "assignments");
     const entitlement = useTenantEntitlement();

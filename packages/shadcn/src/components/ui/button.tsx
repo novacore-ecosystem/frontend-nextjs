@@ -43,7 +43,7 @@ export interface ButtonProps
     extends
     Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "color">,
     VariantProps<typeof buttonVariants> {
-    /** Renders children as the root element (e.g. a Link) instead of a <button>. */
+    /** Renders children as the root element (e.g. a Link) instead of a <button> */
     asChild?: boolean;
     loading?: boolean;
 }

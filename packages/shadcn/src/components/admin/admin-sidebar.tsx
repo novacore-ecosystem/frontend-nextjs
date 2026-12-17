@@ -44,10 +44,7 @@ function isHrefActive(
 }
 
 /**
- * Sibling items (e.g. "All tenants" at `/tenants` and "New tenant" at `/tenants/new`) can
- * both prefix-match one `activeHref` — only the item whose `href` is the longest matching
- * prefix should render active. Flattens every item across every group (including nested
- * `children`) and returns the single best-matching href, or `undefined` if none match.
+ * Sibling items (e.g. "All tenants" at `/tenants` and "New tenant" at `/tenants/new`) can both prefix-match one `activeHref`
  */
 function resolveBestMatchHref(
     groups: NavigationGroup[],
@@ -70,23 +67,25 @@ function resolveBestMatchHref(
 
 export interface AdminSidebarProps {
     groups: NavigationGroup[];
-    /** Owned permissions used to filter `permission`-tagged items. Falls back to the nearest `<PermissionProvider>` when omitted; if neither is present, every item renders ungated. */
+    /** Owned permissions used to filter `permission`-tagged items */
     permissions?: readonly string[];
-    /** Current location, e.g. from `usePathname()` — used to compute each item's `active` state. The sidebar has no router awareness of its own. */
+    /** Current location, e.g. from `usePathname()` */
     activeHref?: string;
-    /** Full custom renderer, given `{ item, active, collapsed, depth }`. Overrides the built-in icon+label+badge+chevron rendering entirely. */
+    /** Full custom renderer, given `{ item, active, collapsed, depth }` */
     renderItem?: NavigationItemRenderer;
     header?: React.ReactNode;
     footer?: React.ReactNode;
-    /** Icon-only rail mode. */
+    /** Icon-only rail mode */
     collapsed?: boolean;
-    /** Controlled per-group open state, keyed by `group.id` — pass alongside `onGroupOpenChange` to own it externally (e.g. to persist it). Omit both to keep each group's `defaultOpen`-only uncontrolled behavior. */
+    /** Controlled per-group open state, keyed by `group.id` */
     openGroupIds?: Record<string, boolean>;
     onGroupOpenChange?: (groupId: string, open: boolean) => void;
     className?: string;
 }
 
-/** Grouped, permission-aware admin navigation. Renders inside `<AdminLayout sidebar={...}>`. */
+/**
+ * Grouped, permission-aware admin navigation
+ */
 export function AdminSidebar({
     groups,
     permissions: permissionsProp,
@@ -159,7 +158,7 @@ interface GroupViewProps {
     activeHref?: string;
     renderItem?: NavigationItemRenderer;
     collapsed: boolean;
-    /** Controlled open state for this one group — undefined keeps the group's own `defaultOpen`-only uncontrolled behavior. */
+    /** Controlled open state for this one group */
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
 }
@@ -227,7 +226,7 @@ function SidebarGroupView({
 interface ItemViewProps {
     item: NavigationItem;
     permissions?: readonly string[];
-    /** Pre-resolved by `AdminSidebar` as the single longest-prefix-matching href across the whole tree — compare with `===`, not a prefix check, so sibling items never double-match. */
+    /** Pre-resolved by `AdminSidebar` as the single longest-prefix-matching href across the whole tree */
     activeHref?: string;
     renderItem?: NavigationItemRenderer;
     collapsed: boolean;

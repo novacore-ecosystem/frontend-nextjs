@@ -19,7 +19,9 @@ export interface AdminBreadcrumbProps {
     className?: string;
 }
 
-/** Thin `items`-driven wrapper over the `Breadcrumb` primitive — the last item (or any item without `href`) renders as the current page, not a link. */
+/**
+ * Thin `items`-driven wrapper over the `Breadcrumb` primitive
+ */
 export function AdminBreadcrumb({ items, className }: AdminBreadcrumbProps) {
     return (
         <Breadcrumb className={className}>

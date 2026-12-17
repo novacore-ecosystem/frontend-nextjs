@@ -21,23 +21,15 @@ import type {
 } from "./types";
 
 export interface PermissionManagementProps {
-    /** The application's permission catalog (see `PermissionDefinition`) — the entire set of permissions this page browses. This module never fetches a server-side catalog and never edits a permission's display copy; both are the consuming application's configuration. */
+    /** The application's permission catalog */
     permissions: PermissionDefinition[];
-    /** e.g. `<AdminBreadcrumb items={[...]} />` — routing/navigation stays the consuming app's responsibility. */
+    /** e.g. `<AdminBreadcrumb items={[...]} />` */
     breadcrumb?: React.ReactNode;
     className?: string;
 }
 
 /**
- * The complete Permission Management page: a searchable, grouped, read-only browse of the
- * application-supplied permission catalog. There is no create/edit/delete flow — permissions
- * are system-defined capabilities, not admin-editable business content (see
- * `docs/access-control.md`'s "Permission catalog" section). The raw permission identifier is
- * intentionally not shown as a column (kept as a `data-permission-id` attribute for devtools/
- * debugging only) — administrators see the localized name/description, not the wire format.
- * Status reflects the active `TenantEntitlementProvider`, if any (see `docs/access-control.md`'s
- * "Tenant entitlement" section) — every application-defined permission stays visible even when
- * the tenant's current plan doesn't include it, marked "Not available" rather than hidden.
+ * The complete Permission Management page
  */
 export function PermissionManagement({
     permissions,
@@ -144,9 +136,6 @@ function PermissionStatusBadge({
     disabledReason?: string;
 }) {
     const { t } = useTranslation();
-    // A `status: "disabled"` permission (app-level, e.g. "not implemented here yet") takes
-    // precedence over the tenant-entitlement badge below — it's a stronger, unconditional
-    // statement than "your plan doesn't currently include this."
     if (status === "disabled") {
         const reason = disabledReason ?? t("assignment.disabledDefaultReason");
         return (

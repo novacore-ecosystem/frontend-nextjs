@@ -5,12 +5,7 @@ import { zhCN } from "./zh-CN";
 
 export { en, vi, zhCN };
 
-/**
- * This package's own built-in translations, keyed by locale — the lowest-priority
- * ("fallback") layer in every `I18nProvider`'s translator (see `../i18n-provider.tsx`).
- * A consuming application's `translations`/`tenantTranslations` are checked first, so any
- * key here can be overridden without forking this package.
- */
+/** This package's own built-in translations, keyed by locale */
 export const BUILTIN_TRANSLATIONS: TranslationBundle = {
     en,
     vi,

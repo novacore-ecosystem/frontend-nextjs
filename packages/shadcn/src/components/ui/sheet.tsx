@@ -42,12 +42,7 @@ const SIDE_CLASSES: Record<SheetSide, string> = {
 };
 
 /**
- * `"default"` keeps the historical `w-80` from `SIDE_CLASSES` (callers may still override via
- * `className`, e.g. the old `max-w-md` pattern). `"wide"` is for a real workspace — content-heavy
- * panels like Role/Position authorization editing — sized responsively rather than a single fixed
- * pixel width: full width on mobile, ~85vw on tablet, ~65vw capped at 64rem (`max-w-5xl`) on
- * desktop, so it scales with the viewport instead of feeling cramped on a laptop or wasted on an
- * ultrawide monitor.
+ * `"default"` keeps the historical `w-80` from `SIDE_CLASSES` (callers may still override via `className`
  */
 export type SheetContentSize = "default" | "wide";
 

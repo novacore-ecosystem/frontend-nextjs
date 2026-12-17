@@ -1,4 +1,4 @@
-/** `EmptyState`/`LoadingState`/`ErrorState`'s own UI text. English baseline — `vi`/`zh-CN` are shape-checked against this file. */
+/** `EmptyState`/`LoadingState`/`ErrorState`'s own UI text */
 export const states = {
     emptyTitle: "Nothing here yet",
     loading: "Loading…",

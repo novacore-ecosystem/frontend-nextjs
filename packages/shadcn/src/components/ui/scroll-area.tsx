@@ -8,7 +8,7 @@ export interface ScrollAreaProps {
     children: React.ReactNode;
     className?: string;
     viewportClassName?: string;
-    /** Hides the styled scrollbar track/thumb visually — the viewport still scrolls natively via wheel/trackpad/keyboard, this only omits the custom scrollbar UI. */
+    /** Hides the styled scrollbar track/thumb visually */
     hideScrollbar?: boolean;
 }
 
@@ -27,14 +27,6 @@ export function ScrollArea({
             >
                 {children}
             </ScrollAreaPrimitive.Viewport>
-            {/*
-             * Always mounted, even when `hideScrollbar` — Radix only sets the Viewport's real
-             * `overflow-y` to `scroll` once a `Scrollbar` of that orientation has mounted (see its
-             * `onScrollbarYEnabledChange` effect); skipping this element entirely leaves the Viewport's
-             * `overflow-y: hidden`, which disables actual scrolling, not just the visual scrollbar.
-             * `hideScrollbar` therefore only zeroes this element out visually (it's absolutely
-             * positioned by Radix internally, so this never affects Viewport's layout/width).
-             */}
             <ScrollAreaPrimitive.Scrollbar
                 orientation="vertical"
                 className={cn(

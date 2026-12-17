@@ -8,10 +8,7 @@ import { Button } from "../ui/button";
 import { Select } from "../ui/select";
 
 /**
- * One-based to match `@novacore/frontend-foundation`'s `PaginatedResult` /
- * `PAGINATION_DEFAULTS` convention (the canonical shape every NovaCore backend list
- * endpoint returns) — avoids an off-by-one translation layer between API responses and
- * table state at every call site.
+ * One-based to match `@novacore/frontend-foundation`'s `PaginatedResult` / `PAGINATION_DEFAULTS` convention (the canonical shape every NovaCore backend list endpoint returns)
  */
 export interface PaginationState {
     pageNumber: number;
@@ -27,7 +24,9 @@ export interface PaginationProps extends PaginationState {
 
 const DEFAULT_PAGE_SIZE_OPTIONS = [10, 20, 50, 100];
 
-/** first, last, current ± 1, `"ellipsis"` for the gaps — collapses to every page when the total is small. */
+/**
+ * first, last, current ± 1, `"ellipsis"` for the gaps
+ */
 function getPageWindow(
     current: number,
     total: number): (number | "ellipsis")[] {
@@ -48,7 +47,9 @@ function getPageWindow(
     return result;
 }
 
-/** Reusable pagination: prev/next, numbered pages with ellipsis, page-size selector, and a "Showing X–Y of Z" range label. Emits every change (page or page size) through one callback — page-size changes reset to page 1. Never calls an API itself. */
+/**
+ * Reusable pagination
+ */
 export function Pagination({
     pageNumber,
     pageSize,

@@ -12,8 +12,6 @@ import type {
     userPermissions as enUserPermissions,
 } from "../en/access-control";
 
-/** Vietnamese translation of `resources/en/access-control.ts`. Kept shape-complete via `satisfies typeof en*`. */
-
 export const accessControlNavigation = {
     title: "Kiểm soát truy cập",
 } as const satisfies typeof enAccessControlNavigation;

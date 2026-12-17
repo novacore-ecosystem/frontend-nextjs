@@ -6,15 +6,15 @@ import { useRelativeTimeTick } from "../../lib/relative-time-clock";
 import { RelativeTime } from "./relative-time";
 
 export interface DataFreshnessProps {
-    /** When the displayed data was last fetched/computed. */
+    /** When the displayed data was last fetched/computed */
     updatedAt: DateInput;
-    /** When the next refresh is expected, if the source is on a known cache TTL. */
+    /** When the next refresh is expected, if the source is on a known cache TTL */
     nextRefreshAt?: DateInput;
-    /** Alternative to `nextRefreshAt` — seconds from `updatedAt` until the cache expires. */
+    /** Alternative to `nextRefreshAt` */
     ttlSeconds?: number;
-    /** True while a refetch is in flight — shown as "Refreshing…" instead of the age. */
+    /** True while a refetch is in flight */
     isFetching?: boolean;
-    /** BCP 47 locale tag forwarded to the relative-time formatting. Pass the app's active locale to keep it reactive to a language switch. */
+    /** BCP 47 locale tag forwarded to the relative-time formatting */
     locale?: string;
     className?: string;
 }
@@ -35,11 +35,7 @@ function resolveRefreshDueAt(
 }
 
 /**
- * Computes a freshness label ("Updated 2m ago" / "Cached · refresh in 42s"). Deliberately
- * takes only a point-in-time + optional TTL, not a live subscription — callers wire it to
- * whatever real freshness signal they have (e.g. TanStack Query's `dataUpdatedAt`/
- * `isFetching` today; a backend `refreshedAt`/`cacheTtl` contract later) without this
- * component needing to change.
+ * Computes a freshness label ("Updated 2m ago" / "Cached · refresh in 42s")
  */
 export function useDataFreshness({
     updatedAt,
@@ -77,7 +73,9 @@ export function useDataFreshness({
     return { label: `Cached · refresh in ${refreshInLabel}`, isStale: false };
 }
 
-/** Small, muted freshness indicator — pairs with `StatCard` or stands alone next to any cached summary. */
+/**
+ * Small, muted freshness indicator
+ */
 export function DataFreshness(props: DataFreshnessProps) {
     const {
         updatedAt,
@@ -89,10 +87,6 @@ export function DataFreshness(props: DataFreshnessProps) {
     } = props;
     const { label } = useDataFreshness(props);
 
-    // The plain "just updated" case (no TTL/cache countdown, not mid-refetch) is the one
-    // genuinely fixed-instant timestamp here — render it via `RelativeTime` for the
-    // hover/tooltip exact-time affordance. "Refreshing…" and "Cached · refresh in Ns" are
-    // status/countdown text, not a point in time, so they stay plain strings.
     if (
         !isFetching &&
         nextRefreshAt === undefined &&

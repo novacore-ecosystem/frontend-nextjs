@@ -15,17 +15,17 @@ import { Tooltip } from "../ui/tooltip";
 export type RelativeTimeMode = "relative" | "absolute";
 
 export interface RelativeTimeProps {
-    /** The instant to display. `null`/`undefined`/an unparseable value render `fallback` instead. */
+    /** The instant to display */
     date: DateInput | null | undefined;
-    /** Which representation leads; the other is revealed in a tooltip on hover/focus. Defaults to `"relative"`. */
+    /** Which representation leads */
     mode?: RelativeTimeMode;
-    /** BCP 47 locale tag forwarded to `Intl`. Omit to auto-follow the nearest `<I18nProvider>`'s active locale (reactive to `LocaleSwitcher`/`setLocale`) — pass this only to pin a specific locale regardless of the app's language switcher. */
+    /** BCP 47 locale tag forwarded to `Intl` */
     locale?: string;
-    /** Reveals the alternate representation in a tooltip on hover/focus. Defaults to `true`. */
+    /** Reveals the alternate representation in a tooltip on hover/focus */
     showTooltip?: boolean;
-    /** `"auto"` (default) keeps the label live via a single app-wide shared tick (see `useRelativeTimeTick`); `false` renders once and never updates on its own. */
+    /** `"auto"` (default) keeps the label live via a single app-wide shared tick */
     updateInterval?: "auto" | false;
-    /** Rendered when `date` is missing or invalid, instead of throwing. Defaults to `"—"`. */
+    /** Rendered when `date` is missing or invalid, instead of throwing */
     fallback?: React.ReactNode;
     className?: string;
 }
@@ -40,16 +40,7 @@ function tryParse(date: DateInput | null | undefined): Date | null {
 }
 
 /**
- * Displays a timestamp as relative ("2 hours ago") or absolute ("Aug 16, 2026, 3:32 PM")
- * text, with the other representation available in a tooltip on hover/focus — reusing the
- * shared `Tooltip` rather than swapping the visible text, so a table column never jitters
- * width on hover. Always wrapped in a semantic `<time dateTime>` and carries the full
- * relative + absolute label via `aria-label`, so the exact instant is never hover-only.
- *
- * SSR-safe: the first render (server, and the client's pre-hydration pass) always shows
- * the absolute form, since it's the one value that can't drift between server "now" and
- * client "now" — the relative form only takes over post-mount, avoiding a hydration
- * mismatch on a "2 minutes ago" that could read differently on the client a moment later.
+ * Displays a timestamp as relative ("2 hours ago") or absolute ("Aug 16
  */
 export function RelativeTime({
     date,

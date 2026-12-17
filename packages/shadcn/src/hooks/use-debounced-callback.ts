@@ -8,9 +8,7 @@ export interface DebouncedCallback<Args extends unknown[]> {
 }
 
 /**
- * Debounces a *function* (as opposed to `useDebouncedValue`, which debounces a value).
- * Always calls the latest `fn`/`delayMs` passed on the most recent render — no stale
- * closures — and cancels its pending timeout on unmount.
+ * Debounces a *function* (as opposed to `useDebouncedValue`, which debounces a value)
  */
 export function useDebouncedCallback<Args extends unknown[]>(
     fn: (...args: Args) => void,

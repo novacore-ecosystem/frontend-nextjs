@@ -1,6 +1,6 @@
 import type { sort as enSort } from "../en/sort";
 
-/** Vietnamese translation of `resources/en/sort.ts`. Kept shape-complete via `satisfies typeof enSort`. */
+/** Vietnamese translation of `resources/en/sort.ts` */
 export const sort = {
     trigger: "Sắp xếp",
     title: "Sắp xếp theo",

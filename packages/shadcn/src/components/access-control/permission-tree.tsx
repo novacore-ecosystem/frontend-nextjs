@@ -18,31 +18,22 @@ import { matchesPermissionSearch } from "./permission-utils";
 
 export interface PermissionTreeProps {
     groups: PermissionGroup[];
-    /** Controlled — the permission ids explicitly selected by the current actor (excludes `inheritedIds`, which render checked independently). */
+    /** Controlled */
     selectedIds: string[];
     onSelectedIdsChange: (ids: string[]) => void;
-    /** Rendered checked and locked, with an "Inherited" indicator — e.g. granted via a superior position. */
+    /** Rendered checked and locked, with an "Inherited" indicator */
     inheritedIds?: string[];
-    /** Rendered locked (not toggleable) with a "Not grantable by you" indicator — e.g. the current actor doesn't hold the permission themselves. */
+    /** Rendered locked (not toggleable) with a "Not grantable by you" indicator */
     readOnlyIds?: string[];
-    /**
-     * Catalog permission ids the tenant does NOT currently own (see `deriveUnavailablePermissionIds`).
-     * Already-checked ids in this set stay checked and toggleable-off (existing assignments are
-     * preserved, never auto-removed); unchecked ids in this set are locked so the UI can't create a
-     * new assignment to something the tenant isn't entitled to. Distinct from `inheritedIds`/
-     * `readOnlyIds`, which are actor-centric (why *you* can't toggle it), not tenant-centric.
-     */
+    /** Catalog permission ids the tenant does NOT currently own */
     unavailableIds?: string[];
-    /** Read-only mode: every checkbox is locked and select-all/deselect-all are hidden. */
+    /** Read-only mode */
     disabled?: boolean;
     className?: string;
 }
 
 /**
- * Grouped, searchable permission checkbox tree — the shared selection primitive behind
- * `PermissionAssignment` (and therefore `RolePermissionAssignment`/`PositionPermissionAssignment`).
- * Owns its own search box and select-all/deselect-all; selection state itself stays fully
- * controlled by the caller so it can be composed with dirty-state tracking.
+ * Grouped, searchable permission checkbox tree
  */
 export function PermissionTree({
     groups,
@@ -69,7 +60,7 @@ export function PermissionTree({
     const unavailableSet = React.useMemo(
         () => new Set(unavailableIds),
         [unavailableIds]);
-    /** `PermissionDefinition.status === "disabled"` ids -> their resolved reason, straight off `groups` (already computed once by `usePermissionCatalog`) — not a separate prop, since this is intrinsic to the catalog itself rather than a per-subject overlay like `inheritedIds`/`readOnlyIds`. */
+    /** `PermissionDefinition.status === "disabled"` ids -> their resolved reason */
     const disabledReasonById = React.useMemo(
         () => {
             const map = new Map<string, string | undefined>();
@@ -110,7 +101,9 @@ export function PermissionTree({
         return selectedSet.has(id) || inheritedSet.has(id);
     }
 
-    /** Would adding `id` (it's currently unchecked) be creating a brand-new assignment to a permission the tenant doesn't own? Existing checked-but-unavailable ids are never blocked from being unchecked — only new checks of an unavailable id are rejected. */
+    /**
+     * Would adding `id` (it's currently unchecked) be creating a brand-new assignment to a permission the tenant doesn't own? Existing checked-but-unavailable ids are never blocked from being unchecked
+     */
     function blockedByEntitlement(id: string) {
         return unavailableSet.has(id) && !selectedSet.has(id);
     }
@@ -154,11 +147,6 @@ export function PermissionTree({
 
     function deselectAll() {
         if (disabled) return;
-        // Only ids that are both rendered here (in `groups`) AND unlocked may be cleared. Anything
-        // outside `groups` entirely (out of this host application's declared scope) must survive
-        // untouched — the whole point of scoping `groups` to the host's own `permissions` catalog is
-        // that this component never even sees, let alone clears, a permission another application
-        // granted. Locked in-scope ids (inherited/read-only) are never toggleable, same as `toggle()`.
         const catalogIds = new Set(
             groups.flatMap(g => g.permissions.map(p => p.id)),
         );
@@ -365,7 +353,9 @@ export function PermissionInheritanceIndicator({
     );
 }
 
-/** Shown on a `PermissionDefinition.status === "disabled"` permission — an application-level statement (e.g. "not implemented here yet"), distinct from both `PermissionInheritanceIndicator` (actor-centric) and `PermissionEntitlementIndicator` (tenant-centric). `reason` is the resolved `disabledReasonTranslationKey` text; falls back to a generic built-in reason when the definition didn't supply one. */
+/**
+ * Shown on a `PermissionDefinition.status === "disabled"` permission
+ */
 export function PermissionDisabledIndicator({ reason }: { reason?: string }) {
     const { t } = useTranslation();
     const label = reason ?? t("assignment.disabledDefaultReason");
@@ -379,7 +369,9 @@ export function PermissionDisabledIndicator({ reason }: { reason?: string }) {
     );
 }
 
-/** Shown on a permission the tenant doesn't currently own — whether it's an existing assignment being preserved (checked) or blocked from a new assignment (unchecked). Distinct icon/color from `PermissionInheritanceIndicator` since this is tenant-centric, not actor-centric. */
+/**
+ * Shown on a permission the tenant doesn't currently own
+ */
 export function PermissionEntitlementIndicator() {
     const { t } = useTranslation();
     const label = t("assignment.unavailable");

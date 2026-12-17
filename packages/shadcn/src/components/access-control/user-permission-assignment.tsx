@@ -40,7 +40,9 @@ import type {
     SubjectSearchProvider,
 } from "./types";
 
-/** `UserPermissionAssignment`'s bulk section operates in one of two mutually exclusive modes — see that component's doc comment for the safety rationale behind keeping revoke deliberately narrower (one permission only) than grant (any number of roles/permissions). */
+/**
+ * `UserPermissionAssignment`'s bulk section operates in one of two mutually exclusive modes
+ */
 type BulkMode = "grant" | "revoke";
 
 const PAGE_SIZE = 10;
@@ -52,53 +54,22 @@ export interface UserPermissionAssignmentFilterRenderProps {
 }
 
 export interface UserPermissionAssignmentProps {
-    /** The application's permission catalog — same one passed to `PermissionManagement`/`RoleManagement`/`PositionManagement`. */
+    /** The application's permission catalog */
     permissions: PermissionDefinition[];
-    /** The application's user/member search adapter — see `SubjectSearchProvider`. Not part of `AccessControlServices`: user/member search varies too much per application to standardize into the shared provider. */
+    /** The application's user/member search adapter */
     subjectProvider: SubjectSearchProvider;
-    /**
-     * Escape hatch for application-specific filter UI (e.g. department/status/tenant dropdowns)
-     * without embedding any of that into this module. This component owns the `filters` state and
-     * threads it into every `subjectProvider.search()` call; the application only supplies the
-     * controls.
-     */
+    /** Escape hatch for application-specific filter UI (e.g. department/status/tenant dropdowns) without embedding any of that into this module */
     renderFilters?: (
         props: UserPermissionAssignmentFilterRenderProps,
     ) => React.ReactNode;
-    /**
-     * When supplied, rendered as a plain link next to the single-selected user's inline editor,
-     * pointing at the application's route for `UserAuthorizationDetail` (e.g.
-     * `(id) => \`/access-control/user-permissions/${id}\``). A plain `<a>`, not `next/link` —
-     * this package stays router-agnostic.
-     */
+    /** When supplied */
     getDetailHref?: (subjectId: string) => string;
     breadcrumb?: React.ReactNode;
     className?: string;
 }
 
 /**
- * The complete User Permission Assignment page: server-side searchable, paginated user/member
- * selection (one, many, or a dynamically searched group), managing both Roles and Direct
- * Permissions from the same catalog/selectors Role/Position management use.
- *
- * Deliberately kept out of any User Management page — assigning authorization is an access-control
- * concern, not a user-CRUD concern (see `docs/access-control.md`).
- *
- * Selection semantics: **one subject selected** reuses `UserRoleAssignment`/`PermissionAssignment`
- * directly (full load-current-state/edit/save per tab, identical to Role/Position), plus an
- * optional link to the full `UserAuthorizationDetail` page. **Multiple subjects selected** shows a
- * Grant/Revoke mode toggle:
- * - **Grant** (default) — an additive grant across both Roles and Direct Permissions in one
- *   combined action: checked roles/permissions are added on top of each selected subject's
- *   existing roles/permissions, never revoking anything a subject already held.
- * - **Revoke** — deliberately narrower than grant: exactly one Direct Permission, chosen from
- *   this application's own catalog, removed from whichever selected subjects currently hold it.
- *   Diff-based like every other mutation in this module (see `docs/access-control.md`'s "Grant/
- *   revoke semantics") — a subject who doesn't hold the chosen permission is left untouched, not
- *   force-revoked, and nothing outside this app's declared `permissions` catalog is ever
- *   inspected. Roles have no bulk-revoke here (only Direct Permissions) — revoking a Role from
- *   many subjects at once is a materially different, larger action than revoking one permission,
- *   and isn't part of this pass.
+ * The complete User Permission Assignment page
  */
 export function UserPermissionAssignment({
     permissions,
@@ -233,10 +204,6 @@ export function UserPermissionAssignment({
     }
 
     async function handleApplyGrant() {
-        // Purely additive — every selected subject's existing roles/permissions (including anything
-        // outside this application's own catalog) are left alone; `revoke` is always empty here. No
-        // need to fetch each subject's current state first, since a grant-only mutation doesn't
-        // depend on it.
         const subjectIds = [...selected.keys()];
         await Promise.all(
             subjectIds.map(async subjectId => {
@@ -268,10 +235,6 @@ subjectId,
 
     async function handleApplyRevoke() {
         if (!revokePermissionId) return;
-        // Diff-based, per `docs/access-control.md`'s "Grant/revoke semantics": check each selected
-        // subject's *actual current* assignment first, and only call `assignPermissions` (with this
-        // one explicit id in `revoke`, nothing else) for subjects who genuinely hold it — a subject
-        // who doesn't hold it is left completely untouched, never force-revoked "just in case."
         const subjectIds = [...selected.keys()];
         const holderIds = await Promise.all(
             subjectIds.map(async subjectId => {
@@ -926,7 +889,9 @@ subjectId,
     );
 }
 
-/** One removable pill in the bulk grant/revoke review panel — clicking the `X` un-checks the underlying role/permission via the caller's own draft-state setter (see `UserPermissionAssignment`'s review panel). */
+/**
+ * One removable pill in the bulk grant/revoke review panel
+ */
 function RemovablePill({
     label,
     onRemove,

@@ -11,26 +11,21 @@ import { Button } from "../ui/button";
 import { useAccessControlService } from "./access-control-provider";
 import type { RoleAssignableSubjectType, RoleRecord } from "./types";
 
-/** Role catalogs are typically small (unlike permissions) — one unpaginated fetch + client-side search, same mental model `PermissionTree` uses over an already-loaded catalog. */
+/** Role catalogs are typically small (unlike permissions) */
 const ROLE_FETCH_PAGE_SIZE = 200;
 
 export interface RoleAssignmentProps {
     subjectType: RoleAssignableSubjectType;
     subjectId: string;
-    /** Locks selection and hides Save/Cancel — for a view-only audit surface. */
+    /** Locks selection and hides Save/Cancel */
     readOnly?: boolean;
-    /** Called after a successful save with the newly assigned role ids. */
+    /** Called after a successful save with the newly assigned role ids */
     onSaved?: (roleIds: string[]) => void;
     className?: string;
 }
 
 /**
- * The reusable role-assignment surface behind `PositionRoleAssignment`/`UserRoleAssignment` —
- * mirrors `PermissionAssignment`'s load/dirty-state/save/cancel shape, but for the Role[] side of
- * the authorization model (`Position`/`User` → `Role[]`, alongside their own direct permissions
- * via `PermissionAssignment`). Not `PermissionAssignment` itself: assigning roles and assigning
- * permissions are different operations against different services
- * (`RoleAssignmentService` vs. `PermissionAssignmentService`), even though the UX rhymes.
+ * The reusable role-assignment surface behind `PositionRoleAssignment`/`UserRoleAssignment`
  */
 export function RoleAssignment({
     subjectType,
@@ -131,7 +126,9 @@ export function RoleAssignment({
         setSaveError(null);
     }
 
-    /** Only rows currently visible (post-search) can toggle; ids hidden by the active search stay whatever they already were in the draft. */
+    /**
+     * Only rows currently visible (post-search) can toggle
+     */
     function handleSelectedRowIdsChange(ids: string[]) {
         const idSet = new Set(ids);
         const visibleIds = new Set(filteredRoles.map(role => role.id));

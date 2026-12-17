@@ -1,6 +1,6 @@
 import type { pagination as enPagination } from "../en/pagination";
 
-/** Vietnamese translation of `resources/en/pagination.ts`. Kept shape-complete via `satisfies typeof enPagination`. */
+/** Vietnamese translation of `resources/en/pagination.ts` */
 export const pagination = {
     showing: "Hiển thị {{from}}–{{to}} trên {{total}}",
     rowsPerPage: "Số dòng mỗi trang",

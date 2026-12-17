@@ -25,10 +25,7 @@ function releaseIntervalIfIdle(): void {
 }
 
 /**
- * One `setInterval` shared by every mounted relative-time display, instead of each
- * instance owning its own timer — a `DataTable` full of `RelativeTime` cells would
- * otherwise mean hundreds of independent intervals. Starts lazily on the first
- * subscriber and stops itself when the last one unmounts.
+ * One `setInterval` shared by every mounted relative-time display, instead of each instance owning its own timer
  */
 function subscribe(listener: Listener): () => void {
     listeners.add(listener);
@@ -39,7 +36,9 @@ function subscribe(listener: Listener): () => void {
     };
 }
 
-/** Re-renders the calling component on the shared tick above, while `enabled` is true. */
+/**
+ * Re-renders the calling component on the shared tick above, while `enabled` is true
+ */
 export function useRelativeTimeTick(enabled: boolean): void {
     const [, forceUpdate] = useReducer((n: number) => n + 1, 0);
     useEffect(

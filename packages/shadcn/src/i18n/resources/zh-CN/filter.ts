@@ -1,6 +1,6 @@
 import type { filter as enFilter } from "../en/filter";
 
-/** Simplified Chinese translation of `resources/en/filter.ts`. Kept shape-complete via `satisfies typeof enFilter`. */
+/** Simplified Chinese translation of `resources/en/filter.ts` */
 export const filter = {
     trigger: "筛选",
     title: "高级筛选",

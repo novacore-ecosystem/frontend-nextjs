@@ -14,7 +14,7 @@ export const DEFAULT_PRESET: ThemePreset = {
     radius: "medium",
 };
 
-/** Named, ready-made combinations. Consumers can also compose base/color/style/radius manually. */
+/** Named, ready-made combinations */
 export const THEME_PRESETS: Record<string, ThemePreset> = {
     "zinc-blue": {
         base: "zinc",

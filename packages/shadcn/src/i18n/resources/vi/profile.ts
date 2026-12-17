@@ -1,6 +1,6 @@
 import type { profile as enProfile } from "../en/profile";
 
-/** Vietnamese translation of `resources/en/profile.ts`. Kept shape-complete via `satisfies typeof enProfile`. */
+/** Vietnamese translation of `resources/en/profile.ts` */
 export const profile = {
     title: "Hồ sơ",
     description: "Quản lý thông tin cá nhân và chi tiết tài khoản của bạn.",

@@ -1,4 +1,4 @@
-/** `Pagination`'s own UI text. English baseline — `vi`/`zh-CN` are shape-checked against this file. */
+/** `Pagination`'s own UI text */
 export const pagination = {
     showing: "Showing {{from}}–{{to}} of {{total}}",
     rowsPerPage: "Rows per page",

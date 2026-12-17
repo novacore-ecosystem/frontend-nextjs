@@ -23,16 +23,18 @@ export interface StatCardTrend {
 export interface StatCardProps {
     label: string;
     value: string | number;
-    /** Rendered inside a tone-tinted circular chip — pass a lucide icon element. */
+    /** Rendered inside a tone-tinted circular chip */
     icon?: React.ReactNode;
     tone?: StatCardTone;
     trend?: StatCardTrend;
-    /** Wire this to a real freshness signal (e.g. a query's `dataUpdatedAt`/`isFetching`) whenever the value is approximate or cached — never omit it to imply false real-time precision. */
+    /** Wire this to a real freshness signal (e.g. a query's `dataUpdatedAt`/`isFetching`) whenever the value is approximate or cached */
     freshness?: DataFreshnessProps;
     className?: string;
 }
 
-/** KPI summary card: icon + value + optional trend + optional freshness. Prop-driven, no data fetching — the caller owns that. */
+/**
+ * KPI summary card
+ */
 export function StatCard({
     label,
     value,
@@ -89,11 +91,13 @@ export function StatCard({
 export interface StatCardRowProps {
     className?: string;
     children: React.ReactNode;
-    /** One freshness line for the whole row — every card in a row is treated as one snapshot from one statistics response, so freshness belongs here, not repeated per card (only pass `freshness` on an individual `StatCard` for a lone card outside a row). */
+    /** One freshness line for the whole row */
     freshness?: DataFreshnessProps;
 }
 
-/** `auto-fit`/`minmax` grid: N cards share the row evenly (4 cards ≈ 4 columns, 2 cards ≈ 2 columns) and wraps on narrow viewports with no explicit breakpoints needed — never a hardcoded column count. */
+/**
+ * `auto-fit`/`minmax` grid
+ */
 export function StatCardRow({
     className,
     children,

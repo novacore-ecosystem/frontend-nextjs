@@ -9,9 +9,7 @@ import {
 import type { ResolvedTheme, ThemeConfig, ThemeTokens } from "./types";
 
 /**
- * Config -> Resolved Theme -> Semantic Tokens.
- * Resolution order: preset defaults, then explicit base/color/style/radius fields,
- * then the `overrides` layer, which always wins.
+ * Config -> Resolved Theme -> Semantic Tokens
  */
 export function resolveTheme(config: ThemeConfig = {}): ResolvedTheme {
     const preset = resolvePreset(config.preset);
@@ -51,7 +49,9 @@ export function resolveTheme(config: ThemeConfig = {}): ResolvedTheme {
     return { mode, base, color, style, radius, light, dark };
 }
 
-/** Converts resolved tokens into CSS custom properties (`--nc-<token>`). */
+/**
+ * Converts resolved tokens into CSS custom properties (`--nc-<token>`)
+ */
 export function tokensToCssVars(tokens: ThemeTokens): Record<string, string> {
     const vars: Record<string, string> = {};
     for (const [key, value] of Object.entries(tokens)) {
@@ -75,9 +75,6 @@ function toDeclarations(tokens: ThemeTokens): string {
 
 /**
  * Renders both modes of a theme as a stylesheet
- *
- * @remarks
- * Token values can come from remote settings, so any value able to close the declaration or the style tag is dropped.
  */
 export function themeToCss(theme: ResolvedTheme): string {
     return `:root{${toDeclarations(theme.light)}}.dark{${toDeclarations(theme.dark)}}`;

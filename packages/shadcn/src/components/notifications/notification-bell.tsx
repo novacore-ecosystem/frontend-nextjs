@@ -22,34 +22,25 @@ export interface NotificationBellProps<
     hasMore?: boolean;
     loadingMore?: boolean;
     onLoadMore?: () => void;
-    /** Called when a row is clicked/activated. What happens next (open a detail view, navigate, fetch more fields) is entirely the host application's call — this module only owns the trigger, the drawer chrome, and the list. */
+    /** Called when a row is clicked/activated */
     onSelect?: (notification: T) => void;
-    /** Omit to hide the per-row mark-as-read affordance entirely (e.g. an app that only marks read via `onSelect`). */
+    /** Omit to hide the per-row mark-as-read affordance entirely (e.g. an app that only marks read via `onSelect`) */
     onMarkAsRead?: (notification: T) => void;
-    /** Omit to hide the "Mark all read" header action. */
+    /** Omit to hide the "Mark all read" header action */
     onMarkAllAsRead?: () => void;
-    /** Per-type/category title/description overrides — see `NotificationItemContent`'s doc comment. */
+    /** Per-type/category title/description overrides */
     renderConfig?: NotificationRenderRegistry<T>;
     getRenderKey?: (notification: T) => string;
-    /** Optional leading visual per row (e.g. a category icon) — deliberately a single row-level slot rather than a third `renderConfig` key, since unlike title/description it isn't something this module renders a default for. Omit for no leading visual at all. */
+    /** Optional leading visual per row (e.g. a category icon) */
     renderIcon?: (notification: T) => React.ReactNode;
-    /** Controlled open state for the drawer. Omit to let the component manage it internally (opened by clicking the bell). */
+    /** Controlled open state for the drawer */
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
     className?: string;
 }
 
 /**
- * Header-bar notification center: a bell trigger with an unread badge, opening a `Sheet` (Drawer/
- * Offcanvas) containing a scrollable, paginated list of notifications. Replaces a `Popover`-based
- * design specifically so the panel has room to grow (richer rows, filters, grouping) without
- * fighting a small fixed-size popup.
- *
- * Deliberately does not own data fetching, pagination, or real-time delivery — those are
- * inherently application/backend-specific (see nova-wcm's SignalR-hub-backed
- * `useNotificationBell`, which owns all of that and passes the resulting props straight through).
- * This component's whole job is the trigger, the drawer chrome, and rendering each item via
- * `NotificationItemContent` with the application's `renderConfig`.
+ * Header-bar notification center
  */
 export function NotificationBell<
     T extends NotificationItem = NotificationItem,
@@ -77,10 +68,6 @@ export function NotificationBell<
     const open = controlledOpen ?? internalOpen;
     const setOpen = onOpenChange ?? setInternalOpen;
 
-    // Auto "load more" when the end of the list scrolls into view. Fires at most once per loaded item
-    // count, so a failed request (count unchanged) can't spin in a retry loop - the manual button below
-    // stays the retry path.
-    // State (not a ref object) so the effect re-runs once the portaled sheet actually mounts the node.
     const [sentinelNode, setSentinelNode] =
         React.useState<HTMLDivElement | null>(null);
     const requestedForCount = React.useRef(-1);

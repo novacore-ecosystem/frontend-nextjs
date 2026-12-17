@@ -15,24 +15,19 @@ import { BUILTIN_TRANSLATIONS } from "./resources";
 
 export interface I18nProviderProps {
     children: React.ReactNode;
-    /** Controlled active locale. Omit to let the provider manage its own state internally (see `defaultLocale`) — same optional-controlled-state pattern as `AdminLayout`'s `collapsed`/`onCollapsedChange`. */
+    /** Controlled active locale */
     locale?: Locale;
-    /** Called on every locale change (including uncontrolled changes triggered by `setLocale`/`LocaleSwitcher`) — wire this to persist the choice (e.g. via `usePersistentState`). */
+    /** Called on every locale change (including uncontrolled changes triggered by `setLocale`/`LocaleSwitcher`) */
     onLocaleChange?: (locale: Locale) => void;
-    /** Initial locale when uncontrolled. Defaults to the platform default locale. */
+    /** Initial locale when uncontrolled */
     defaultLocale?: Locale;
-    /** The consuming application's own dictionary — business/domain vocabulary, and optionally overrides of a built-in key (e.g. `filter.apply`). Checked before this package's built-in translations. */
+    /** The consuming application's own dictionary */
     translations?: TranslationBundle;
-    /**
-     * Highest-priority runtime overrides, e.g. tenant-specific wording. This provider has no
-     * concept of what a "tenant" is or where these come from — it's just one more dictionary
-     * layer above `translations`. Fetching/merging tenant-specific data is the consuming
-     * application's responsibility.
-     */
+    /** Highest-priority runtime overrides, e.g. tenant-specific wording */
     tenantTranslations?: TranslationBundle;
-    /** Locale retried when a key is missing for the active locale. Defaults to the platform default locale. */
+    /** Locale retried when a key is missing for the active locale */
     fallbackLocale?: Locale;
-    /** Missing-key behavior, forwarded to `createTranslator`. Defaults to `"key"` (return the key itself — visible but non-fatal). */
+    /** Missing-key behavior, forwarded to `createTranslator` */
     onMissingKey?: MissingKeyStrategy;
 }
 
@@ -40,7 +35,7 @@ export interface I18nContextValue {
     locale: string;
     setLocale: (locale: string) => void;
     t: Translator;
-    /** Every supported locale's metadata, in canonical order — ready for a locale selector. */
+    /** Every supported locale's metadata, in canonical order */
     locales:
         | readonly Pick<LocaleMetadata, "code" | "nativeName">[]
         | readonly { code: string; nativeName: string }[];
@@ -58,7 +53,7 @@ function warnNoProvider() {
     );
 }
 
-/** Used by `useTranslation()`/`useI18nContext()` when no `<I18nProvider>` is mounted, so every component keeps working (English, built-in translations only) with zero setup — mirrors `usePermission()`'s permissive default when no `<PermissionProvider>` is mounted. */
+/** Used by `useTranslation()`/`useI18nContext()` when no `<I18nProvider>` is mounted */
 const DEFAULT_CONTEXT_VALUE: I18nContextValue = {
     locale: DEFAULT_LOCALE,
     setLocale: warnNoProvider,
@@ -67,20 +62,7 @@ const DEFAULT_CONTEXT_VALUE: I18nContextValue = {
 };
 
 /**
- * Merges this package's built-in component translations with a consuming application's own
- * dictionary (and optional tenant-level overrides) into one reactive translator, and exposes
- * the active locale + a setter for `LocaleSwitcher`/persistence. Precedence per key:
- * tenant override -> application translation -> this package's built-in default -> `fallbackLocale`.
- *
- * A sibling of `AdminProvider`/`PermissionProvider`, not a replacement for either — mount
- * alongside them:
- * ```tsx
- * <AdminProvider theme={...}>
- *   <I18nProvider locale={locale} onLocaleChange={setLocale} translations={appTranslations}>
- *     {children}
- *   </I18nProvider>
- * </AdminProvider>
- * ```
+ * Merges this package's built-in component translations with a consuming application's own dictionary (and optional tenant-level overrides) into one reactive translator
  */
 export function I18nProvider({
     children,
@@ -129,13 +111,17 @@ export function I18nProvider({
     );
 }
 
-/** Raw context access. Returns a permissive built-in-only default when no `<I18nProvider>` is mounted — never `null`, so callers never need a guard. */
+/**
+ * Raw context access
+ */
 export function useI18nContext(): I18nContextValue {
     const ctx = React.useContext(I18nContext);
     return ctx ?? DEFAULT_CONTEXT_VALUE;
 }
 
-/** Primary hook for components: `const { t, locale, setLocale } = useTranslation();`. Works with zero setup — falls back to this package's built-in English dictionary when no `<I18nProvider>` is mounted. */
+/**
+ * Primary hook for components
+ */
 export function useTranslation(): I18nContextValue {
     return useI18nContext();
 }

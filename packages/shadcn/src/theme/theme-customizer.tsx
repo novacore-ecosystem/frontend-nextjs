@@ -14,7 +14,9 @@ export interface ThemeCustomizerProps {
     className?: string;
 }
 
-/** Dev/demo control panel for previewing mode, base palette, accent color, and radius live. */
+/**
+ * Dev/demo control panel for previewing mode, base palette, accent color, and radius live
+ */
 export function ThemeCustomizer({ className }: ThemeCustomizerProps) {
     const { config, resolved, setThemeConfig } = useAdminTheme();
 
