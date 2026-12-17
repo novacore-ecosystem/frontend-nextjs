@@ -184,14 +184,26 @@ export function useConfigurationEditor(
                     service.saveResource(x.language, x.parts),
                 );
                 await Promise.all(writes);
-                await reload();
+
+                const loaded = await service.load();
+                setTarget(loaded);
+                setSettings(loaded.settings);
+                // Content that cannot be read back stays as it was typed
+                setResources(previous => {
+                    if (service.loadResource) return {};
+                    const entries = Object.entries(previous).map(([k, x]) => [
+                        k,
+                        { saved: x.draft, draft: x.draft },
+                    ]);
+                    return Object.fromEntries(entries);
+                });
             } catch (e) {
                 setError(e);
             } finally {
                 setSaving(false);
             }
         },
-        [changes, service, reload]);
+        [changes, service]);
 
     const removeLanguage = React.useCallback(
         async () => {
