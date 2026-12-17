@@ -47,8 +47,8 @@ function UiBridge({ children }: { children: React.ReactNode }) {
         () =>
             mergeThemes(
                 toThemeConfig(config.theme),
-                toThemeConfig(state.bootstrap.settings.theme)),
-        [config.theme, state.bootstrap.settings.theme]);
+                toThemeConfig(state.bootstrap.configuration.theme)),
+        [config.theme, state.bootstrap.configuration.theme]);
 
     return (
         <AdminProvider theme={theme} mode={themeMode}>
