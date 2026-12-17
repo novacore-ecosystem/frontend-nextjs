@@ -7,12 +7,15 @@ import type * as React from "react";
  * need it; it exists for the rare advanced case per the explicit escape
  * hatch requirement.
  */
-export type NovaSx = Record<string, unknown> | ReadonlyArray<Record<string, unknown> | boolean | undefined>;
+export type NovaSx =
+    | Record<string, unknown>
+    | ReadonlyArray<Record<string, unknown> | boolean | undefined>;
 
 export type Spacing = number | string;
 
-export type ResponsiveValue<T> = T | Partial<Record<"xs" | "sm" | "md" | "lg" | "xl", T>>;
+export type ResponsiveValue<T> =
+    T | Partial<Record<"xs" | "sm" | "md" | "lg" | "xl", T>>;
 
 export interface WithChildren {
-  children?: React.ReactNode;
+    children?: React.ReactNode;
 }

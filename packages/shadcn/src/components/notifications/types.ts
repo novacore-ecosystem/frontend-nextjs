@@ -13,17 +13,19 @@ export type NotificationStatus = "read" | "unread";
  * not a bug to work around.
  */
 export interface NotificationItem {
-  id: string;
-  title: string;
-  description?: string;
-  createdAt: string;
-  status: NotificationStatus;
-  /** Used by the default `getRenderKey` to look up a `renderConfig` entry. Optional — an app that keys by something else (e.g. `type`) supplies its own `getRenderKey` instead. */
-  category?: string;
+    id: string;
+    title: string;
+    description?: string;
+    createdAt: string;
+    status: NotificationStatus;
+    /** Used by the default `getRenderKey` to look up a `renderConfig` entry. Optional — an app that keys by something else (e.g. `type`) supplies its own `getRenderKey` instead. */
+    category?: string;
 }
 
-export interface NotificationRenderComponentProps<T extends NotificationItem = NotificationItem> {
-  notification: T;
+export interface NotificationRenderComponentProps<
+    T extends NotificationItem = NotificationItem,
+> {
+    notification: T;
 }
 
 /**
@@ -35,12 +37,13 @@ export interface NotificationRenderComponentProps<T extends NotificationItem = N
  * `null` variant — there's no "default description with nothing" state worth naming, since the
  * default already renders nothing when `notification.description` is empty.
  */
-export interface NotificationTypeRenderConfig<T extends NotificationItem = NotificationItem> {
-  title?: React.ComponentType<NotificationRenderComponentProps<T>> | null;
-  description?: React.ComponentType<NotificationRenderComponentProps<T>>;
+export interface NotificationTypeRenderConfig<
+    T extends NotificationItem = NotificationItem,
+> {
+    title?: React.ComponentType<NotificationRenderComponentProps<T>> | null;
+    description?: React.ComponentType<NotificationRenderComponentProps<T>>;
 }
 
-export type NotificationRenderRegistry<T extends NotificationItem = NotificationItem> = Record<
-  string,
-  NotificationTypeRenderConfig<T>
->;
+export type NotificationRenderRegistry<
+    T extends NotificationItem = NotificationItem,
+> = Record<string, NotificationTypeRenderConfig<T>>;

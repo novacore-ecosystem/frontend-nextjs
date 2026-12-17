@@ -1,8 +1,8 @@
 export interface BootstrapSsrDecisionInput {
-  /** From `InitialAuthState.hasAccessToken || hasRefreshToken` being both false (`./initial-auth-state`) — a true guest, not merely "needs refresh". */
-  isGuest: boolean;
-  /** Parsed via `parseBootstrapVersionCookie` (`./bootstrap-marker-cookie`) — `null` means no local Bootstrap cache exists yet. */
-  cachedBootstrapVersion: number | null;
+    /** From `InitialAuthState.hasAccessToken || hasRefreshToken` being both false (`./initial-auth-state`) — a true guest, not merely "needs refresh". */
+    isGuest: boolean;
+    /** Parsed via `parseBootstrapVersionCookie` (`./bootstrap-marker-cookie`) — `null` means no local Bootstrap cache exists yet. */
+    cachedBootstrapVersion: number | null;
 }
 
 /**
@@ -17,6 +17,8 @@ export interface BootstrapSsrDecisionInput {
  *   was refreshed. The existing local copy renders immediately; `BootstrapHub` (SignalR) and the
  *   login/refresh response's `version` field are what catch a change from here on.
  */
-export function shouldFetchBootstrapOnServer(input: BootstrapSsrDecisionInput): boolean {
-  return input.isGuest || input.cachedBootstrapVersion === null;
+export function shouldFetchBootstrapOnServer(
+    input: BootstrapSsrDecisionInput,
+): boolean {
+    return input.isGuest || input.cachedBootstrapVersion === null;
 }

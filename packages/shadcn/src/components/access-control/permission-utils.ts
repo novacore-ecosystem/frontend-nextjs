@@ -1,30 +1,40 @@
 import type { Translator } from "@novacore/frontend-foundation";
-import type { PermissionDefinition, PermissionGroup, PermissionRecord, TenantEntitlementState } from "./types";
+import type {
+    PermissionDefinition,
+    PermissionGroup,
+    PermissionRecord,
+    TenantEntitlementState,
+} from "./types";
 
 /** The flat `id -> PermissionRecord` shape alongside the hierarchical `PermissionGroup[]` shape — see `resolveNormalizedPermissionCatalog`'s doc comment. */
 export interface NormalizedPermissionCatalog {
-  groups: PermissionGroup[];
-  recordsById: ReadonlyMap<string, PermissionRecord>;
+    groups: PermissionGroup[];
+    recordsById: ReadonlyMap<string, PermissionRecord>;
 }
 
 /** `id.split(":")[0]` — the same module-prefix convention `@novacore/frontend-foundation`'s `Permissions` catalog uses (`"order:view"` -> `"order"`). The default `PermissionDefinition.group` when the application doesn't supply one. */
 export function derivePermissionCategory(id: string): string {
-  const separatorIndex = id.indexOf(":");
-  return separatorIndex > 0 ? id.slice(0, separatorIndex) : id;
+    const separatorIndex = id.indexOf(":");
+    return separatorIndex > 0 ? id.slice(0, separatorIndex) : id;
 }
 
 /** Resolves a translation key via `t`, falling back to `fallback` when the key itself comes back unresolved (the translator's `onMissingKey: "key"` default). */
-function resolveOrFallback(key: string | undefined, fallback: string, t: Translator): string {
-  if (!key) return fallback;
-  const resolved = t(key);
-  return resolved === key ? fallback : resolved;
+function resolveOrFallback(
+    key: string | undefined,
+    fallback: string,
+    t: Translator): string {
+    if (!key) return fallback;
+    const resolved = t(key);
+    return resolved === key ? fallback : resolved;
 }
 
 /** Same as {@link resolveOrFallback} but returns `undefined` instead of a fallback string — for genuinely optional copy like `descriptionTranslationKey`. */
-function resolveOptional(key: string | undefined, t: Translator): string | undefined {
-  if (!key) return undefined;
-  const resolved = t(key);
-  return resolved === key ? undefined : resolved;
+function resolveOptional(
+    key: string | undefined,
+    t: Translator): string | undefined {
+    if (!key) return undefined;
+    const resolved = t(key);
+    return resolved === key ? undefined : resolved;
 }
 
 /**
@@ -35,38 +45,64 @@ function resolveOptional(key: string | undefined, t: Translator): string | undef
  * `PermissionDefinition[]` becomes UI-facing data; every access-control component that takes a
  * `permissions` prop calls this internally, so an application never has to.
  */
-export function resolvePermissionCatalog(definitions: PermissionDefinition[], t: Translator): PermissionGroup[] {
-  const sorted = [...definitions].sort((a, b) => {
-    const orderA = a.order ?? Number.MAX_SAFE_INTEGER;
-    const orderB = b.order ?? Number.MAX_SAFE_INTEGER;
-    return orderA !== orderB ? orderA - orderB : a.id.localeCompare(b.id);
-  });
+export function resolvePermissionCatalog(
+    definitions: PermissionDefinition[],
+    t: Translator): PermissionGroup[] {
+    const sorted = [...definitions].sort((a, b) => {
+        const orderA = a.order ?? Number.MAX_SAFE_INTEGER;
+        const orderB = b.order ?? Number.MAX_SAFE_INTEGER;
+        return orderA !== orderB ? orderA - orderB : a.id.localeCompare(b.id);
+    });
 
-  const byGroup = new Map<string, { label: string; permissions: PermissionRecord[] }>();
-  for (const definition of sorted) {
-    // "hidden" is excluded entirely — as if the definition didn't exist — rather than filtered
-    // by each consumer, so every access-control component gets this for free (see
-    // `PermissionDefinition.status`'s doc comment).
-    if (definition.status === "hidden") continue;
+    const byGroup = new Map<
+        string,
+        { label: string; permissions: PermissionRecord[] }
+    >();
+    for (const definition of sorted) {
+        // "hidden" is excluded entirely — as if the definition didn't exist — rather than filtered
+        // by each consumer, so every access-control component gets this for free (see
+        // `PermissionDefinition.status`'s doc comment).
+        if (definition.status === "hidden") continue;
 
-    const group = definition.group ?? derivePermissionCategory(definition.id);
-    const status = definition.status ?? "enabled";
-    const record: PermissionRecord = {
-      id: definition.id,
-      category: group,
-      displayName: t(definition.translationKey),
-      description: resolveOptional(definition.descriptionTranslationKey, t),
-      status,
-      disabledReason: status === "disabled" ? resolveOptional(definition.disabledReasonTranslationKey, t) : undefined,
-    };
-    const bucket = byGroup.get(group);
-    if (bucket) bucket.permissions.push(record);
-    else byGroup.set(group, { label: resolveOrFallback(definition.groupTranslationKey, group, t), permissions: [record] });
-  }
+        const group =
+            definition.group ?? derivePermissionCategory(definition.id);
+        const status = definition.status ?? "enabled";
+        const record: PermissionRecord = {
+            id: definition.id,
+            category: group,
+            displayName: t(definition.translationKey),
+            description: resolveOptional(
+                definition.descriptionTranslationKey,
+                t),
+            status,
+            disabledReason:
+                status === "disabled"
+                    ? resolveOptional(
+                          definition.disabledReasonTranslationKey,
+                          t)
+                    : undefined,
+        };
+        const bucket = byGroup.get(group);
+        if (bucket) bucket.permissions.push(record);
+        else
+            byGroup.set(
+                group,
+                {
+                    label: resolveOrFallback(
+                        definition.groupTranslationKey,
+                        group,
+                        t),
+                    permissions: [record],
+                });
+    }
 
-  return [...byGroup.entries()]
-    .map(([category, { label, permissions }]) => ({ category, categoryLabel: label, permissions }))
-    .sort((a, b) => a.categoryLabel.localeCompare(b.categoryLabel));
+    return [...byGroup.entries()]
+        .map(([category, { label, permissions }]) => ({
+            category,
+            categoryLabel: label,
+            permissions,
+        }))
+        .sort((a, b) => a.categoryLabel.localeCompare(b.categoryLabel));
 }
 
 /**
@@ -89,30 +125,33 @@ export function resolvePermissionCatalog(definitions: PermissionDefinition[], t:
  * stable across re-renders when `permissions`/`t` haven't changed, not just cheap to recompute.
  */
 export function resolveNormalizedPermissionCatalog(
-  definitions: PermissionDefinition[],
-  t: Translator,
-): NormalizedPermissionCatalog {
-  let byTranslator = catalogCache.get(definitions);
-  if (!byTranslator) {
-    byTranslator = new Map();
-    catalogCache.set(definitions, byTranslator);
-  }
+    definitions: PermissionDefinition[],
+    t: Translator): NormalizedPermissionCatalog {
+    let byTranslator = catalogCache.get(definitions);
+    if (!byTranslator) {
+        byTranslator = new Map();
+        catalogCache.set(definitions, byTranslator);
+    }
 
-  const cached = byTranslator.get(t);
-  if (cached) return cached;
+    const cached = byTranslator.get(t);
+    if (cached) return cached;
 
-  const groups = resolvePermissionCatalog(definitions, t);
-  const recordsById = new Map<string, PermissionRecord>();
-  for (const group of groups) {
-    for (const record of group.permissions) recordsById.set(record.id, record);
-  }
+    const groups = resolvePermissionCatalog(definitions, t);
+    const recordsById = new Map<string, PermissionRecord>();
+    for (const group of groups) {
+        for (const record of group.permissions)
+            recordsById.set(record.id, record);
+    }
 
-  const normalized: NormalizedPermissionCatalog = { groups, recordsById };
-  byTranslator.set(t, normalized);
-  return normalized;
+    const normalized: NormalizedPermissionCatalog = { groups, recordsById };
+    byTranslator.set(t, normalized);
+    return normalized;
 }
 
-const catalogCache = new WeakMap<PermissionDefinition[], Map<Translator, NormalizedPermissionCatalog>>();
+const catalogCache = new WeakMap<
+    PermissionDefinition[],
+    Map<Translator, NormalizedPermissionCatalog>
+>();
 
 /**
  * Which of `catalogIds` the tenant does NOT currently own, per `entitlement`. `[]` unless
@@ -120,10 +159,16 @@ const catalogCache = new WeakMap<PermissionDefinition[], Map<Translator, Normali
  * while loading or on error, nothing is treated as unavailable (fail-open; the caller should show
  * a loading/error state of its own rather than relying on this to signal it).
  */
-export function deriveUnavailablePermissionIds(catalogIds: string[], entitlement: TenantEntitlementState): string[] {
-  if (entitlement.status !== "ready" || entitlement.entitledPermissionIds === "all") return [];
-  const entitled = new Set(entitlement.entitledPermissionIds);
-  return catalogIds.filter((id) => !entitled.has(id));
+export function deriveUnavailablePermissionIds(
+    catalogIds: string[],
+    entitlement: TenantEntitlementState): string[] {
+    if (
+        entitlement.status !== "ready" ||
+        entitlement.entitledPermissionIds === "all"
+    )
+        return [];
+    const entitled = new Set(entitlement.entitledPermissionIds);
+    return catalogIds.filter(id => !entitled.has(id));
 }
 
 /**
@@ -134,21 +179,33 @@ export function deriveUnavailablePermissionIds(catalogIds: string[], entitlement
  * true` when no gating is configured (`"all"`); unchanged (no `entitled` field) while loading —
  * callers should render a loading state instead of this data during that window.
  */
-export function annotateEntitlement(records: PermissionRecord[], entitlement: TenantEntitlementState): PermissionRecord[] {
-  if (entitlement.status === "error") return records.map((record) => ({ ...record, entitled: "unknown" as const }));
-  if (entitlement.status === "loading") return records;
-  if (entitlement.entitledPermissionIds === "all") return records.map((record) => ({ ...record, entitled: true as const }));
-  const entitled = new Set(entitlement.entitledPermissionIds);
-  return records.map((record) => ({ ...record, entitled: entitled.has(record.id) }));
+export function annotateEntitlement(
+    records: PermissionRecord[],
+    entitlement: TenantEntitlementState): PermissionRecord[] {
+    if (entitlement.status === "error")
+        return records.map(record => ({
+            ...record,
+            entitled: "unknown" as const,
+        }));
+    if (entitlement.status === "loading") return records;
+    if (entitlement.entitledPermissionIds === "all")
+        return records.map(record => ({ ...record, entitled: true as const }));
+    const entitled = new Set(entitlement.entitledPermissionIds);
+    return records.map(record => ({
+        ...record,
+        entitled: entitled.has(record.id),
+    }));
 }
 
 /** Case-insensitive match against a permission's id/displayName/description — the filter `PermissionTree`'s search box applies. */
-export function matchesPermissionSearch(record: PermissionRecord, query: string): boolean {
-  const needle = query.trim().toLowerCase();
-  if (!needle) return true;
-  return (
-    record.id.toLowerCase().includes(needle) ||
-    record.displayName.toLowerCase().includes(needle) ||
-    (record.description?.toLowerCase().includes(needle) ?? false)
-  );
+export function matchesPermissionSearch(
+    record: PermissionRecord,
+    query: string): boolean {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return true;
+    return (
+        record.id.toLowerCase().includes(needle) ||
+        record.displayName.toLowerCase().includes(needle) ||
+        (record.description?.toLowerCase().includes(needle) ?? false)
+    );
 }

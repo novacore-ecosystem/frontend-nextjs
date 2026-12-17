@@ -8,10 +8,12 @@
 export const BOOTSTRAP_VERSION_COOKIE_NAME = "bootstrap_v";
 
 /** Parses the marker cookie's raw string value; `null` for absent/invalid, same as "no local cache". */
-export function parseBootstrapVersionCookie(value: string | undefined | null): number | null {
-  if (!value) return null;
-  const parsed = Number(value);
-  return Number.isFinite(parsed) ? parsed : null;
+export function parseBootstrapVersionCookie(
+    value: string | undefined | null,
+): number | null {
+    if (!value) return null;
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : null;
 }
 
 /**
@@ -21,13 +23,15 @@ export function parseBootstrapVersionCookie(value: string | undefined | null): n
  * rarely; this cookie is refreshed on every actual persist anyway) — defaults to 30 days.
  * No-ops outside a browser, so it's safe to import into server-rendered code paths.
  */
-export function writeBootstrapVersionCookie(version: number, maxAgeSeconds = 60 * 60 * 24 * 30): void {
-  if (typeof document === "undefined") return;
-  document.cookie = `${BOOTSTRAP_VERSION_COOKIE_NAME}=${version}; path=/; max-age=${maxAgeSeconds}; samesite=lax`;
+export function writeBootstrapVersionCookie(
+    version: number,
+    maxAgeSeconds = 60 * 60 * 24 * 30): void {
+    if (typeof document === "undefined") return;
+    document.cookie = `${BOOTSTRAP_VERSION_COOKIE_NAME}=${version}; path=/; max-age=${maxAgeSeconds}; samesite=lax`;
 }
 
 /** Clears the marker cookie — call alongside `BootstrapStorage.clear()` (e.g. on logout, if the app chooses to drop the cached Bootstrap then). */
 export function clearBootstrapVersionCookie(): void {
-  if (typeof document === "undefined") return;
-  document.cookie = `${BOOTSTRAP_VERSION_COOKIE_NAME}=; path=/; max-age=0`;
+    if (typeof document === "undefined") return;
+    document.cookie = `${BOOTSTRAP_VERSION_COOKIE_NAME}=; path=/; max-age=0`;
 }

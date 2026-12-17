@@ -7,47 +7,55 @@ import * as React from "react";
 import type { NovaSx } from "../../lib/types";
 
 export interface SearchFieldProps {
-  value: string;
-  onChange: (value: string) => void;
-  onClear?: () => void;
-  placeholder?: string;
-  fullWidth?: boolean;
-  className?: string;
-  sx?: NovaSx;
+    value: string;
+    onChange: (value: string) => void;
+    onClear?: () => void;
+    placeholder?: string;
+    fullWidth?: boolean;
+    className?: string;
+    sx?: NovaSx;
 }
 
-export function SearchField({ value, onChange, onClear, placeholder = "Search…", fullWidth = true, className, sx }: SearchFieldProps) {
-  return (
-    <MuiTextField
-      value={value}
-      onChange={(event) => onChange(event.target.value)}
-      placeholder={placeholder}
-      fullWidth={fullWidth}
-      className={className}
-      sx={sx as any}
-      slotProps={{
-        input: {
-          startAdornment: (
-            <MuiInputAdornment position="start">
-              <SearchIcon fontSize="small" />
-            </MuiInputAdornment>
-          ),
-          endAdornment: value ? (
-            <MuiInputAdornment position="end">
-              <MuiIconButton
-                aria-label="Clear search"
-                size="small"
-                onClick={() => {
-                  onChange("");
-                  onClear?.();
-                }}
-              >
-                <CloseIcon fontSize="small" />
-              </MuiIconButton>
-            </MuiInputAdornment>
-          ) : null,
-        },
-      }}
-    />
-  );
+export function SearchField({
+    value,
+    onChange,
+    onClear,
+    placeholder = "Search…",
+    fullWidth = true,
+    className,
+    sx,
+}: SearchFieldProps) {
+    return (
+        <MuiTextField
+            value={value}
+            onChange={event => onChange(event.target.value)}
+            placeholder={placeholder}
+            fullWidth={fullWidth}
+            className={className}
+            sx={sx as any}
+            slotProps={{
+                input: {
+                    startAdornment: (
+                        <MuiInputAdornment position="start">
+                            <SearchIcon fontSize="small" />
+                        </MuiInputAdornment>
+                    ),
+                    endAdornment: value ? (
+                        <MuiInputAdornment position="end">
+                            <MuiIconButton
+                                aria-label="Clear search"
+                                size="small"
+                                onClick={() => {
+                                    onChange("");
+                                    onClear?.();
+                                }}
+                            >
+                                <CloseIcon fontSize="small" />
+                            </MuiIconButton>
+                        </MuiInputAdornment>
+                    ) : null,
+                },
+            }}
+        />
+    );
 }

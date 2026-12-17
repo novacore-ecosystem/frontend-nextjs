@@ -12,7 +12,7 @@ export { en, vi, zhCN };
  * key here can be overridden without forking this package.
  */
 export const BUILTIN_TRANSLATIONS: TranslationBundle = {
-  en,
-  vi,
-  "zh-CN": zhCN,
+    en,
+    vi,
+    "zh-CN": zhCN,
 };

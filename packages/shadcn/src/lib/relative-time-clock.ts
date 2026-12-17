@@ -9,17 +9,19 @@ const listeners = new Set<Listener>();
 let intervalId: ReturnType<typeof setInterval> | null = null;
 
 function ensureInterval(): void {
-  if (intervalId !== null || typeof window === "undefined") return;
-  intervalId = setInterval(() => {
-    listeners.forEach((listener) => listener());
-  }, TICK_MS);
+    if (intervalId !== null || typeof window === "undefined") return;
+    intervalId = setInterval(
+        () => {
+            listeners.forEach(listener => listener());
+        },
+        TICK_MS);
 }
 
 function releaseIntervalIfIdle(): void {
-  if (listeners.size === 0 && intervalId !== null) {
-    clearInterval(intervalId);
-    intervalId = null;
-  }
+    if (listeners.size === 0 && intervalId !== null) {
+        clearInterval(intervalId);
+        intervalId = null;
+    }
 }
 
 /**
@@ -29,19 +31,21 @@ function releaseIntervalIfIdle(): void {
  * subscriber and stops itself when the last one unmounts.
  */
 function subscribe(listener: Listener): () => void {
-  listeners.add(listener);
-  ensureInterval();
-  return () => {
-    listeners.delete(listener);
-    releaseIntervalIfIdle();
-  };
+    listeners.add(listener);
+    ensureInterval();
+    return () => {
+        listeners.delete(listener);
+        releaseIntervalIfIdle();
+    };
 }
 
 /** Re-renders the calling component on the shared tick above, while `enabled` is true. */
 export function useRelativeTimeTick(enabled: boolean): void {
-  const [, forceUpdate] = useReducer((n: number) => n + 1, 0);
-  useEffect(() => {
-    if (!enabled) return undefined;
-    return subscribe(forceUpdate);
-  }, [enabled]);
+    const [, forceUpdate] = useReducer((n: number) => n + 1, 0);
+    useEffect(
+        () => {
+            if (!enabled) return undefined;
+            return subscribe(forceUpdate);
+        },
+        [enabled]);
 }

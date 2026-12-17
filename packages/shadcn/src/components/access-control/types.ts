@@ -1,4 +1,7 @@
-import type { CriteriaRequest, PaginatedResult } from "@novacore/frontend-foundation";
+import type {
+    CriteriaRequest,
+    PaginatedResult,
+} from "@novacore/frontend-foundation";
 
 /**
  * One permission as declared by the **consuming application** — not fetched from a backend.
@@ -13,42 +16,42 @@ import type { CriteriaRequest, PaginatedResult } from "@novacore/frontend-founda
  * edits display copy itself.
  */
 export interface PermissionDefinition {
-  /** The canonical permission identifier, e.g. `"order:view"`. */
-  id: string;
-  /** Translation key resolved via the active `I18nProvider`'s translator, e.g. `"myApp.permissions.order.view"`. */
-  translationKey: string;
-  /** Optional translation key for read-only descriptive copy, e.g. shown as a table column/tooltip. Never editable through this module. */
-  descriptionTranslationKey?: string;
-  /** Groups this permission in `PermissionTree`/`PermissionManagement`. Defaults to `derivePermissionCategory(id)` when omitted. */
-  group?: string;
-  /** Translation key for `group`'s label. Falls back to the raw `group` string when omitted or unresolved. */
-  groupTranslationKey?: string;
-  /** Sort order within its group; ties broken by `id`. Omitted definitions sort after ordered ones. */
-  order?: number;
-  /**
-   * Frontend-owned UI status — a purely application-level rendering decision (e.g. "not
-   * implemented in this application yet", "coming soon"), independent of `entitled`
-   * (`PermissionRecord`'s backend/tenant availability signal, see `TenantEntitlementProvider`).
-   * Defaults to `"enabled"` when omitted.
-   *
-   * - `"enabled"` — renders and behaves normally (subject to `entitled`/inherited/read-only as
-   *   already documented elsewhere).
-   * - `"hidden"` — excluded entirely from `resolvePermissionCatalog`'s output, in every
-   *   access-control component that consumes it (`PermissionTree`, `PermissionManagement`,
-   *   `PermissionAssignment`, `EffectivePermissions`, ...) — as if the definition didn't exist.
-   *   A group left with no visible permissions after hiding is itself omitted.
-   * - `"disabled"` — renders normally but with interaction blocked (locked, same as an
-   *   inherited/read-only permission) and a tooltip explaining why, via
-   *   `disabledReasonTranslationKey`.
-   */
-  status?: PermissionUiStatus;
-  /**
-   * Localized reason shown as a tooltip wherever this permission renders, when `status` is
-   * `"disabled"`. Resolved via the same `I18nProvider` translator as `translationKey`; falls
-   * back to a generic built-in reason when omitted or unresolved. Ignored for any other
-   * `status`.
-   */
-  disabledReasonTranslationKey?: string;
+    /** The canonical permission identifier, e.g. `"order:view"`. */
+    id: string;
+    /** Translation key resolved via the active `I18nProvider`'s translator, e.g. `"myApp.permissions.order.view"`. */
+    translationKey: string;
+    /** Optional translation key for read-only descriptive copy, e.g. shown as a table column/tooltip. Never editable through this module. */
+    descriptionTranslationKey?: string;
+    /** Groups this permission in `PermissionTree`/`PermissionManagement`. Defaults to `derivePermissionCategory(id)` when omitted. */
+    group?: string;
+    /** Translation key for `group`'s label. Falls back to the raw `group` string when omitted or unresolved. */
+    groupTranslationKey?: string;
+    /** Sort order within its group; ties broken by `id`. Omitted definitions sort after ordered ones. */
+    order?: number;
+    /**
+     * Frontend-owned UI status — a purely application-level rendering decision (e.g. "not
+     * implemented in this application yet", "coming soon"), independent of `entitled`
+     * (`PermissionRecord`'s backend/tenant availability signal, see `TenantEntitlementProvider`).
+     * Defaults to `"enabled"` when omitted.
+     *
+     * - `"enabled"` — renders and behaves normally (subject to `entitled`/inherited/read-only as
+     *   already documented elsewhere).
+     * - `"hidden"` — excluded entirely from `resolvePermissionCatalog`'s output, in every
+     *   access-control component that consumes it (`PermissionTree`, `PermissionManagement`,
+     *   `PermissionAssignment`, `EffectivePermissions`, ...) — as if the definition didn't exist.
+     *   A group left with no visible permissions after hiding is itself omitted.
+     * - `"disabled"` — renders normally but with interaction blocked (locked, same as an
+     *   inherited/read-only permission) and a tooltip explaining why, via
+     *   `disabledReasonTranslationKey`.
+     */
+    status?: PermissionUiStatus;
+    /**
+     * Localized reason shown as a tooltip wherever this permission renders, when `status` is
+     * `"disabled"`. Resolved via the same `I18nProvider` translator as `translationKey`; falls
+     * back to a generic built-in reason when omitted or unresolved. Ignored for any other
+     * `status`.
+     */
+    disabledReasonTranslationKey?: string;
 }
 
 /** See `PermissionDefinition.status`'s doc comment for what each value means. */
@@ -56,26 +59,26 @@ export type PermissionUiStatus = "enabled" | "disabled" | "hidden";
 
 /** A permission resolved for rendering — `PermissionTree`/`PermissionManagement`'s internal shape, produced from a `PermissionDefinition[]` by `resolvePermissionCatalog`. Not application-authored. */
 export interface PermissionRecord {
-  id: string;
-  category: string;
-  displayName: string;
-  description?: string;
-  /**
-   * Whether the tenant currently owns this permission, per `annotateEntitlement`. `"unknown"`
-   * means entitlement failed to load — never silently treated as unavailable (see task's "don't
-   * confuse inactive with unknown" rule). Omitted only transiently while entitlement is loading.
-   */
-  entitled?: boolean | "unknown";
-  /** Resolved from `PermissionDefinition.status`, defaulting to `"enabled"`. A record with `status: "hidden"` never actually appears here — see that field's doc comment — so in practice this is always `"enabled"` or `"disabled"` on any record you actually observe. */
-  status: PermissionUiStatus;
-  /** Resolved `disabledReasonTranslationKey` text, present only when `status === "disabled"`. */
-  disabledReason?: string;
+    id: string;
+    category: string;
+    displayName: string;
+    description?: string;
+    /**
+     * Whether the tenant currently owns this permission, per `annotateEntitlement`. `"unknown"`
+     * means entitlement failed to load — never silently treated as unavailable (see task's "don't
+     * confuse inactive with unknown" rule). Omitted only transiently while entitlement is loading.
+     */
+    entitled?: boolean | "unknown";
+    /** Resolved from `PermissionDefinition.status`, defaulting to `"enabled"`. A record with `status: "hidden"` never actually appears here — see that field's doc comment — so in practice this is always `"enabled"` or `"disabled"` on any record you actually observe. */
+    status: PermissionUiStatus;
+    /** Resolved `disabledReasonTranslationKey` text, present only when `status === "disabled"`. */
+    disabledReason?: string;
 }
 
 export interface PermissionGroup {
-  category: string;
-  categoryLabel: string;
-  permissions: PermissionRecord[];
+    category: string;
+    categoryLabel: string;
+    permissions: PermissionRecord[];
 }
 
 export type EntitlementStatus = "loading" | "ready" | "error";
@@ -92,40 +95,40 @@ export type EntitlementStatus = "loading" | "ready" | "error";
  * apps that don't model tenant packages/subscriptions are unaffected.
  */
 export interface TenantEntitlementState {
-  status: EntitlementStatus;
-  entitledPermissionIds: string[] | "all";
+    status: EntitlementStatus;
+    entitledPermissionIds: string[] | "all";
 }
 
 /** An authorization subject selectable in `UserPermissionAssignment` — deliberately generic since a "user" may be a Member/Account/Employee/Operator depending on the consuming application's domain (see `docs/access-control.md`). */
 export interface SubjectOption {
-  id: string;
-  displayName: string;
-  secondaryText?: string;
-  /**
-   * Everything below is optional, cheap-to-compute summary data for `UserPermissionAssignment`'s
-   * list columns and its quick-review popover — an adapter that can't cheaply provide one of
-   * these (e.g. it would cost an extra per-row query) simply omits it, and the corresponding
-   * column/section hides itself rather than showing a misleading zero. None of this is used for
-   * authorization decisions, only for display.
-   */
-  roleNames?: string[];
-  /** Total effective permission count (direct + from every assigned role), if cheap to compute. */
-  totalPermissionCount?: number;
-  /** Of `totalPermissionCount`, how many are granted directly (not via a role). */
-  directPermissionCount?: number;
-  /** Of `totalPermissionCount`, how many come from an assigned role (may overlap with direct — this is a display count, not a set size). */
-  rolePermissionCount?: number;
+    id: string;
+    displayName: string;
+    secondaryText?: string;
+    /**
+     * Everything below is optional, cheap-to-compute summary data for `UserPermissionAssignment`'s
+     * list columns and its quick-review popover — an adapter that can't cheaply provide one of
+     * these (e.g. it would cost an extra per-row query) simply omits it, and the corresponding
+     * column/section hides itself rather than showing a misleading zero. None of this is used for
+     * authorization decisions, only for display.
+     */
+    roleNames?: string[];
+    /** Total effective permission count (direct + from every assigned role), if cheap to compute. */
+    totalPermissionCount?: number;
+    /** Of `totalPermissionCount`, how many are granted directly (not via a role). */
+    directPermissionCount?: number;
+    /** Of `totalPermissionCount`, how many come from an assigned role (may overlap with direct — this is a display count, not a set size). */
+    rolePermissionCount?: number;
 }
 
 /** One label/value pair of read-only profile metadata — open-ended so an application supplies only fields it actually has (status, department, position, tenant, ...) rather than this package inventing a fixed schema no backend may match. */
 export interface SubjectDetailField {
-  label: string;
-  value: string;
+    label: string;
+    value: string;
 }
 
 /** A `SubjectOption` plus whatever additional profile metadata the application has, for `UserAuthorizationDetail`'s Overview tab. `fields` is omitted (not empty-arrayed) when the application has nothing further to show. */
 export interface SubjectDetail extends SubjectOption {
-  fields?: SubjectDetailField[];
+    fields?: SubjectDetailField[];
 }
 
 /**
@@ -137,41 +140,41 @@ export interface SubjectDetail extends SubjectOption {
  * with a single `httpClient` call. `getById` backs the detail page's profile header/Overview tab.
  */
 export interface SubjectSearchProvider {
-  search(request: CriteriaRequest): Promise<PaginatedResult<SubjectOption>>;
-  getById(id: string): Promise<SubjectDetail | null>;
+    search(request: CriteriaRequest): Promise<PaginatedResult<SubjectOption>>;
+    getById(id: string): Promise<SubjectDetail | null>;
 }
 
 export interface RoleRecord {
-  id: string;
-  name: string;
-  description?: string;
-  /** Number of permissions currently assigned — omit if the adapter can't cheaply compute it; the list column hides itself when absent. */
-  permissionCount?: number;
+    id: string;
+    name: string;
+    description?: string;
+    /** Number of permissions currently assigned — omit if the adapter can't cheaply compute it; the list column hides itself when absent. */
+    permissionCount?: number;
 }
 
 export interface RoleInput {
-  name: string;
-  description?: string;
+    name: string;
+    description?: string;
 }
 
 export interface PositionRecord {
-  id: string;
-  name: string;
-  code?: string;
-  description?: string;
-  /** `null` for a root (no superior) position. */
-  parentId: string | null;
+    id: string;
+    name: string;
+    code?: string;
+    description?: string;
+    /** `null` for a root (no superior) position. */
+    parentId: string | null;
 }
 
 export interface PositionInput {
-  name: string;
-  code?: string;
-  description?: string;
-  parentId: string | null;
+    name: string;
+    code?: string;
+    description?: string;
+    parentId: string | null;
 }
 
 export interface PositionTreeNode extends PositionRecord {
-  children: PositionTreeNode[];
+    children: PositionTreeNode[];
 }
 
 /**
@@ -182,22 +185,22 @@ export interface PositionTreeNode extends PositionRecord {
  * they don't hold them). Both default to empty — most adapters only need `permissionIds`.
  */
 export interface AssignedPermissions {
-  permissionIds: string[];
-  inheritedPermissionIds?: string[];
-  readOnlyPermissionIds?: string[];
+    permissionIds: string[];
+    inheritedPermissionIds?: string[];
+    readOnlyPermissionIds?: string[];
 }
 
 /** One source a permission is granted through, for `EffectivePermissions`. `roleId`/`roleName` are present only when `type` is `"role"`. */
 export interface EffectivePermissionSource {
-  type: "direct" | "role";
-  roleId?: string;
-  roleName?: string;
+    type: "direct" | "role";
+    roleId?: string;
+    roleName?: string;
 }
 
 /** A permission the subject currently holds, with every source it comes from (a permission may be granted by more than one role, or by both a role and directly). */
 export interface EffectivePermission {
-  id: string;
-  sources: EffectivePermissionSource[];
+    id: string;
+    sources: EffectivePermissionSource[];
 }
 
 /**
@@ -224,25 +227,25 @@ export type RoleAssignableSubjectType = "position" | "user";
  * semantics" section). An empty `grant`/`revoke` array is a valid no-op call.
  */
 export interface AssignmentMutation {
-  grant: string[];
-  revoke: string[];
+    grant: string[];
+    revoke: string[];
 }
 
 export interface RoleService {
-  getList(request: CriteriaRequest): Promise<PaginatedResult<RoleRecord>>;
-  getById(id: string): Promise<RoleRecord | null>;
-  create(input: RoleInput): Promise<RoleRecord>;
-  update(id: string, input: RoleInput): Promise<RoleRecord>;
-  delete(id: string): Promise<void>;
+    getList(request: CriteriaRequest): Promise<PaginatedResult<RoleRecord>>;
+    getById(id: string): Promise<RoleRecord | null>;
+    create(input: RoleInput): Promise<RoleRecord>;
+    update(id: string, input: RoleInput): Promise<RoleRecord>;
+    delete(id: string): Promise<void>;
 }
 
 export interface PositionService {
-  getList(request: CriteriaRequest): Promise<PaginatedResult<PositionRecord>>;
-  getTree(): Promise<PositionTreeNode[]>;
-  getById(id: string): Promise<PositionRecord | null>;
-  create(input: PositionInput): Promise<PositionRecord>;
-  update(id: string, input: PositionInput): Promise<PositionRecord>;
-  delete(id: string): Promise<void>;
+    getList(request: CriteriaRequest): Promise<PaginatedResult<PositionRecord>>;
+    getTree(): Promise<PositionTreeNode[]>;
+    getById(id: string): Promise<PositionRecord | null>;
+    create(input: PositionInput): Promise<PositionRecord>;
+    update(id: string, input: PositionInput): Promise<PositionRecord>;
+    delete(id: string): Promise<void>;
 }
 
 /**
@@ -255,8 +258,13 @@ export interface PositionService {
  * `docs/access-control.md`'s "Grant/revoke semantics" section before implementing this adapter.
  */
 export interface PermissionAssignmentService {
-  getAssignedPermissions(subjectType: AccessControlSubjectType, subjectId: string): Promise<AssignedPermissions>;
-  assignPermissions(subjectType: AccessControlSubjectType, subjectId: string, mutation: AssignmentMutation): Promise<void>;
+    getAssignedPermissions(
+        subjectType: AccessControlSubjectType,
+        subjectId: string): Promise<AssignedPermissions>;
+    assignPermissions(
+        subjectType: AccessControlSubjectType,
+        subjectId: string,
+        mutation: AssignmentMutation): Promise<void>;
 }
 
 /**
@@ -265,14 +273,19 @@ export interface PermissionAssignmentService {
  * contract — see that interface's doc comment).
  */
 export interface RoleAssignmentService {
-  getAssignedRoleIds(subjectType: RoleAssignableSubjectType, subjectId: string): Promise<string[]>;
-  assignRoles(subjectType: RoleAssignableSubjectType, subjectId: string, mutation: AssignmentMutation): Promise<void>;
+    getAssignedRoleIds(
+        subjectType: RoleAssignableSubjectType,
+        subjectId: string): Promise<string[]>;
+    assignRoles(
+        subjectType: RoleAssignableSubjectType,
+        subjectId: string,
+        mutation: AssignmentMutation): Promise<void>;
 }
 
 /** One granted or revoked item (a permission or a role) inside an `AuditLogChangeDetail` group. */
 export interface AuditLogChangeItem {
-  id: string;
-  displayName: string;
+    id: string;
+    displayName: string;
 }
 
 /**
@@ -282,24 +295,24 @@ export interface AuditLogChangeItem {
  * means the change was made by the system (e.g. a seed/migration), not a human actor.
  */
 export interface AuditLogEntry {
-  id: string;
-  changeTime: string;
-  actorName: string | null;
-  permissionGrantedCount: number;
-  permissionRevokedCount: number;
-  roleGrantedCount: number;
-  roleRevokedCount: number;
+    id: string;
+    changeTime: string;
+    actorName: string | null;
+    permissionGrantedCount: number;
+    permissionRevokedCount: number;
+    roleGrantedCount: number;
+    roleRevokedCount: number;
 }
 
 /** The full grant/revoke breakdown for one `AuditLogEntry`, fetched on demand when its row is expanded. */
 export interface AuditLogChangeDetail {
-  id: string;
-  changeTime: string;
-  actorName: string | null;
-  grantedPermissions: AuditLogChangeItem[];
-  revokedPermissions: AuditLogChangeItem[];
-  grantedRoles: AuditLogChangeItem[];
-  revokedRoles: AuditLogChangeItem[];
+    id: string;
+    changeTime: string;
+    actorName: string | null;
+    grantedPermissions: AuditLogChangeItem[];
+    revokedPermissions: AuditLogChangeItem[];
+    grantedRoles: AuditLogChangeItem[];
+    revokedRoles: AuditLogChangeItem[];
 }
 
 /**
@@ -310,12 +323,14 @@ export interface AuditLogChangeDetail {
  * `getDetail` is called lazily, only when one row's detail is actually opened.
  */
 export interface AuditLogService {
-  list(
-    subjectType: AccessControlSubjectType,
-    subjectId: string,
-    request: CriteriaRequest,
-  ): Promise<PaginatedResult<AuditLogEntry>>;
-  getDetail(subjectType: AccessControlSubjectType, subjectId: string, entryId: string): Promise<AuditLogChangeDetail | null>;
+    list(
+        subjectType: AccessControlSubjectType,
+        subjectId: string,
+        request: CriteriaRequest): Promise<PaginatedResult<AuditLogEntry>>;
+    getDetail(
+        subjectType: AccessControlSubjectType,
+        subjectId: string,
+        entryId: string): Promise<AuditLogChangeDetail | null>;
 }
 
 /**
@@ -331,9 +346,9 @@ export interface AuditLogService {
  * mounted (see `useAccessControlService`'s per-key error).
  */
 export interface AccessControlServices {
-  roles: RoleService;
-  positions: PositionService;
-  assignments: PermissionAssignmentService;
-  roleAssignments: RoleAssignmentService;
-  auditLogs?: AuditLogService;
+    roles: RoleService;
+    positions: PositionService;
+    assignments: PermissionAssignmentService;
+    roleAssignments: RoleAssignmentService;
+    auditLogs?: AuditLogService;
 }

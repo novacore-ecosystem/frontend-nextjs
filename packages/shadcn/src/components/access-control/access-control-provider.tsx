@@ -3,24 +3,25 @@
 import * as React from "react";
 import type { AccessControlServices } from "./types";
 
-const AccessControlContext = React.createContext<Partial<AccessControlServices> | null>(null);
+const AccessControlContext =
+    React.createContext<Partial<AccessControlServices> | null>(null);
 
 export interface AccessControlProviderProps {
-  children: React.ReactNode;
-  /**
-   * The consuming application's service adapters — see `AccessControlServices`. Unlike
-   * `PermissionProvider`/`I18nProvider`, there is no permissive default: every access-control
-   * module needs real data, so a missing provider is a mounting bug, not an optional feature.
-   *
-   * Provide only the services your application actually uses — `RoleManagement`/`PositionManagement`/
-   * `RoleAssignment` need `roles`/`positions`/`roleAssignments`, but an application with no Role/
-   * Position domain of its own (e.g. a Root-level app that only grants a tenant its permission
-   * entitlement via `<PermissionAssignment subjectType="tenant">`) only needs `assignments`. Each
-   * component asks for the specific service(s) it needs via `useAccessControlService()` and throws a
-   * clear, named error if that one is missing — don't invent stub `RoleService`/`PositionService`
-   * implementations just to satisfy a type.
-   */
-  services: Partial<AccessControlServices>;
+    children: React.ReactNode;
+    /**
+     * The consuming application's service adapters — see `AccessControlServices`. Unlike
+     * `PermissionProvider`/`I18nProvider`, there is no permissive default: every access-control
+     * module needs real data, so a missing provider is a mounting bug, not an optional feature.
+     *
+     * Provide only the services your application actually uses — `RoleManagement`/`PositionManagement`/
+     * `RoleAssignment` need `roles`/`positions`/`roleAssignments`, but an application with no Role/
+     * Position domain of its own (e.g. a Root-level app that only grants a tenant its permission
+     * entitlement via `<PermissionAssignment subjectType="tenant">`) only needs `assignments`. Each
+     * component asks for the specific service(s) it needs via `useAccessControlService()` and throws a
+     * clear, named error if that one is missing — don't invent stub `RoleService`/`PositionService`
+     * implementations just to satisfy a type.
+     */
+    services: Partial<AccessControlServices>;
 }
 
 /**
@@ -36,8 +37,15 @@ export interface AccessControlProviderProps {
  * </AccessControlProvider>
  * ```
  */
-export function AccessControlProvider({ children, services }: AccessControlProviderProps) {
-  return <AccessControlContext.Provider value={services}>{children}</AccessControlContext.Provider>;
+export function AccessControlProvider({
+    children,
+    services,
+}: AccessControlProviderProps) {
+    return (
+        <AccessControlContext.Provider value={services}>
+            {children}
+        </AccessControlContext.Provider>
+    );
 }
 
 /**
@@ -47,13 +55,13 @@ export function AccessControlProvider({ children, services }: AccessControlProvi
  * `EffectivePermissions`) that need to check for an optional service's presence conditionally.
  */
 export function useAccessControlServices(): Partial<AccessControlServices> {
-  const ctx = React.useContext(AccessControlContext);
-  if (!ctx) {
-    throw new Error(
-      "[@novacore/frontend-next-shadcn] Access control components must be rendered inside <AccessControlProvider services={{ ... }}>.",
-    );
-  }
-  return ctx;
+    const ctx = React.useContext(AccessControlContext);
+    if (!ctx) {
+        throw new Error(
+            "[@novacore/frontend-next-shadcn] Access control components must be rendered inside <AccessControlProvider services={{ ... }}>.",
+        );
+    }
+    return ctx;
 }
 
 /**
@@ -63,17 +71,16 @@ export function useAccessControlServices(): Partial<AccessControlServices> {
  * conditionally (e.g. only when a component's `subjectType` prop actually needs that service), unlike
  * `useAccessControlService()` itself, which must run unconditionally like any hook.
  */
-export function requireAccessControlService<K extends keyof AccessControlServices>(
-  services: Partial<AccessControlServices>,
-  key: K,
-): AccessControlServices[K] {
-  const service = services[key];
-  if (!service) {
-    throw new Error(
-      `[@novacore/frontend-next-shadcn] <AccessControlProvider> is missing the "${key}" service, required by this component. Pass it via services={{ ${key}: ... }}.`,
-    );
-  }
-  return service;
+export function requireAccessControlService<
+    K extends keyof AccessControlServices,
+>(services: Partial<AccessControlServices>, key: K): AccessControlServices[K] {
+    const service = services[key];
+    if (!service) {
+        throw new Error(
+            `[@novacore/frontend-next-shadcn] <AccessControlProvider> is missing the "${key}" service, required by this component. Pass it via services={{ ${key}: ... }}.`,
+        );
+    }
+    return service;
 }
 
 /**
@@ -83,6 +90,8 @@ export function requireAccessControlService<K extends keyof AccessControlService
  * conditionally (e.g. depending on a `subjectType` prop), call `useAccessControlServices()` once and
  * pass its result to `requireAccessControlService()` only inside that condition.
  */
-export function useAccessControlService<K extends keyof AccessControlServices>(key: K): AccessControlServices[K] {
-  return requireAccessControlService(useAccessControlServices(), key);
+export function useAccessControlService<K extends keyof AccessControlServices>(
+    key: K,
+): AccessControlServices[K] {
+    return requireAccessControlService(useAccessControlServices(), key);
 }

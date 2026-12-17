@@ -3,12 +3,12 @@ export { ThemeCustomizer } from "./theme-customizer";
 export { resolveTheme, resolveBorderRadius } from "./resolve-theme";
 export { PRESET_NAMES } from "./tokens";
 export type {
-  ThemeMode,
-  ThemePresetName,
-  ThemeStyle,
-  ThemeRadius,
-  ThemeDensity,
-  ThemeTokens,
-  ThemeConfig,
-  ResolvedTheme,
+    ThemeMode,
+    ThemePresetName,
+    ThemeStyle,
+    ThemeRadius,
+    ThemeDensity,
+    ThemeTokens,
+    ThemeConfig,
+    ResolvedTheme,
 } from "./types";

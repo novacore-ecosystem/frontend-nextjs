@@ -10,11 +10,11 @@ import type { ThemeConfig, ThemeTokens } from "./types";
  * the active-nav accent stays light/dark-aware and swappable per product.
  */
 export const NOVACORE_CHROME_OVERRIDES: Partial<ThemeTokens> = {
-  sidebar: "245 40% 13%",
-  "sidebar-foreground": "240 20% 96%",
-  "sidebar-border": "245 30% 22%",
-  "sidebar-accent": "245 35% 19%",
-  "sidebar-accent-foreground": "0 0% 100%",
+    sidebar: "245 40% 13%",
+    "sidebar-foreground": "240 20% 96%",
+    "sidebar-border": "245 30% 22%",
+    "sidebar-accent": "245 35% 19%",
+    "sidebar-accent-foreground": "0 0% 100%",
 };
 
 /**
@@ -30,9 +30,9 @@ export const NOVACORE_CHROME_OVERRIDES: Partial<ThemeTokens> = {
  * yet — it currently has no visual effect.
  */
 export const NOVACORE_ADMIN_THEME: ThemeConfig = {
-  base: "zinc",
-  color: "violet",
-  style: "modern",
-  radius: "large",
-  overrides: NOVACORE_CHROME_OVERRIDES,
+    base: "zinc",
+    color: "violet",
+    style: "modern",
+    radius: "large",
+    overrides: NOVACORE_CHROME_OVERRIDES,
 };

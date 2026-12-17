@@ -15,16 +15,16 @@ import { Permissions } from "@novacore/frontend-foundation";
  * prop) until the real keys exist.
  */
 export const AccessControlPermissions = {
-  permission: {
-    view: Permissions.Permission.View,
-    manage: Permissions.Permission.Manage,
-  },
-  role: {
-    view: Permissions.Role.View,
-    manage: Permissions.Role.Manage,
-  },
-  position: {
-    view: "position:view",
-    manage: "position:manage",
-  },
+    permission: {
+        view: Permissions.Permission.View,
+        manage: Permissions.Permission.Manage,
+    },
+    role: {
+        view: Permissions.Role.View,
+        manage: Permissions.Role.Manage,
+    },
+    position: {
+        view: "position:view",
+        manage: "position:manage",
+    },
 } as const;
