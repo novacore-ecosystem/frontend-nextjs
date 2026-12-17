@@ -81,9 +81,6 @@ importers:
       '@mui/material-nextjs':
         specifier: ^9.3.0
         version: 9.3.0(@emotion/cache@11.14.0)(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.3.1))(@types/react@18.3.31)(next@15.5.23(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)
-      '@novacore/frontend-foundation':
-        specifier: file:../../../frontend-foundation
-        version: file:../frontend-foundation
       motion:
         specifier: ^13.1.0
         version: 13.1.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -91,6 +88,9 @@ importers:
         specifier: ^14.0.0 || ^15.0.0
         version: 15.5.23(@babel/core@7.29.7)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
     devDependencies:
+      '@novacore/frontend-foundation':
+        specifier: link:../../../frontend-foundation
+        version: link:../../../frontend-foundation
       '@types/react':
         specifier: ^18.3.18
         version: 18.3.31
@@ -111,11 +111,10 @@ importers:
         version: 5.9.3
 
   packages/next:
-    dependencies:
-      '@novacore/frontend-foundation':
-        specifier: file:../../../frontend-foundation
-        version: file:../frontend-foundation
     devDependencies:
+      '@novacore/frontend-foundation':
+        specifier: link:../../../frontend-foundation
+        version: link:../../../frontend-foundation
       '@types/node':
         specifier: ^22.10.7
         version: 22.20.1
@@ -143,9 +142,6 @@ importers:
 
   packages/shadcn:
     dependencies:
-      '@novacore/frontend-foundation':
-        specifier: file:../../../frontend-foundation
-        version: file:../frontend-foundation
       '@radix-ui/react-avatar':
         specifier: ^1.1.2
         version: 1.2.6(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -207,6 +203,12 @@ importers:
         specifier: ^2.6.0
         version: 2.6.1
     devDependencies:
+      '@novacore/frontend-foundation':
+        specifier: link:../../../frontend-foundation
+        version: link:../../../frontend-foundation
+      '@novacore/frontend-next':
+        specifier: workspace:*
+        version: link:../next
       '@testing-library/jest-dom':
         specifier: ^6.6.3
         version: 6.10.0(@testing-library/dom@10.4.1)

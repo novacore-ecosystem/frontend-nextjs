@@ -1,6 +1,6 @@
 {
   "name": "@novacore/frontend-next-mui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "NovaCore Next.js client-facing UI implementation (MUI/Emotion based). Public API hides MUI entirely.",
   "type": "module",
   "sideEffects": false,
@@ -57,7 +57,8 @@
   "peerDependencies": {
     "react": "^18.3.0 || ^19.0.0",
     "react-dom": "^18.3.0 || ^19.0.0",
-    "next": "^14.0.0 || ^15.0.0"
+    "next": "^14.0.0 || ^15.0.0",
+    "@novacore/frontend-foundation": "^0.2.0"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",
@@ -66,7 +67,6 @@
     "@mui/icons-material": "^9.3.1",
     "@mui/material": "^9.3.1",
     "@mui/material-nextjs": "^9.3.0",
-    "@novacore/frontend-foundation": "file:../../../frontend-foundation",
     "motion": "^13.1.0"
   },
   "devDependencies": {
@@ -75,6 +75,7 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "tsup": "^8.3.5",
-    "typescript": "^5.7.3"
+    "typescript": "^5.7.3",
+    "@novacore/frontend-foundation": "link:../../../frontend-foundation"
   }
 }
