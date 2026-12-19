@@ -1,0 +1,51 @@
+name: Publish
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: frontend-nextjs
+      - uses: actions/checkout@v4
+        with:
+          repository: novacore-ecosystem/frontend-foundation
+          path: frontend-foundation
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: frontend-nextjs/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+      - name: Build foundation
+        working-directory: frontend-foundation
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+      - name: Install
+        working-directory: frontend-nextjs
+        run: pnpm install --frozen-lockfile
+      - name: Check tag matches package version
+        working-directory: frontend-nextjs
+        run: test "v$(node -p "require('./packages/next/package.json').version")" = "${GITHUB_REF_NAME}"
+      - name: Verify
+        working-directory: frontend-nextjs
+        run: |
+          pnpm -r typecheck
+          pnpm -r test
+          pnpm --filter "./packages/*" build
+      - name: Publish
+        working-directory: frontend-nextjs
+        run: pnpm --filter "./packages/*" publish --no-git-checks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
