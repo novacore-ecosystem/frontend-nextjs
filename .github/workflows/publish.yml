@@ -41,9 +41,9 @@ jobs:
       - name: Verify
         working-directory: frontend-nextjs
         run: |
+          pnpm --filter "./packages/*" build
           pnpm -r typecheck
           pnpm -r test
-          pnpm --filter "./packages/*" build
       - name: Publish
         working-directory: frontend-nextjs
         run: pnpm --filter "./packages/*" publish --no-git-checks
