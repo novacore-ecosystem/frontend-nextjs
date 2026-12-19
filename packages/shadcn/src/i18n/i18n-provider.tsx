@@ -10,7 +10,7 @@ import {
     type MissingKeyStrategy,
     type TranslationBundle,
     type Translator,
-} from "@novacore/frontend-foundation";
+} from "@novacore-ecosystem/frontend-foundation";
 import { BUILTIN_TRANSLATIONS } from "./resources";
 
 export interface I18nProviderProps {
@@ -49,7 +49,7 @@ const DEFAULT_TRANSLATOR = createTranslator(
 
 function warnNoProvider() {
     console.warn(
-        "[@novacore/frontend-next-shadcn] setLocale() called with no <I18nProvider> mounted — locale switching has no effect. Wrap your app in <I18nProvider> to enable it.",
+        "[@novacore-ecosystem/frontend-next-shadcn] setLocale() called with no <I18nProvider> mounted — locale switching has no effect. Wrap your app in <I18nProvider> to enable it.",
     );
 }
 

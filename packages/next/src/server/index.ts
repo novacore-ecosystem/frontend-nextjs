@@ -5,7 +5,7 @@ import {
     type AppConfig,
     type CurrentUser,
     type ThemeMode,
-} from "@novacore/frontend-foundation";
+} from "@novacore-ecosystem/frontend-foundation";
 import { cookies as nextCookies, headers as nextHeaders } from "next/headers";
 import { cache } from "react";
 import { createBackend, type NovaServerOptions } from "./backend";

@@ -3,7 +3,7 @@
 import {
     hasAllPermissions,
     hasAnyPermission,
-} from "@novacore/frontend-foundation";
+} from "@novacore-ecosystem/frontend-foundation";
 import * as React from "react";
 import {
     CommandDialog,

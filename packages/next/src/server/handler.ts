@@ -1,4 +1,4 @@
-import type { AppConfig } from "@novacore/frontend-foundation";
+import type { AppConfig } from "@novacore-ecosystem/frontend-foundation";
 import { parseTokens, type Backend, type NovaServerOptions } from "./backend";
 import type { CookieWrite, SessionCookies, TokenSet } from "./cookies";
 

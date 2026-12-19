@@ -33,7 +33,7 @@ export function useAccessControlServices(): Partial<AccessControlServices> {
     const ctx = React.useContext(AccessControlContext);
     if (!ctx) {
         throw new Error(
-            "[@novacore/frontend-next-shadcn] Access control components must be rendered inside <AccessControlProvider services={{ ... }}>.",
+            "[@novacore-ecosystem/frontend-next-shadcn] Access control components must be rendered inside <AccessControlProvider services={{ ... }}>.",
         );
     }
     return ctx;
@@ -48,7 +48,7 @@ export function requireAccessControlService<
     const service = services[key];
     if (!service) {
         throw new Error(
-            `[@novacore/frontend-next-shadcn] <AccessControlProvider> is missing the "${key}" service, required by this component. Pass it via services={{ ${key}: ... }}.`,
+            `[@novacore-ecosystem/frontend-next-shadcn] <AccessControlProvider> is missing the "${key}" service, required by this component. Pass it via services={{ ${key}: ... }}.`,
         );
     }
     return service;

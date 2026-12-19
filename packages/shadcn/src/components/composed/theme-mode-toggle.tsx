@@ -1,7 +1,7 @@
 "use client";
 
 import { Monitor, Moon, Sun } from "lucide-react";
-import { useThemeMode } from "@novacore/frontend-next/client";
+import { useThemeMode } from "@novacore-ecosystem/frontend-next/client";
 import { useTranslation } from "../../i18n";
 import { cn } from "../../lib/cn";
 

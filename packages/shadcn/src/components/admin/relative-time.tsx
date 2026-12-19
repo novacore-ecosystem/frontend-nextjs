@@ -6,7 +6,7 @@ import {
     parseDateInput,
     relativeTime,
     type DateInput,
-} from "@novacore/frontend-foundation";
+} from "@novacore-ecosystem/frontend-foundation";
 import { useTranslation } from "../../i18n";
 import { cn } from "../../lib/cn";
 import { useRelativeTimeTick } from "../../lib/relative-time-clock";

@@ -1,9 +1,17 @@
 {
-  "name": "@novacore/frontend-next",
+  "name": "@novacore-ecosystem/frontend-next",
   "version": "0.2.0",
   "description": "Next.js runtime for NovaCore apps: server-side sessions, API proxy, bootstrap, i18n and UI-free hooks",
   "type": "module",
-  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/novacore-ecosystem/frontend-nextjs.git",
+    "directory": "packages/next"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
   "sideEffects": false,
   "exports": {
     "./server": {
@@ -32,7 +40,7 @@
   "peerDependencies": {
     "next": "^15.0.0",
     "react": "^18.3.0 || ^19.0.0",
-    "@novacore/frontend-foundation": "^0.2.0"
+    "@novacore-ecosystem/frontend-foundation": "^0.2.0"
   },
   "dependencies": {},
   "devDependencies": {
@@ -44,6 +52,6 @@
     "tsup": "^8.3.5",
     "typescript": "^5.7.3",
     "vitest": "^2.1.8",
-    "@novacore/frontend-foundation": "link:../../../frontend-foundation"
+    "@novacore-ecosystem/frontend-foundation": "link:../../../frontend-foundation"
   }
 }

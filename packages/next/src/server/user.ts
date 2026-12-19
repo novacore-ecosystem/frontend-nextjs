@@ -1,4 +1,4 @@
-import type { CurrentUser } from "@novacore/frontend-foundation";
+import type { CurrentUser } from "@novacore-ecosystem/frontend-foundation";
 
 function decodePayload(token: string): Record<string, unknown> {
     try {

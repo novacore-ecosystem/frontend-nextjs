@@ -6,7 +6,7 @@ import {
     Heading,
     Text,
     ThemeCustomizer,
-} from "@novacore/frontend-next-mui";
+} from "@novacore-ecosystem/frontend-next-mui";
 
 export default function MuiThemePage() {
     return (

@@ -5,7 +5,7 @@ import {
     useLocale,
     useNova,
     type NovaProviderProps,
-} from "@novacore/frontend-next/client";
+} from "@novacore-ecosystem/frontend-next/client";
 import * as React from "react";
 import { I18nBridge, type I18nContextValue } from "../i18n/i18n-provider";
 import { BUILTIN_TRANSLATIONS } from "../i18n/resources";

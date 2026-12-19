@@ -1,6 +1,6 @@
 "use client";
 
-import type { PaginatedResult } from "@novacore/frontend-foundation";
+import type { PaginatedResult } from "@novacore-ecosystem/frontend-foundation";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import * as React from "react";
 import { cn } from "../../lib/cn";

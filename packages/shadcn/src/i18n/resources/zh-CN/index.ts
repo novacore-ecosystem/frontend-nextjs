@@ -1,6 +1,6 @@
 import { configuration } from "./configuration";
 import { theme } from "./theme";
-import { zhCN as foundationZhCN } from "@novacore/frontend-foundation";
+import { zhCN as foundationZhCN } from "@novacore-ecosystem/frontend-foundation";
 import type { en } from "../en";
 import {
     accessControlNavigation,

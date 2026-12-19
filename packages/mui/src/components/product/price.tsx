@@ -1,4 +1,4 @@
-import { formatCurrency } from "@novacore/frontend-foundation";
+import { formatCurrency } from "@novacore-ecosystem/frontend-foundation";
 import MuiBox from "@mui/material/Box";
 import * as React from "react";
 import { Text } from "../typography/text";
@@ -24,7 +24,7 @@ const SIZE_TO_TEXT: Record<
 };
 
 /**
- * Formats amounts via `@novacore/frontend-foundation`'s `formatCurrency` (Intl-backed, locale/CLDR-correct)
+ * Formats amounts via `@novacore-ecosystem/frontend-foundation`'s `formatCurrency` (Intl-backed, locale/CLDR-correct)
  */
 export function Price({
     amount,

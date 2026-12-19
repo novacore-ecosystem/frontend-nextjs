@@ -1,6 +1,6 @@
 import { configuration } from "./configuration";
 import { theme } from "./theme";
-import { en as foundationEn } from "@novacore/frontend-foundation";
+import { en as foundationEn } from "@novacore-ecosystem/frontend-foundation";
 import {
     accessControlNavigation,
     assignment,

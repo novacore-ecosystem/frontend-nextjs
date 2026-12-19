@@ -16,7 +16,7 @@ import {
     useCommandPalette,
     type AdminNavigationGroup,
     type ApplicationDefinition,
-} from "@novacore/frontend-next-mui";
+} from "@novacore-ecosystem/frontend-next-mui";
 import DashboardIcon from "@mui/icons-material/DashboardOutlined";
 import SearchIcon from "@mui/icons-material/Search";
 import SettingsIcon from "@mui/icons-material/SettingsOutlined";

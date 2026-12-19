@@ -8,7 +8,7 @@ import { Button } from "../ui/button";
 import { Select } from "../ui/select";
 
 /**
- * One-based to match `@novacore/frontend-foundation`'s `PaginatedResult` / `PAGINATION_DEFAULTS` convention (the canonical shape every NovaCore backend list endpoint returns)
+ * One-based to match `@novacore-ecosystem/frontend-foundation`'s `PaginatedResult` / `PAGINATION_DEFAULTS` convention (the canonical shape every NovaCore backend list endpoint returns)
  */
 export interface PaginationState {
     pageNumber: number;

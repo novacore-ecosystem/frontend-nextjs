@@ -1,6 +1,6 @@
 "use client";
 
-import { ClientProvider, ToastProvider } from "@novacore/frontend-next-mui";
+import { ClientProvider, ToastProvider } from "@novacore-ecosystem/frontend-next-mui";
 
 export default function MuiSectionLayout({
     children,

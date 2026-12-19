@@ -1,7 +1,7 @@
 import type {
     CriteriaRequest,
     PaginatedResult,
-} from "@novacore/frontend-foundation";
+} from "@novacore-ecosystem/frontend-foundation";
 
 /**
  * One permission as declared by the **consuming application**

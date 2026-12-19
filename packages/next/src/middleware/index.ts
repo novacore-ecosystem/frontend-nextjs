@@ -1,4 +1,4 @@
-import type { AppConfig } from "@novacore/frontend-foundation";
+import type { AppConfig } from "@novacore-ecosystem/frontend-foundation";
 import { NextResponse, type NextRequest } from "next/server";
 import { createBackend, type NovaServerOptions } from "../server/backend";
 import { createSessionCookies, type CookieWrite } from "../server/cookies";

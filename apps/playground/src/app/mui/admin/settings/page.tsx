@@ -6,7 +6,7 @@ import {
     PageHeader,
     PermissionBoundary,
     Text,
-} from "@novacore/frontend-next-mui";
+} from "@novacore-ecosystem/frontend-next-mui";
 
 export default function MuiSettingsPage() {
     return (

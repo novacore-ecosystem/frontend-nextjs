@@ -26,13 +26,13 @@ importers:
       '@mui/icons-material':
         specifier: ^9.3.1
         version: 9.3.1(@mui/material@9.3.1(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.3.1))(@types/react@18.3.31)(react@18.3.1))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
-      '@novacore/frontend-foundation':
+      '@novacore-ecosystem/frontend-foundation':
         specifier: file:../../../frontend-foundation
         version: file:../frontend-foundation
-      '@novacore/frontend-next-mui':
+      '@novacore-ecosystem/frontend-next-mui':
         specifier: workspace:*
         version: link:../../packages/mui
-      '@novacore/frontend-next-shadcn':
+      '@novacore-ecosystem/frontend-next-shadcn':
         specifier: workspace:*
         version: link:../../packages/shadcn
       lucide-react:
@@ -88,7 +88,7 @@ importers:
         specifier: ^14.0.0 || ^15.0.0
         version: 15.5.23(@babel/core@7.29.7)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
     devDependencies:
-      '@novacore/frontend-foundation':
+      '@novacore-ecosystem/frontend-foundation':
         specifier: link:../../../frontend-foundation
         version: link:../../../frontend-foundation
       '@types/react':
@@ -112,7 +112,7 @@ importers:
 
   packages/next:
     devDependencies:
-      '@novacore/frontend-foundation':
+      '@novacore-ecosystem/frontend-foundation':
         specifier: link:../../../frontend-foundation
         version: link:../../../frontend-foundation
       '@types/node':
@@ -203,10 +203,10 @@ importers:
         specifier: ^2.6.0
         version: 2.6.1
     devDependencies:
-      '@novacore/frontend-foundation':
+      '@novacore-ecosystem/frontend-foundation':
         specifier: link:../../../frontend-foundation
         version: link:../../../frontend-foundation
-      '@novacore/frontend-next':
+      '@novacore-ecosystem/frontend-next':
         specifier: workspace:*
         version: link:../next
       '@testing-library/jest-dom':
@@ -1143,7 +1143,7 @@ packages:
     resolution: {integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==}
     engines: {node: '>= 8'}
 
-  '@novacore/frontend-foundation@file:../frontend-foundation':
+  '@novacore-ecosystem/frontend-foundation@file:../frontend-foundation':
     resolution: {directory: ../frontend-foundation, type: directory}
 
   '@popperjs/core@2.11.8':
@@ -4113,7 +4113,7 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.20.1
 
-  '@novacore/frontend-foundation@file:../frontend-foundation':
+  '@novacore-ecosystem/frontend-foundation@file:../frontend-foundation':
     dependencies:
       '@microsoft/signalr': 8.0.29
       axios: 1.19.0

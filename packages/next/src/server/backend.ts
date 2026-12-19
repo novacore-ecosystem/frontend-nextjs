@@ -1,4 +1,4 @@
-import type { AppConfig } from "@novacore/frontend-foundation";
+import type { AppConfig } from "@novacore-ecosystem/frontend-foundation";
 import type { TokenSet } from "./cookies";
 
 export interface NovaServerOptions {

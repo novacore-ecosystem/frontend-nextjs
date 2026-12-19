@@ -1,4 +1,4 @@
-import { defineAppConfig } from "@novacore/frontend-foundation";
+import { defineAppConfig } from "@novacore-ecosystem/frontend-foundation";
 import { NextRequest } from "next/server";
 import { describe, expect, it, vi } from "vitest";
 import { createNovaMiddleware } from "../src/middleware";

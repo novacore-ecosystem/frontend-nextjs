@@ -5,7 +5,7 @@ import {
     hasAnyPermission,
     hasPermission,
     type Permission,
-} from "@novacore/frontend-foundation";
+} from "@novacore-ecosystem/frontend-foundation";
 import * as React from "react";
 import { usePermissionContext } from "./permission-provider";
 
@@ -18,7 +18,7 @@ export interface UsePermissionResult {
 }
 
 /**
- * React adapter over `@novacore/frontend-foundation`'s framework-agnostic permission evaluation (`hasPermission`/`hasAnyPermission`/`hasAllPermissions`)
+ * React adapter over `@novacore-ecosystem/frontend-foundation`'s framework-agnostic permission evaluation (`hasPermission`/`hasAnyPermission`/`hasAllPermissions`)
  */
 export function usePermission(): UsePermissionResult {
     const ctx = usePermissionContext();

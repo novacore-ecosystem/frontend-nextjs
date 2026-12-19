@@ -11,7 +11,7 @@ import {
     type HttpClient,
     type ThemeMode,
     type Translator,
-} from "@novacore/frontend-foundation";
+} from "@novacore-ecosystem/frontend-foundation";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 import { useNova } from "./provider";

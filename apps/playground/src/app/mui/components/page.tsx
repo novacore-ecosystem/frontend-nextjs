@@ -28,7 +28,7 @@ import {
     TextField,
     Tooltip,
     useToast,
-} from "@novacore/frontend-next-mui";
+} from "@novacore-ecosystem/frontend-next-mui";
 import * as React from "react";
 
 export default function MuiComponentsPage() {

@@ -1,10 +1,10 @@
-import "@novacore/frontend-next-shadcn/styles.css";
+import "@novacore-ecosystem/frontend-next-shadcn/styles.css";
 import type { Metadata } from "next";
 import { Providers } from "./providers";
 
 export const metadata: Metadata = {
     title: "NovaCore Playground",
-    description: "Development playground for @novacore/frontend-next-shadcn",
+    description: "Development playground for @novacore-ecosystem/frontend-next-shadcn",
 };
 
 export default function RootLayout({

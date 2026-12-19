@@ -1,4 +1,4 @@
-import type { DotPath } from "@novacore/frontend-foundation";
+import type { DotPath } from "@novacore-ecosystem/frontend-foundation";
 import type { en } from "./resources/en";
 
 /**

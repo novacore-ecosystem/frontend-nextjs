@@ -15,7 +15,7 @@ import {
     useCommandPalette,
     type ApplicationDefinition,
     type NavigationGroup,
-} from "@novacore/frontend-next-shadcn";
+} from "@novacore-ecosystem/frontend-next-shadcn";
 import { LayoutDashboard, Search, Settings, Users2 } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import type * as React from "react";

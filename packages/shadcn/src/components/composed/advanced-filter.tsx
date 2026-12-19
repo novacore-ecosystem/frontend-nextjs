@@ -7,7 +7,7 @@ import type {
     CriteriaFilterValue,
     CriteriaOperator,
     Translator,
-} from "@novacore/frontend-foundation";
+} from "@novacore-ecosystem/frontend-foundation";
 import { useTranslation } from "../../i18n";
 import { cn } from "../../lib/cn";
 import { Button } from "../ui/button";

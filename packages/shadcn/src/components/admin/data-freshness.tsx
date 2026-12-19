@@ -1,6 +1,6 @@
 "use client";
 
-import { relativeTime, type DateInput } from "@novacore/frontend-foundation";
+import { relativeTime, type DateInput } from "@novacore-ecosystem/frontend-foundation";
 import { cn } from "../../lib/cn";
 import { useRelativeTimeTick } from "../../lib/relative-time-clock";
 import { RelativeTime } from "./relative-time";

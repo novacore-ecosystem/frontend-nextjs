@@ -1,4 +1,4 @@
-import type { Translator } from "@novacore/frontend-foundation";
+import type { Translator } from "@novacore-ecosystem/frontend-foundation";
 import type {
     PermissionDefinition,
     PermissionGroup,

@@ -5,7 +5,7 @@ import {
     type TranslationBundle,
     type TranslationDictionary,
     type Translator,
-} from "@novacore/frontend-foundation";
+} from "@novacore-ecosystem/frontend-foundation";
 import * as React from "react";
 import type { NovaState } from "../server";
 

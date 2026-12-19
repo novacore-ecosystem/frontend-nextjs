@@ -32,7 +32,7 @@ export function useUserProfileService(): UserProfileService {
     const ctx = React.useContext(UserProfileContext);
     if (!ctx) {
         throw new Error(
-            "[@novacore/frontend-next-shadcn] UserProfilePage must be rendered inside <UserProfileProvider service={...}>.",
+            "[@novacore-ecosystem/frontend-next-shadcn] UserProfilePage must be rendered inside <UserProfileProvider service={...}>.",
         );
     }
     return ctx;

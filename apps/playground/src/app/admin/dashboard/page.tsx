@@ -11,7 +11,7 @@ import {
     CardTitle,
     PageHeader,
     StatusBadge,
-} from "@novacore/frontend-next-shadcn";
+} from "@novacore-ecosystem/frontend-next-shadcn";
 import { useRouter } from "next/navigation";
 import { usePersona } from "../persona";
 

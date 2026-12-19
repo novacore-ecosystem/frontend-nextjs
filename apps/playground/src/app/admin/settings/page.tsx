@@ -5,7 +5,7 @@ import {
     ContentPanel,
     PageHeader,
     PermissionBoundary,
-} from "@novacore/frontend-next-shadcn";
+} from "@novacore-ecosystem/frontend-next-shadcn";
 
 export default function SettingsPage() {
     return (

@@ -1,6 +1,6 @@
 "use client";
 
-import { ThemeCustomizer } from "@novacore/frontend-next-shadcn";
+import { ThemeCustomizer } from "@novacore-ecosystem/frontend-next-shadcn";
 
 export default function ThemePage() {
     return (

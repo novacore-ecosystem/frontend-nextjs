@@ -33,7 +33,7 @@ import {
     TabsTrigger,
     Tooltip,
     TooltipProvider,
-} from "@novacore/frontend-next-shadcn";
+} from "@novacore-ecosystem/frontend-next-shadcn";
 import * as React from "react";
 
 export default function ComponentsPage() {

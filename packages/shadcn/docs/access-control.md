@@ -39,13 +39,13 @@ whole Role. There is deliberately **no "Role Group" concept** — Roles cannot h
 
 ## Installation
 
-Part of `@novacore/frontend-next-shadcn`, importable from the package root or the `./access-control`
+Part of `@novacore-ecosystem/frontend-next-shadcn`, importable from the package root or the `./access-control`
 subpath (identical exports — the subpath exists for consumers who prefer narrower imports):
 
 ```ts
-import { PermissionManagement, RoleManagement, PositionManagement, UserPermissionAssignment, UserAuthorizationDetail, AccessControlProvider } from "@novacore/frontend-next-shadcn";
+import { PermissionManagement, RoleManagement, PositionManagement, UserPermissionAssignment, UserAuthorizationDetail, AccessControlProvider } from "@novacore-ecosystem/frontend-next-shadcn";
 // or
-import { PermissionManagement, RoleManagement, PositionManagement, UserPermissionAssignment, UserAuthorizationDetail, AccessControlProvider } from "@novacore/frontend-next-shadcn/access-control";
+import { PermissionManagement, RoleManagement, PositionManagement, UserPermissionAssignment, UserAuthorizationDetail, AccessControlProvider } from "@novacore-ecosystem/frontend-next-shadcn/access-control";
 ```
 
 ## Permission catalog
@@ -54,7 +54,7 @@ Unlike Role/Position/assignment data, the permission catalog is **not fetched fr
 it's static application configuration, passed as a `permissions: PermissionDefinition[]` prop:
 
 ```ts
-import type { PermissionDefinition } from "@novacore/frontend-next-shadcn";
+import type { PermissionDefinition } from "@novacore-ecosystem/frontend-next-shadcn";
 
 export const myAppPermissions: PermissionDefinition[] = [
   { id: "order:view", translationKey: "myApp.permissions.order.view", group: "order", groupTranslationKey: "myApp.groups.order" },
@@ -62,7 +62,7 @@ export const myAppPermissions: PermissionDefinition[] = [
 ];
 ```
 
-- **`id`** is the canonical backend permission key (see `@novacore/frontend-foundation`'s
+- **`id`** is the canonical backend permission key (see `@novacore-ecosystem/frontend-foundation`'s
   `Permissions` catalog for the real platform-wide set). The backend's catalog may be far larger
   than any one application needs — this list is the application's own *subset*, not a mirror of
   everything the backend supports. Don't pad it with permissions your app doesn't actually use.
@@ -79,7 +79,7 @@ export const myAppPermissions: PermissionDefinition[] = [
 access-control component calls internally to turn this into render-ready groups — you won't
 normally call it yourself unless you're composing a custom screen with `PermissionTree` directly.
 
-**Why there's no create/edit/delete for permissions:** `@novacore/frontend-foundation`'s
+**Why there's no create/edit/delete for permissions:** `@novacore-ecosystem/frontend-foundation`'s
 `Permissions` catalog is a fixed, code-first set mirrored from the backend's `Permissions.cs` —
 permission keys aren't a CRUD resource, and their display copy is application configuration, not
 admin-editable runtime data (permissions are system-defined capabilities, not business content).
@@ -139,7 +139,7 @@ for anything needing one permission by id, re-`flatMap` the grouped result) inde
 `usePermissionCatalog(permissions)` is the one place to do this now:
 
 ```tsx
-import { usePermissionCatalog } from "@novacore/frontend-next-shadcn";
+import { usePermissionCatalog } from "@novacore-ecosystem/frontend-next-shadcn";
 
 const { groups, recordsById } = usePermissionCatalog(myAppPermissions);
 ```
@@ -177,7 +177,7 @@ defines — that's an *entitlement* concern, distinct from whether a Role/Positi
 component in a subtree:
 
 ```tsx
-import { TenantEntitlementProvider } from "@novacore/frontend-next-shadcn";
+import { TenantEntitlementProvider } from "@novacore-ecosystem/frontend-next-shadcn";
 
 <TenantEntitlementProvider status={entitlementQuery.status} entitledPermissionIds={entitlementQuery.entitledIds}>
   {children}
@@ -456,7 +456,7 @@ required method alongside `search`, added specifically to support this page.
 
 ### Position has no existing backend contract
 
-`Position` doesn't exist anywhere in `@novacore/frontend-foundation` today — no permission keys,
+`Position` doesn't exist anywhere in `@novacore-ecosystem/frontend-foundation` today — no permission keys,
 no types. The `PositionService`/`PositionRecord`/`PositionTreeNode` contracts here are a clean,
 forward-looking design (parent/child hierarchy via `parentId`) for you to implement against
 whatever backend endpoints your application adds. `AccessControlPermissions.position.*` uses the
@@ -467,7 +467,7 @@ underlying permission checks if your backend uses different identifiers once imp
 ## Navigation
 
 ```ts
-import { createAccessControlNavigation } from "@novacore/frontend-next-shadcn";
+import { createAccessControlNavigation } from "@novacore-ecosystem/frontend-next-shadcn";
 
 const navigationGroups = [
   createAccessControlNavigation("/admin/access-control"),

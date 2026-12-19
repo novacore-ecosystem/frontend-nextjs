@@ -5,7 +5,7 @@ const shared = {
     dts: true,
     sourcemap: true,
     target: "es2022",
-    external: ["react", "next", "@novacore/frontend-foundation"],
+    external: ["react", "next", "@novacore-ecosystem/frontend-foundation"],
 };
 
 export default defineConfig([

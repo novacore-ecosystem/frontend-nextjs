@@ -3,7 +3,7 @@
 import {
     hasAllPermissions,
     hasAnyPermission,
-} from "@novacore/frontend-foundation";
+} from "@novacore-ecosystem/frontend-foundation";
 import SearchIcon from "@mui/icons-material/Search";
 import MuiBox from "@mui/material/Box";
 import MuiDialog from "@mui/material/Dialog";

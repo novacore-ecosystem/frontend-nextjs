@@ -1,4 +1,4 @@
-import type { ApiResponse, HttpClient } from "@novacore/frontend-foundation";
+import type { ApiResponse, HttpClient } from "@novacore-ecosystem/frontend-foundation";
 import { parseJsonObject } from "./json-values";
 import type {
     ConfigurationResource,

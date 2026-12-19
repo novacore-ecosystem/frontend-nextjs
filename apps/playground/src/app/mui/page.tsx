@@ -14,7 +14,7 @@ import {
     Text,
     TestimonialSection,
     type ProductCardViewModel,
-} from "@novacore/frontend-next-mui";
+} from "@novacore-ecosystem/frontend-next-mui";
 
 const NAV_ITEMS = [
     { label: "Shop", href: "/mui", active: true },
@@ -167,7 +167,7 @@ export default function MuiHomePage() {
                             © 2026 NovaCore. All rights reserved.
                         </Text>
                         <Text size="bodySmall" color="muted">
-                            Built with @novacore/frontend-next-mui
+                            Built with @novacore-ecosystem/frontend-next-mui
                         </Text>
                     </>
                 }

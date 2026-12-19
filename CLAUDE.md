@@ -21,7 +21,7 @@ pnpm workspace with the Next.js packages of NovaCore. Usage is in `README.md`.
 - Logic an app needs regardless of its UI library goes in `packages/next`
 - Tokens never reach the browser, except through the realtime token route
 - New texts are added in `en`, `vi` and `zh-CN` together; placeholders are `{{name}}`
-- `@novacore/frontend-foundation` is a peer dependency, linked from the sibling folder in development: build it before typechecking here
+- `@novacore-ecosystem/frontend-foundation` is a peer dependency, linked from the sibling folder in development: build it before typechecking here
 
 ## Commands
 

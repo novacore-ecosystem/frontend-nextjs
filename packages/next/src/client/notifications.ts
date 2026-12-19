@@ -3,7 +3,7 @@ import {
     NotificationEndpoints,
     NotificationHub,
     type NotificationItem,
-} from "@novacore/frontend-foundation";
+} from "@novacore-ecosystem/frontend-foundation";
 import * as React from "react";
 import { useApi, useErrorMessage } from "./hooks";
 import { useNova } from "./provider";

@@ -1,6 +1,6 @@
 "use client";
 
-import { AdminProvider, I18nProvider } from "@novacore/frontend-next-shadcn";
+import { AdminProvider, I18nProvider } from "@novacore-ecosystem/frontend-next-shadcn";
 
 export function Providers({ children }: { children: React.ReactNode }) {
     return (

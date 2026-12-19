@@ -4,9 +4,9 @@ A shared, drawer-based notification bell for any NovaCore admin app: a bell trig
 unread badge, opening a `Sheet` (Drawer/Offcanvas) with a scrollable, paginated notification list.
 
 ```tsx
-import { NotificationBell } from "@novacore/frontend-next-shadcn";
+import { NotificationBell } from "@novacore-ecosystem/frontend-next-shadcn";
 // or
-import { NotificationBell } from "@novacore/frontend-next-shadcn/notifications";
+import { NotificationBell } from "@novacore-ecosystem/frontend-next-shadcn/notifications";
 
 <NotificationBell
   items={notifications}
@@ -97,12 +97,12 @@ Omit it for no leading visual at all.
 ## `useNotifications` — the reference data-fetching implementation
 
 `NotificationBell` still owns no data fetching itself (see above) — but if your backend matches
-`@novacore/frontend-foundation`'s new `NotificationEndpoints`/`NotificationHub` contract,
+`@novacore-ecosystem/frontend-foundation`'s new `NotificationEndpoints`/`NotificationHub` contract,
 `useNotifications` is a ready-made cursor-pagination + realtime-fallback hook that pairs with it
 directly, built on the shared `HttpClient`:
 
 ```tsx
-import { NotificationBell, useNotifications } from "@novacore/frontend-next-shadcn";
+import { NotificationBell, useNotifications } from "@novacore-ecosystem/frontend-next-shadcn";
 
 function AppNotificationBell({ httpClient, hub }: { httpClient: HttpClient; hub?: NotificationRealtimeHub }) {
   const notifications = useNotifications(httpClient, { hub, locale });
@@ -145,7 +145,7 @@ function AppNotificationBell({ httpClient, hub }: { httpClient: HttpClient; hub?
   When `hub` **is** supplied, the hook subscribes to `NotificationCreated` and prepends pushed
   notifications to `items` (de-duplicated by id).
 
-See `@novacore/frontend-foundation`'s `docs`/doc comments for `NotificationEndpoints`/
+See `@novacore-ecosystem/frontend-foundation`'s `docs`/doc comments for `NotificationEndpoints`/
 `NotificationHub` for the backend-confirmation status of each endpoint (`list` targets the
 already-confirmed `GET /notifications/mine`; `markAsRead`/`markAllAsRead` and the hub's name are
 forward-looking, adjust them there if your backend differs).

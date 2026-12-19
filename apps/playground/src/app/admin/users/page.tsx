@@ -4,7 +4,7 @@ import { Permissions } from "../../permissions";
 import {
     type CriteriaFilter,
     type CriteriaSort,
-} from "@novacore/frontend-foundation";
+} from "@novacore-ecosystem/frontend-foundation";
 import {
     AdminBreadcrumb,
     AdminPage,
@@ -19,7 +19,7 @@ import {
     PermissionButton,
     type SortFieldConfig,
     StatusBadge,
-} from "@novacore/frontend-next-shadcn";
+} from "@novacore-ecosystem/frontend-next-shadcn";
 import * as React from "react";
 
 const FILTER_FIELDS: FilterFieldConfig[] = [

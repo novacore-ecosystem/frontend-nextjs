@@ -8,7 +8,7 @@ import {
     CardContent,
     PageHeader,
     Stat,
-} from "@novacore/frontend-next-mui";
+} from "@novacore-ecosystem/frontend-next-mui";
 import { useRouter } from "next/navigation";
 import { usePersona } from "../persona";
 

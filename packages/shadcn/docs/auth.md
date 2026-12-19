@@ -1,14 +1,14 @@
 # Auth & User Profile
 
 Two React hooks — `useAuth` and `useUserProfile` — built directly on
-`@novacore/frontend-foundation`'s new `AuthEndpoints`/`UserEndpoints` plus the shared
+`@novacore-ecosystem/frontend-foundation`'s new `AuthEndpoints`/`UserEndpoints` plus the shared
 `HttpClient`. They're the intended shared replacement for the bespoke Zustand session store and
 hand-rolled backend-error-message mapping nova-console/nova-wcm each currently maintain
 independently — migrating those apps onto these hooks is a separate follow-up task, not covered
 by adding the hooks themselves.
 
 ```tsx
-import { useAuth, useUserProfile } from "@novacore/frontend-next-shadcn";
+import { useAuth, useUserProfile } from "@novacore-ecosystem/frontend-next-shadcn";
 
 const auth = useAuth(httpClient, { locale, onSessionChange: setStoredSession });
 const profile = useUserProfile(httpClient, { locale });
@@ -20,11 +20,11 @@ Every other data-backed module in this package (Access Control, User Profile's e
 `UserProfileService`) is a **service adapter** the host application implements against its own
 backend, because there's no universal shape for "how does your app authenticate" or "what does
 your user object look like." `useAuth`/`useUserProfile` are different: they assume your backend
-matches the shape `@novacore/frontend-foundation`'s new `AuthEndpoints`/`UserEndpoints` declare,
+matches the shape `@novacore-ecosystem/frontend-foundation`'s new `AuthEndpoints`/`UserEndpoints` declare,
 and call `httpClient.execute(...)` directly — no adapter interface in between. If your backend's
 actual routes/fields differ, either adjust the foundation's endpoint definitions (they're
 documented there as forward-looking design, not yet backend-audited — see
-`@novacore/frontend-foundation`'s `src/auth`/`src/user` doc comments) or don't use these hooks at
+`@novacore-ecosystem/frontend-foundation`'s `src/auth`/`src/user` doc comments) or don't use these hooks at
 all and keep your own adapter; there's no partial-match escape hatch.
 
 ## `useAuth`
@@ -46,7 +46,7 @@ return an empty response body, never a token JavaScript can read. So:
   context).
 - Your `HttpClient` must be constructed with `withCredentials: true` for the cookies to actually
   flow, and with `X-Tenant-Client-Key`/`X-App-Key` as default headers where your deployment needs
-  them (see `AuthEndpoints`'s module doc comment in `@novacore/frontend-foundation` — these are
+  them (see `AuthEndpoints`'s module doc comment in `@novacore-ecosystem/frontend-foundation` — these are
   per-deployment constants, not per-call request fields, since the backend reads them as headers,
   not JSON body fields).
 - **`loading`/`error`** — shared across every action below (a login/register/forgot-password
@@ -88,7 +88,7 @@ const { profile, detail, effectivePermissions, loading, error, refresh, loadDeta
 
 ## Error translation
 
-Both hooks resolve every failure through `@novacore/frontend-foundation`'s `translateError()`
+Both hooks resolve every failure through `@novacore-ecosystem/frontend-foundation`'s `translateError()`
 before it reaches `error` — the full fallback chain (code -> `ErrorDefinition` -> i18n key ->
 tenant override -> platform translation -> `defaultMessage` -> raw backend message -> generic
 fallback) is documented on `translateError` itself. Pass `locale`/`tenantTranslations` matching

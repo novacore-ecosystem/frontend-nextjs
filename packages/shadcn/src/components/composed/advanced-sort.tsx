@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
-import type { CriteriaSort } from "@novacore/frontend-foundation";
+import type { CriteriaSort } from "@novacore-ecosystem/frontend-foundation";
 import { useTranslation } from "../../i18n";
 import { cn } from "../../lib/cn";
 import { Button } from "../ui/button";

@@ -1,6 +1,6 @@
 "use client";
 
-import type { CriteriaFilter } from "@novacore/frontend-foundation";
+import type { CriteriaFilter } from "@novacore-ecosystem/frontend-foundation";
 import { History, X } from "lucide-react";
 import * as React from "react";
 import { useTranslation } from "../../i18n";

@@ -1,4 +1,4 @@
-import type { TranslationBundle } from "@novacore/frontend-foundation";
+import type { TranslationBundle } from "@novacore-ecosystem/frontend-foundation";
 import { en } from "./en";
 import { vi } from "./vi";
 import { zhCN } from "./zh-CN";

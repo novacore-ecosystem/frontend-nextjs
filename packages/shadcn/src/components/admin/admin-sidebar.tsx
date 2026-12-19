@@ -3,7 +3,7 @@
 import {
     hasAllPermissions,
     hasAnyPermission,
-} from "@novacore/frontend-foundation";
+} from "@novacore-ecosystem/frontend-foundation";
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import * as React from "react";

@@ -1,4 +1,4 @@
-import type { AppConfig } from "@novacore/frontend-foundation";
+import type { AppConfig } from "@novacore-ecosystem/frontend-foundation";
 
 /**
  * Picks the locale of a request: the saved choice, then `Accept-Language`, then the default

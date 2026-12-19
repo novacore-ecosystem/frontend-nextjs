@@ -44,8 +44,8 @@ export default function Home() {
             <div>
                 <h1 className="text-2xl font-semibold">NovaCore Playground</h1>
                 <p className="text-sm text-muted-foreground">
-                    Manual inspection app for @novacore/frontend-next-shadcn and
-                    @novacore/frontend-next-mui. Not a test suite.
+                    Manual inspection app for @novacore-ecosystem/frontend-next-shadcn and
+                    @novacore-ecosystem/frontend-next-mui. Not a test suite.
                 </p>
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
