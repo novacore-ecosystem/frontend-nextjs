@@ -215,3 +215,6 @@ Bump `version` in the three packages, then push a matching tag. The `Publish` wo
 ```bash
 git tag v0.2.0 && git push origin v0.2.0
 ```
+
+## Tasks
+Open and done work is tracked in `Tasks/README.md`.
