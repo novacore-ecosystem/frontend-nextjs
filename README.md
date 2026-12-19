@@ -2,11 +2,11 @@
 
 | Package | Contents |
 |---|---|
-| `@novacore/frontend-next` | Sessions, API proxy, middleware, provider and UI-free hooks |
-| `@novacore/frontend-next-shadcn` | Components, theme, admin layout, configuration editor |
-| `@novacore/frontend-next-mui` | Components on MUI; not connected to the runtime yet |
+| `@novacore-ecosystem/frontend-next` | Sessions, API proxy, middleware, provider and UI-free hooks |
+| `@novacore-ecosystem/frontend-next-shadcn` | Components, theme, admin layout, configuration editor |
+| `@novacore-ecosystem/frontend-next-mui` | Components on MUI; not connected to the runtime yet |
 
-`@novacore/frontend-foundation` `^0.2.0` is a peer dependency of all three.
+`@novacore-ecosystem/frontend-foundation` `^0.2.0` is a peer dependency of all three.
 
 ## Set up an app
 
@@ -14,7 +14,7 @@
 
 ```ts
 // nova.config.ts
-import { defineAppConfig } from "@novacore/frontend-foundation/config";
+import { defineAppConfig } from "@novacore-ecosystem/frontend-foundation/config";
 
 export const config = defineAppConfig({
     app: { name: "Shop", id: "shop" },
@@ -42,7 +42,7 @@ export const options = {
 
 ```ts
 // nova.server.ts
-import { createNovaServer } from "@novacore/frontend-next/server";
+import { createNovaServer } from "@novacore-ecosystem/frontend-next/server";
 import { config, options } from "./nova.config";
 
 export const nova = createNovaServer(config, options);
@@ -57,7 +57,7 @@ export const { GET, POST, PUT, PATCH, DELETE } = nova.handlers;
 
 ```ts
 // middleware.ts
-import { createNovaMiddleware } from "@novacore/frontend-next/middleware";
+import { createNovaMiddleware } from "@novacore-ecosystem/frontend-next/middleware";
 import { config as app, options } from "./nova.config";
 
 export default createNovaMiddleware(app, options);
@@ -69,8 +69,8 @@ export default createNovaMiddleware(app, options);
 // app/providers.tsx
 "use client";
 
-import type { NovaState } from "@novacore/frontend-next/server";
-import { NovaUiProvider } from "@novacore/frontend-next-shadcn/nova";
+import type { NovaState } from "@novacore-ecosystem/frontend-next/server";
+import { NovaUiProvider } from "@novacore-ecosystem/frontend-next-shadcn/nova";
 import { config } from "@/nova.config";
 
 export function Providers({
@@ -90,7 +90,7 @@ export function Providers({
 
 ```tsx
 // app/layout.tsx
-import "@novacore/frontend-next-shadcn/styles.css";
+import "@novacore-ecosystem/frontend-next-shadcn/styles.css";
 import { nova } from "@/nova.server";
 import { Providers } from "./providers";
 
@@ -110,11 +110,11 @@ export default async function Layout({
 }
 ```
 
-An app without the shadcn package uses `NovaProvider` from `@novacore/frontend-next/client` with the same props.
+An app without the shadcn package uses `NovaProvider` from `@novacore-ecosystem/frontend-next/client` with the same props.
 
 ## Hooks
 
-From `@novacore/frontend-next/client`:
+From `@novacore-ecosystem/frontend-next/client`:
 
 | Hook | Returns |
 |---|---|
@@ -142,11 +142,11 @@ From `@novacore/frontend-next/client`:
 ```tsx
 "use client";
 
-import { useApi } from "@novacore/frontend-next/client";
+import { useApi } from "@novacore-ecosystem/frontend-next/client";
 import {
     ConfigurationWorkspace,
     createAppConfigurationService,
-} from "@novacore/frontend-next-shadcn/configuration";
+} from "@novacore-ecosystem/frontend-next-shadcn/configuration";
 import { useMemo } from "react";
 
 export function AppConfigurationPage({ appId }: { appId: string }) {
@@ -166,7 +166,7 @@ export function AppConfigurationPage({ appId }: { appId: string }) {
 import {
     defaultConfigurationSections,
     type ConfigurationSection,
-} from "@novacore/frontend-next-shadcn/configuration";
+} from "@novacore-ecosystem/frontend-next-shadcn/configuration";
 
 const checkout: ConfigurationSection = {
     id: "checkout",
@@ -191,4 +191,27 @@ pnpm -r typecheck
 pnpm -r test
 pnpm -r build
 pnpm format
+```
+
+## Install
+
+The packages are published to GitHub Packages. In the consuming repo add `.npmrc`:
+
+```
+@novacore-ecosystem:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+`NODE_AUTH_TOKEN` is a personal access token with `read:packages` (in CI, `GITHUB_TOKEN` with `packages: read`). Then:
+
+```bash
+pnpm add @novacore-ecosystem/frontend-foundation @novacore-ecosystem/frontend-next @novacore-ecosystem/frontend-next-shadcn
+```
+
+## Release
+
+Bump `version` in the three packages, then push a matching tag. The `Publish` workflow builds the foundation, verifies the workspace and publishes the three packages.
+
+```bash
+git tag v0.2.0 && git push origin v0.2.0
 ```
