@@ -115,6 +115,32 @@ describe("configuration service", () => {
         expect(client.get).toHaveBeenCalledWith("/admin/tenant-apps/t1");
     });
 
+    it("patches one group per request and drops an emptied group", async () => {
+        const client = {
+            get: vi.fn(),
+            put: vi.fn(),
+            patch: vi.fn(),
+            delete: vi.fn(),
+        };
+        const service = createTenantAppConfigurationService(
+            client as never,
+            "t1",
+        );
+
+        await service.saveSettings({
+            registration: { requireApproval: true },
+            storage: {},
+        });
+
+        expect(client.patch).toHaveBeenCalledWith(
+            "/admin/tenant-apps/t1/settings/registration",
+            { requireApproval: true },
+        );
+        expect(client.delete).toHaveBeenCalledWith(
+            "/admin/tenant-apps/t1/settings/storage",
+        );
+    });
+
     it("sends only the given parts of a language", async () => {
         const client = { get: vi.fn(), put: vi.fn(), delete: vi.fn() };
         const service = createTenantAppConfigurationService(
