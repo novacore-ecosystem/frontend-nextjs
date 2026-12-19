@@ -6,7 +6,10 @@ import type {
     ConfigurationTarget,
 } from "./types";
 
-type ConfigurationClient = Pick<HttpClient, "get" | "put" | "delete">;
+type ConfigurationClient = Pick<
+    HttpClient,
+    "get" | "put" | "patch" | "delete"
+>;
 
 interface TargetDto {
     revision: number | string;
@@ -51,7 +54,12 @@ function createService(
             };
         },
         async saveSettings(sections) {
-            await client.put(`${root}/settings`, sections);
+            const writes = Object.entries(sections).map(([group, value]) => {
+                const url = `${root}/settings/${encodeURIComponent(group)}`;
+                const isEmpty = Object.keys(value as object).length === 0;
+                return isEmpty ? client.delete(url) : client.patch(url, value);
+            });
+            await Promise.all(writes);
         },
         async saveResource(language, parts: Partial<ConfigurationResource>) {
             const body = {
