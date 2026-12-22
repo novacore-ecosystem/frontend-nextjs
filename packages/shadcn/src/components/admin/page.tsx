@@ -23,7 +23,7 @@ export function PageContainer({
     children: React.ReactNode;
 }) {
     return (
-        <div className={cn("mx-auto w-full max-w-7xl", className)}>
+        <div className={cn("mx-auto flex w-full max-w-7xl flex-col gap-4", className)}>
             {children}
         </div>
     );
