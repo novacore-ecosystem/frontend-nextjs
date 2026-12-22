@@ -118,3 +118,28 @@ export function SkeletonList({
         </div>
     );
 }
+
+/**
+ * Quiet placeholder for a region whose data could not be loaded. Looks like
+ * an empty list on purpose, so a dashboard does not pull the eye to failures
+ */
+export function UnavailableState({
+    title,
+    description,
+    action,
+    className,
+}: {
+    title: string;
+    description?: string;
+    action?: React.ReactNode;
+    className?: string;
+}) {
+    return (
+        <EmptyState
+            title={title}
+            description={description}
+            action={action}
+            className={cn("border-solid bg-muted/20 p-6", className)}
+        />
+    );
+}
