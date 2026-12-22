@@ -1,11 +1,11 @@
 /** Default permission keys the access-control screens gate their actions with */
 export const AccessControlPermissions = {
     permission: {
-        view: "permission:view",
-        manage: "permission:manage",
+        view: "account-service:permissions:view",
+        manage: "account-service:permissions:manage",
     },
     role: {
-        view: "role:view",
-        manage: "role:manage",
+        view: "account-service:roles:view",
+        manage: "account-service:roles:manage",
     },
 } as const;
