@@ -133,6 +133,12 @@ export {
     type PasswordInputProps,
 } from "./components/composed/password-input";
 export {
+    SecretField,
+    DEFAULT_SECRET_FIELD_LABELS,
+    type SecretFieldLabels,
+    type SecretFieldProps,
+} from "./components/composed/secret-field";
+export {
     FormField,
     FormSection,
     FormActions,
