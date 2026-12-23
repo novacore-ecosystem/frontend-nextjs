@@ -63,3 +63,6 @@ coverage/
 *.rar
 *.tgz
 .bak
+
+# Local task tracking (per developer)
+Tasks/
