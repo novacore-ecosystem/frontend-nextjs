@@ -43,6 +43,8 @@ export function TenantSelector({
     const [status, setStatus] = React.useState<
         "idle" | "loading" | "ready" | "error"
     >("idle");
+    const [isResolving, setIsResolving] = React.useState(false);
+    const [resolveFailed, setResolveFailed] = React.useState(false);
 
     React.useEffect(
         () => {
@@ -65,6 +67,25 @@ export function TenantSelector({
         },
         [service, open, debouncedQuery]);
 
+    const select = (option: TenantOption) => {
+        if (option.clientKey || !service.resolveClientKey) {
+            onChange(option);
+            setOpen(false);
+            return;
+        }
+
+        setIsResolving(true);
+        setResolveFailed(false);
+        service
+            .resolveClientKey(option)
+            .then(clientKey => {
+                onChange({ ...option, clientKey });
+                setOpen(false);
+            })
+            .catch(() => setResolveFailed(true))
+            .finally(() => setIsResolving(false));
+    };
+
     return (
         <Popover
             open={open}
@@ -77,7 +98,7 @@ export function TenantSelector({
                     variant="outline"
                     role="combobox"
                     aria-expanded={open}
-                    disabled={disabled}
+                    disabled={disabled || isResolving}
                     className={cn(
                         "w-full justify-between font-normal",
                         className)}
@@ -100,6 +121,11 @@ export function TenantSelector({
                     onValueChange={setQuery}
                 />
                 <CommandList>
+                    {resolveFailed ? (
+                        <p className="px-3 py-2 text-center text-sm text-destructive">
+                            {t("tenantSelector.error")}
+                        </p>
+                    ) : null}
                     {status === "loading" ? (
                         <div className="flex items-center justify-center gap-2 py-6 text-sm text-muted-foreground">
                             <Loader2 className="h-4 w-4 animate-spin" />
@@ -119,10 +145,7 @@ export function TenantSelector({
                                     <CommandItem
                                         key={option.id}
                                         value={option.id}
-                                        onSelect={() => {
-                                            onChange(option);
-                                            setOpen(false);
-                                        }}
+                                        onSelect={() => select(option)}
                                     >
                                         <Check
                                             className={cn(
