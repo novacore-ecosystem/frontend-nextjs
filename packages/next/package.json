@@ -26,6 +26,10 @@
       "types": "./dist/middleware/index.d.ts",
       "import": "./dist/middleware/index.js"
     },
+    "./session": {
+      "types": "./dist/session/index.d.ts",
+      "import": "./dist/session/index.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [

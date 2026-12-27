@@ -1,4 +1,3 @@
-import type { AppConfig } from "@novacore-ecosystem/frontend-foundation";
 import type { TokenSet } from "./cookies";
 
 export interface NovaServerOptions {
@@ -16,8 +15,24 @@ export interface NovaServerOptions {
     fetch?: typeof fetch;
 }
 
+/** The parts of the app config the backend calls read */
+export interface BackendConfig {
+    api: { services: Record<string, string>; timeoutMs: number };
+    auth: { service: string };
+}
+
+export type BackendOptions = Pick<
+    NovaServerOptions,
+    "gatewayUrl" | "clientKey" | "fetch"
+> & {
+    /** Request headers passed on to the auth service */
+    forwardedHeaders?: string[];
+};
+
+export type SignedInTokens = TokenSet & Required<Pick<TokenSet, "access">>;
+
 export type RefreshResult =
-    | { kind: "ok"; tokens: TokenSet }
+    | { kind: "ok"; tokens: SignedInTokens }
     | { kind: "rejected" }
     | { kind: "unavailable" };
 
@@ -30,7 +45,7 @@ function readToken(value: unknown, expires: unknown) {
 /**
  * Turns a sign-in or refresh payload into a token set, null when it holds no usable token
  */
-export function parseTokens(data: unknown): TokenSet | null {
+export function parseTokens(data: unknown): SignedInTokens | null {
     if (typeof data !== "object" || data === null) return null;
     const body = data as Record<string, unknown>;
 
@@ -67,8 +82,8 @@ const FORWARDED_HEADERS = ["user-agent", "x-forwarded-for", "accept-language"];
  * Refresh tokens are single use, so concurrent refreshes of one token share a request and its result is kept briefly for requests still carrying the old cookie.
  */
 export function createBackend(
-    config: AppConfig,
-    options: NovaServerOptions): Backend {
+    config: BackendConfig,
+    options: BackendOptions): Backend {
     const fetcher = options.fetch ?? fetch;
     const origin = options.gatewayUrl.replace(/\/+$/, "");
     const running = new Map<string, Promise<RefreshResult>>();
@@ -85,7 +100,7 @@ export function createBackend(
         };
         if (options.clientKey)
             headers["x-tenant-client-key"] = options.clientKey;
-        for (const name of FORWARDED_HEADERS) {
+        for (const name of options.forwardedHeaders ?? FORWARDED_HEADERS) {
             const value = source?.get(name);
             if (value) headers[name] = value;
         }

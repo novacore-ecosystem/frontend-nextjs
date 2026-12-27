@@ -14,6 +14,7 @@ export default defineConfig([
         entry: {
             "server/index": "src/server/index.ts",
             "middleware/index": "src/middleware/index.ts",
+            "session/index": "src/session/index.ts",
         },
     },
     {
